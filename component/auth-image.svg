@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1a1a2e"/><stop offset=".55" stop-color="#0f3460"/><stop offset="1" stop-color="#e94560"/>
+  </linearGradient></defs>
+  <rect width="400" height="500" fill="url(#g)"/>
+  <circle cx="340" cy="70" r="110" fill="#e94560" opacity=".18"/>
+  <circle cx="40" cy="450" r="140" fill="#fff" opacity=".06"/>
+  <path d="M200 270C110 215 105 135 155 125c24-4 40 12 45 28 5-16 21-32 45-28 50 10 45 90-45 145z" fill="#fff" opacity=".95"/>
+  <text x="200" y="340" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="46" font-weight="700" fill="#fff">lovely</text>
+  <text x="200" y="372" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="15" fill="#fff" opacity=".8">Koleksi favorit kamu</text>
+</svg>

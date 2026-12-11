@@ -1,0 +1,4 @@
+.footer { background:var(--dark); color:#fff; padding:30px 20px; text-align:center; margin-top:auto; }
+.footer-logo { font-size:1.5rem; font-weight:700; color:var(--accent); margin-bottom:8px; }
+.footer-logo span { color:#fff; }
+.footer p { font-size:.85rem; color:#bbb; }

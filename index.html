@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lovely - Home</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a1a2e'/><text x='50' y='72' text-anchor='middle' font-family='Arial' font-weight='700' font-size='64' fill='%23e94560'>L</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="component/style.css">
+  <link rel="stylesheet" href="component/navbar.css">
+  <link rel="stylesheet" href="component/footer.css">
+  <link rel="stylesheet" href="component/auth.css">
+  <style>
+    .container { max-width:1200px; margin:30px auto; padding:0 20px; width:100%; }
+    .hero { background:linear-gradient(135deg,var(--dark),var(--blue)); color:#fff; border-radius:16px; padding:60px 40px; box-shadow:0 8px 20px rgba(0,0,0,.15); }
+    .hero h1 { font-size:2.3rem; line-height:1.25; }
+    .hero h1 span { color:var(--accent); }
+    .hero p { color:#cfd3e0; margin:10px 0 24px; max-width:520px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:11px 22px; border-radius:8px; font-weight:600; font-size:.9rem; text-decoration:none; cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:#fff; }
+    .btn.outline { background:transparent; border-color:#fff; }
+    .btn[hidden] { display:none; }
+    .page-head { display:flex; justify-content:space-between; align-items:center; margin:34px 0 18px; }
+    .page-head h2 { font-size:1.4rem; color:var(--dark); }
+    .page-head a { color:var(--accent); font-weight:600; font-size:.9rem; text-decoration:none; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:18px; }
+    .card { border-radius:10px; overflow:hidden; background:#000; box-shadow:0 4px 8px rgba(0,0,0,.08); text-decoration:none; transition:transform .3s,box-shadow .3s; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 8px 16px rgba(233,69,96,.25); }
+    .card img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top; background:#ddd; }
+    .card div { color:#fff; font-size:.8rem; font-weight:600; text-align:center; padding:9px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .empty { grid-column:1/-1; text-align:center; color:#777; padding:40px; background:#fff; border-radius:12px; }
+    .vgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+    .vcard { display:flex; flex-direction:column; min-width:0; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 8px rgba(0,0,0,.08); text-decoration:none; color:inherit; transition:transform .3s,box-shadow .3s; }
+    .vcard:hover { transform:translateY(-5px); box-shadow:0 8px 16px rgba(233,69,96,.25); }
+    .vthumb { position:relative; aspect-ratio:16/9; background:linear-gradient(135deg,var(--dark),var(--blue)); overflow:hidden; }
+    .vthumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .vthumb .dur { position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.75); color:#fff; font-size:.72rem; font-weight:600; padding:2px 8px; border-radius:5px; }
+    .vribbon { position:absolute; top:0; left:0; width:100px; height:100px; overflow:hidden; z-index:2; pointer-events:none; }
+    .vribbon span { position:absolute; top:20px; left:-34px; width:140px; padding:4px 0; background:#000; color:#fff; font-size:.58rem; font-weight:700; text-transform:uppercase; text-align:center; letter-spacing:.5px; transform:rotate(-45deg); box-shadow:0 2px 5px rgba(0,0,0,.4); }
+    .vbody { padding:14px 16px 16px; display:flex; flex-direction:column; gap:9px; flex:1; min-width:0; }
+    .vtitle { font-size:1rem; font-weight:700; color:var(--dark); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vchips { display:flex; flex-wrap:wrap; gap:6px; }
+    .vchip { background:var(--accent); color:#fff; padding:2px 9px; border-radius:5px; font-size:.7rem; font-weight:600; }
+    .vchip.dark { background:var(--blue); }
+    .vmeta { display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px; font-size:.78rem; color:#777; }
+    .vmeta i { margin-right:4px; }
+    .vmeta .views i { color:var(--accent); }
+    .vmeta .rate i { color:#f5a623; }
+    .vbio { font-size:.82rem; color:#666; line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .vmore { display:block; margin:24px auto 0; padding:10px 26px; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:8px; font-weight:600; cursor:pointer; }
+    .vmore:hover { background:var(--accent); color:#fff; }
+    .vmore[hidden] { display:none; }
+    @media (max-width:768px) {
+      .hero { padding:36px 22px; }
+      .hero h1 { font-size:1.6rem; }
+      .grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+      .vgrid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="greeting"></h1>
+      <p>Kumpulan koleksi favorit untuk belajar dan hiburan, rapi di satu tempat.</p>
+      <div class="hero-actions">
+        <a class="btn" href="lovely.html#home">Lihat All Models</a>
+        <button type="button" class="btn outline" id="heroLogin">Login / Daftar</button>
+      </div>
+    </section>
+
+    <div class="page-head">
+      <h2>Pilihan Model</h2>
+      <a href="lovely.html#home">Lihat semua &rarr;</a>
+    </div>
+    <div class="grid" id="featured"></div>
+
+    <div class="page-head">
+      <h2>Video Terbaru</h2>
+      <span class="count" id="videoCount" style="font-size:.9rem;color:#777"></span>
+    </div>
+    <div class="vgrid" id="videos"></div>
+    <button type="button" class="vmore" id="videoMore" hidden>Tampilkan lebih banyak</button>
+  </main>
+
+  <div id="footer"></div>
+
+  <!-- Data model (file kamu yang sudah ada) -->
+  <script src="lovely.js"></script>
+  <script src="data.js"></script>
+  <script src="component/sync.js"></script>
+  <script src="component/navbar.js"></script>
+  <script>Navbar.setActive("home");</script>
+  <script src="component/footer.js"></script>
+  <script>
+    // Dipasang sebelum auth.js supaya status awal ikut tertangkap
+    document.addEventListener('authchange', e => {
+      const user = e.detail;
+      const h1 = document.getElementById('greeting');
+      const accent = document.createElement('span');
+      accent.textContent = user || 'lovely';
+      h1.replaceChildren(user ? 'Halo, ' : 'Selamat datang di ', accent);
+      document.getElementById('heroLogin').hidden = !!user;
+    });
+  </script>
+  <script src="component/auth.js"></script>
+  <script>
+    document.getElementById('heroLogin').addEventListener('click', () => Auth.open('login'));
+
+    (function renderFeatured() {
+      const grid = document.getElementById('featured');
+      const list = typeof modelDatabase === 'undefined' ? [] : modelDatabase.slice(0, 6);
+      if (!list.length) {
+        const p = document.createElement('p');
+        p.className = 'empty';
+        p.textContent = 'Belum ada data. Taruh index.html satu folder dengan lovely.js.';
+        return grid.append(p);
+      }
+      list.forEach(m => {
+        const card = document.createElement('a');
+        card.className = 'card';
+        card.href = 'lovely.html#model-' + m.slug;
+        const img = document.createElement('img');
+        img.src = [m.photo].flat()[0] || '';
+        img.alt = m.name;
+        img.loading = 'lazy';
+        const name = document.createElement('div');
+        name.textContent = m.name;
+        card.append(img, name);
+        grid.append(card);
+      });
+    })();
+
+    // ---- Kartu video (data dari data.js) ----
+    (function renderVideos() {
+      const PER = 8;
+      const grid = document.getElementById('videos');
+      const more = document.getElementById('videoMore');
+      const all = (typeof videoDatabase === 'undefined' ? [] : [...videoDatabase])
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      document.getElementById('videoCount').textContent = all.length + ' video';
+      let shown = 0;
+
+      const el = (tag, cls, text) => {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      };
+      const ic = cls => { const i = document.createElement('i'); i.className = cls; return i; };
+
+      function card(v) {
+        const a = el('a', 'vcard');
+        a.href = 'player.html?id=' + encodeURIComponent(v.slug);
+
+        // 1. Gambar (+ ribbon Recommended di kiri atas)
+        const thumb = el('div', 'vthumb');
+        if (v.img) {
+          const im = el('img'); im.src = v.img; im.alt = v.title; im.loading = 'lazy';
+          im.onerror = () => im.remove();
+          thumb.append(im);
+        }
+        if (v.recommended === true || v.recommended === 'true' || v.recomended === true) {
+          const r = el('div', 'vribbon'); r.append(el('span', '', 'Recommended'));
+          thumb.append(r);
+        }
+        if (v.duration) thumb.append(el('span', 'dur', v.duration));
+
+        const body = el('div', 'vbody');
+
+        // 2. Title (1 baris)
+        const t = el('div', 'vtitle', v.title); t.title = v.title;
+        body.append(t);
+
+        // 3. Region + genre
+        const chips = el('div', 'vchips');
+        if (v.region) chips.append(el('span', 'vchip', v.region));
+        [].concat(v.genre || []).forEach(g => chips.append(el('span', 'vchip dark', g)));
+        if (chips.children.length) body.append(chips);
+
+        // 4. Date, view, rate
+        const meta = el('div', 'vmeta');
+        if (v.date) { const d = el('span', 'date'); d.append(ic('fa-regular fa-calendar'), v.date); meta.append(d); }
+        const n = Number(v.views) || 0;
+        const w = el('span', 'views'); w.title = n.toLocaleString('id-ID') + (n === 1 ? ' view' : ' views');
+        w.append(ic('fa-regular fa-eye'), n.toLocaleString('id-ID'));
+        meta.append(w);
+        if (v.rate !== undefined && v.rate !== '') { const r = el('span', 'rate'); r.append(ic('fa-solid fa-star'), Number(v.rate).toFixed(1)); meta.append(r); }
+        body.append(meta);
+
+        // 5. Bio
+        if (v.bio) body.append(el('div', 'vbio', v.bio));
+
+        a.append(thumb, body);
+        return a;
+      }
+
+      function showMore() {
+        all.slice(shown, shown + PER).forEach(v => grid.append(card(v)));
+        shown = Math.min(all.length, shown + PER);
+        more.hidden = shown >= all.length;
+      }
+
+      if (!all.length) {
+        const p = el('p', 'empty', 'Belum ada video. Isi data di data.js.');
+        grid.append(p);
+        return;
+      }
+      more.addEventListener('click', showMore);
+      showMore();
+    })();
+  </script>
+</body>
+</html>

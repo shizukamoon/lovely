@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lovely.com</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a1a2e'/><text x='50' y='72' text-anchor='middle' font-family='Arial' font-weight='700' font-size='64' fill='%23e94560'>L</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="component/style.css">
+    <link rel="stylesheet" href="component/navbar.css">
+    <link rel="stylesheet" href="component/footer.css">
+    <link rel="stylesheet" href="component/auth.css">
+
+    <style>
+        .view-section { display: none; flex: 1; width: 100%; }
+        .view-section.active { display: block; }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .page-title { font-size: 1.4rem; font-weight: 700; color: #1a1a2e; }
+        .page-count { font-size: 0.9rem; color: #777; font-weight: 500; }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        .model-img-card {
+            position: relative;
+            background: #f4f7f6;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            aspect-ratio: 3 / 4;
+            display: flex;
+            flex-direction: column;
+        }
+        .poster-area {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            container-type: size;
+            position: relative;
+            overflow: hidden;
+        }
+        .poster-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: blur(18px) saturate(1.1);
+            transform: scale(1.25);
+        }
+        .card-name {
+            --bar: 34px;
+            width: 0;
+            min-width: 100%;
+            height: var(--bar);
+            line-height: var(--bar);
+            background: #000;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .img-wrap {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            max-width: 100cqw;
+            max-height: 100cqh;
+        }
+        .model-img-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(233,69,96,0.25);
+        }
+        .model-img-card img {
+            --bar: 34px;
+            --r: 0.75;
+            display: block;
+            height: auto;
+            width: min(100cqw, calc((100cqh - var(--bar)) * var(--r)));
+            transition: transform 0.3s ease;
+        }
+        .model-img-card:hover img { transform: scale(1.04); }
+
+        .ribbon-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 95px;
+            height: 95px;
+            overflow: hidden;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .ribbon-badge {
+            position: absolute;
+            top: 17px;
+            left: -32px;
+            width: 130px;
+            padding: 4px 0;
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 0.5px;
+            transform: rotate(-45deg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+            text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        .page-btn {
+            padding: 8px 14px;
+            border: 1px solid #ddd;
+            background-color: white;
+            color: #333;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .page-btn:hover:not(:disabled) { background-color: #f1f1f1; border-color: #bbb; }
+        .page-btn.active { background-color: #e94560; color: white; border-color: #e94560; }
+        .page-btn:disabled { background-color: #f9f9f9; color: #ccc; border-color: #eee; cursor: not-allowed; }
+        .page-dots { padding: 8px 6px; color: #777; font-weight: 500; }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            color: #1a1a2e;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 8px 4px;
+            margin-bottom: 15px;
+        }
+        .back-btn:hover { color: #e94560; }
+
+        .detail-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 35px;
+            align-items: start;
+        }
+        .detail-photo-wrap {
+            position: relative;
+        }
+        .detail-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 4px solid #e94560;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            cursor: zoom-in;
+            background: #ddd;
+            display: block;
+        }
+        .photo-hint {
+            text-align: center;
+            font-size: 0.78rem;
+            color: #777;
+            margin-top: 6px;
+        }
+        .detail-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+        .detail-name { font-size: 2rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0; }
+        .detail-altname { font-size: 0.95rem; color: #888; font-weight: 500; margin-bottom: 10px; }
+        .detail-altname:empty { display: none; }
+        .chip.badge-black { background-color: #000; color: #fff; }
+        .detail-sub { font-size: 0.95rem; color: #777; margin-bottom: 18px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .chip {
+            background-color: #e94560;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .chip.dark { background-color: #0f3460; }
+        .chip.tag { background-color: #f1f2f6; color: #1a1a2e; border-radius: 20px; padding: 5px 12px; }
+        .detail-section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            border-bottom: 2px solid #f4f7f6;
+            padding-bottom: 8px;
+            margin: 22px 0 12px;
+        }
+        .detail-bio { font-size: 0.95rem; color: #555; line-height: 1.7; }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .data-item {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 10px 14px;
+        }
+        .data-label { font-size: 0.72rem; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .data-value { font-size: 0.95rem; color: #1a1a2e; font-weight: 600; margin-top: 2px; word-break: break-word; }
+        .tag-wrap { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        /* PENGATURAN UTAMA: Default PC (Desktop) tampil di kiri, Mobile disembunyikan total */
+        .desktop-buttons-wrap { display: block; margin-top: 15px; }
+        .mobile-buttons-wrap { display: none !important; }
+
+        #photoViewer {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            padding: 20px;
+        }
+        #photoViewer .viewer-content {
+            position: relative;
+            max-width: 95vw;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #photoViewer img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 8px; }
+        #photoViewer .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2.4rem;
+            cursor: pointer;
+            z-index: 5010;
+        }
+        .viewer-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 5010;
+        }
+        .viewer-nav:hover { background: rgba(255, 255, 255, 0.4); }
+        .viewer-prev { left: 10px; }
+        .viewer-next { right: 10px; }
+        .viewer-counter {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            background: rgba(0,0,0,0.6);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* TABEL DATA */
+        .detail-card > div { min-width: 0; }
+        .detail-full { grid-column: 1 / -1; }
+        @media (min-width: 769px) {
+            .detail-full .data-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        .table-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+        .table-controls label { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 500; color: #666; }
+        .table-controls select {
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            color: #1a1a2e;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .table-controls select:focus { outline: 2px solid #e94560; outline-offset: 1px; }
+        .table-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .table-info { font-size: 0.8rem; color: #777; }
+        .table-footer .pagination { margin-bottom: 0; }
+        .table-wrap { overflow-x: auto; border: 1px solid #eee; border-radius: 8px; }
+        .data-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.85rem; }
+        .data-table th {
+            background: #1a1a2e;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: left;
+            padding: 10px 12px;
+            white-space: nowrap;
+        }
+        .data-table td { padding: 10px 12px; border-top: 1px solid #eee; vertical-align: middle; color: #444; }
+        .data-table tbody tr:nth-child(even) { background: #f8f9fa; }
+        .data-table .col-no { width: 48px; text-align: center; }
+        .data-table .col-code { font-weight: 600; color: #1a1a2e; white-space: nowrap; }
+        .data-table .col-date { white-space: nowrap; }
+        .table-img-cell { display: flex; align-items: center; gap: 8px; }
+        .table-thumb-btn { border: none; background: none; padding: 0; cursor: zoom-in; flex-shrink: 0; }
+        .table-thumb { display: block; width: 90px; height: auto; border-radius: 6px; }
+        .table-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: #e94560;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            transition: opacity 0.2s;
+        }
+        .table-link:hover { opacity: 0.85; }
+
+        /* VIEWER MINI (khusus gambar tabel) */
+        #miniViewer {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            padding: 20px;
+        }
+        .mini-box {
+            position: relative;
+            background: #fff;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+        }
+        .mini-box img { display: block; max-width: min(320px, calc(100vw - 60px)); max-height: 60vh; border-radius: 8px; }
+        .mini-close {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #e94560;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* KHUSUS MODE HP (Layar <= 768px): Sembunyikan kiri, Tampilkan di bawah nama */
+        @media (max-width: 768px) {
+            .model-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .detail-card { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 20px; }
+            .detail-photo { max-width: 300px; margin: 0 auto; display: block; }
+            .detail-name { font-size: 1.5rem; }
+            .data-grid { grid-template-columns: 1fr; }
+            .viewer-nav { width: 35px; height: 35px; font-size: 1rem; }
+
+            .desktop-buttons-wrap { display: none !important; }
+            .mobile-buttons-wrap { display: block !important; margin-top: 15px; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <div id="listView" class="view-section active">
+        <main class="container">
+            <div class="page-head">
+                <h2 class="page-title" id="pageTitle"></h2>
+                <span class="page-count" id="pageCount"></span>
+            </div>
+            <div class="model-grid" id="modelGrid"></div>
+            <div class="pagination" id="pagination"></div>
+        </main>
+    </div>
+
+    <div id="detailView" class="view-section">
+        <main class="container">
+            <button type="button" class="back-btn" onclick="goBack()">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar
+            </button>
+            <div class="detail-card">
+                <!-- Kolom Kiri: Foto Utama + Tombol Custom (Khusus Desktop/PC) -->
+                <div class="detail-photo-col">
+                    <div class="detail-photo-wrap">
+                        <img id="detailPhoto" class="detail-photo" src="" alt="" onclick="openPhotoViewer(currentPhotoIndex)">
+                        <div class="photo-hint" id="photoHint">Klik foto untuk melihat galeri</div>
+                    </div>
+                    <!-- Tombol Custom Desktop (di sebelah kiri, di bawah foto) -->
+                    <div class="desktop-buttons-wrap" id="desktopButtonsContainer" style="display: none;">
+                        <h3 class="detail-section-title" id="titleDesktopButtons">Links</h3>
+                        <div class="tag-wrap" id="detailButtonsDesktop" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Informasi, Nama, & Bio -->
+                <div>
+                    <div class="detail-name-row">
+                        <h1 class="detail-name" id="detailName"></h1>
+                        <span class="chip badge-black" id="detailBadge" style="display:none;"></span>
+                    </div>
+                    <div class="detail-altname" id="detailAltName"></div>
+                    <div class="detail-sub" id="detailSub"></div>
+
+                    <!-- Tombol Custom Mobile (Tampil di bawah nama khusus HP) -->
+                    <div class="mobile-buttons-wrap" id="mobileButtonsContainer" style="display: none;">
+                        <h3 class="detail-section-title" style="margin-top:0; font-size:0.95rem;">Links</h3>
+                        <div class="tag-wrap" id="detailButtonsMobile" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;"></div>
+                    </div>
+
+                    <h3 class="detail-section-title" style="margin-top:0;">Biography</h3>
+                    <div class="detail-bio" id="detailBio"></div>
+
+                </div>
+
+                <!-- Bagian bawah: lebar penuh (di bawah foto + bio) -->
+                <div class="detail-full">
+                    <h3 class="detail-section-title" style="margin-top:0;">Profile Data</h3>
+                    <div class="data-grid" id="detailData"></div>
+
+                    <h3 class="detail-section-title">Genres</h3>
+                    <div class="tag-wrap" id="detailTags"></div>
+
+                    <h3 class="detail-section-title">Social Media</h3>
+                    <div class="data-grid" id="detailSocial"></div>
+
+                    <!-- Tabel Data (diisi dari dataTable di lovely.js) -->
+                    <div id="detailTableSection" style="display: none;">
+                        <h3 class="detail-section-title">Data Table</h3>
+                        <div class="table-controls">
+                            <label>Urutkan
+                                <select id="tableSort">
+                                    <option value="newest">Newest</option>
+                                    <option value="oldest">Oldest</option>
+                                </select>
+                            </label>
+                            <label>Tampilkan
+                                <select id="tablePerPage">
+                                    <option value="5">5</option>
+                                    <option value="10">10</option>
+                                    <option value="15">15</option>
+                                </select>
+                                per halaman
+                            </label>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-no">No</th>
+                                        <th>Img</th>
+                                        <th>Code</th>
+                                        <th>Date</th>
+                                        <th>Deskripsi</th>
+                                        <th>Ket</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="detailTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="table-footer">
+                            <span class="table-info" id="tableInfo"></span>
+                            <div class="pagination" id="tablePagination"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="photoViewer" onclick="closePhotoViewer()">
+        <button type="button" class="close-btn" onclick="closePhotoViewer()" aria-label="Close">&times;</button>
+        <div class="viewer-content" onclick="event.stopPropagation()">
+            <button type="button" class="viewer-nav viewer-prev" id="prevPhotoBtn" onclick="changeViewerPhoto(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+            <img id="photoViewerImg" src="" alt="">
+            <button type="button" class="viewer-nav viewer-next" id="nextPhotoBtn" onclick="changeViewerPhoto(1)"><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="viewer-counter" id="viewerCounter">1 / 1</div>
+        </div>
+    </div>
+
+    <div id="miniViewer" onclick="closeMiniViewer()">
+        <div class="mini-box" onclick="event.stopPropagation()">
+            <button type="button" class="mini-close" onclick="closeMiniViewer()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <img id="miniViewerImg" src="" alt="">
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="lovely.js"></script>
+    <script src="data.js"></script>
+    <script src="component/sync.js"></script>
+    <script src="component/navbar.js"></script>
+    <script src="component/footer.js"></script>
+    <script src="component/auth.js"></script>
+    <script>
+        const ROWS_PER_PAGE = 12;
+        let currentPage = 1;
+        let currentTab = 'all'; 
+        let currentModel = null;
+        let currentPhotoIndex = 0;
+
+        const modelGrid = document.getElementById('modelGrid');
+        const paginationEl = document.getElementById('pagination');
+
+        function showSection(id) {
+            closeMiniViewer();
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavState() {
+            Navbar.setActive(currentModel ? '' : currentTab);
+        }
+
+        function navigateTo(tab, pushState = true) {
+            currentTab = tab;
+            currentModel = null;
+            currentPage = 1;
+            updateNavState();
+
+            if (pushState) {
+                const hash = tab === 'fav' ? '#favorite' : '#home';
+                history.pushState({ tab: tab }, '', hash);
+            }
+
+            renderList();
+            showSection('listView');
+        }
+
+        function getFilteredList() {
+            return currentTab === 'fav' 
+                ? modelDatabase.filter(m => m.favorite) 
+                : modelDatabase;
+        }
+
+        function getPhotoList(m) {
+            if (!m || !m.photo) return [];
+            return Array.isArray(m.photo) ? m.photo : [m.photo];
+        }
+
+        function fitPoster(img) {
+            img.style.setProperty('--r', img.naturalWidth / img.naturalHeight);
+        }
+
+        function renderList() {
+            const list = getFilteredList();
+            const total = list.length;
+            const start = (currentPage - 1) * ROWS_PER_PAGE;
+            const items = list.slice(start, start + ROWS_PER_PAGE);
+
+            if (currentTab === 'fav') {
+                document.getElementById('pageTitle').innerHTML = `<i class="fa-solid fa-heart" style="color:#e94560;"></i> Favorite Models`;
+                document.getElementById('pageCount').innerText = `${total} favorite models`;
+            } else {
+                document.getElementById('pageTitle').innerText = `All Models`;
+                document.getElementById('pageCount').innerText = `${total} models total`;
+            }
+
+            modelGrid.innerHTML = "";
+
+            if (total === 0) {
+                modelGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#777; padding:40px;">Belum ada model favorit.</p>';
+                renderPagination(0);
+                return;
+            }
+
+            items.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'model-img-card';
+                card.title = m.name;
+
+                let ribbonHTML = '';
+                if (m.badge && m.badge.trim() !== '') {
+                    ribbonHTML = `
+                        <div class="ribbon-wrapper">
+                            <div class="ribbon-badge">${m.badge}</div>
+                        </div>
+                    `;
+                }
+
+                const photos = getPhotoList(m);
+                const firstPhoto = photos.length > 0 ? photos[0] : '';
+
+                card.innerHTML = `
+                    <div class="poster-area">
+                        <div class="poster-bg"></div>
+                        <div class="img-wrap">
+                            ${ribbonHTML}
+                            <img src="${firstPhoto}" alt="${m.name}" loading="lazy" onload="fitPoster(this)">
+                            <div class="card-name">${m.name}</div>
+                        </div>
+                    </div>
+                `;
+                if (firstPhoto) {
+                    card.querySelector('.poster-bg').style.backgroundImage = `url("${firstPhoto}")`;
+                }
+                card.addEventListener('click', () => openModelDetail(m.slug));
+                modelGrid.appendChild(card);
+            });
+
+            renderPagination(total);
+        }
+
+        function renderPagination(total) {
+            buildPagination(paginationEl, Math.ceil(total / ROWS_PER_PAGE), currentPage, goToPage);
+        }
+
+        function buildPagination(container, pageCount, activePage, onSelect) {
+            container.innerHTML = "";
+            if (pageCount <= 1) { container.style.display = 'none'; return; }
+            container.style.display = 'flex';
+
+            const prev = document.createElement('button');
+            prev.type = 'button';
+            prev.className = 'page-btn';
+            prev.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            prev.disabled = activePage === 1;
+            prev.onclick = () => onSelect(activePage - 1);
+            container.appendChild(prev);
+
+            let pages = [];
+            if (pageCount <= 7) {
+                for (let i = 1; i <= pageCount; i++) pages.push(i);
+            } else if (activePage <= 3) {
+                pages = [1, 2, 3, '...', pageCount - 1, pageCount];
+            } else if (activePage >= pageCount - 2) {
+                pages = [1, 2, '...', pageCount - 2, pageCount - 1, pageCount];
+            } else {
+                pages = [1, '...', activePage - 1, activePage, activePage + 1, '...', pageCount];
+            }
+
+            pages.forEach(p => {
+                if (p === '...') {
+                    const s = document.createElement('span');
+                    s.className = 'page-dots';
+                    s.innerText = '........';
+                    container.appendChild(s);
+                } else {
+                    const b = document.createElement('button');
+                    b.className = 'page-btn' + (p === activePage ? ' active' : '');
+                    b.innerText = p;
+                    b.onclick = () => onSelect(p);
+                    container.appendChild(b);
+                }
+            });
+
+            const next = document.createElement('button');
+            next.className = 'page-btn';
+            next.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            next.disabled = activePage === pageCount;
+            next.onclick = () => onSelect(activePage + 1);
+            container.appendChild(next);
+        }
+
+        function goToPage(p) {
+            currentPage = p;
+            renderList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const has = v => v !== undefined && v !== null && String(v).trim() !== '' && String(v).trim() !== '-';
+        const withUnit = (v, u) => has(v) ? `${v} ${u}` : '-';
+
+        function dataItem(label, value) {
+            return `<div class="data-item"><div class="data-label">${label}</div><div class="data-value">${value}</div></div>`;
+        }
+
+        function openModelDetail(slug, pushState = true) {
+            const m = modelDatabase.find(x => x.slug === slug);
+            if (!m) { navigateTo('all'); return; }
+
+            currentModel = m;
+            currentPhotoIndex = 0;
+            updateNavState();
+
+            const photos = getPhotoList(m);
+            const detailPhotoEl = document.getElementById('detailPhoto');
+            
+            if (photos.length > 0) {
+                detailPhotoEl.src = photos[0];
+                detailPhotoEl.alt = m.name;
+            }
+
+            const photoHint = document.getElementById('photoHint');
+            if (photos.length > 1) {
+                photoHint.innerText = `Klik foto untuk melihat galeri (${photos.length} foto)`;
+                photoHint.style.display = 'block';
+            } else {
+                photoHint.innerText = 'Klik foto untuk memperbesar';
+                photoHint.style.display = 'block';
+            }
+
+            document.getElementById('detailName').innerText = m.name;
+            const altNameEl = document.getElementById('detailAltName');
+            const altName = Array.isArray(m.altName) ? m.altName.join(' / ') : (m.altName || '');
+            altNameEl.innerText = altName ? `a.k.a. ${altName}` : '';
+
+            const badgeEl = document.getElementById('detailBadge');
+            if (m.badge && String(m.badge).trim() !== '') {
+                badgeEl.innerText = m.badge;
+                badgeEl.style.display = '';
+            } else {
+                badgeEl.innerText = '';
+                badgeEl.style.display = 'none';
+            }
+
+            const studioBadgeHTML = (m.studioBadge && String(m.studioBadge).trim() !== '')
+                ? `<span class="chip badge-black">${m.studioBadge}</span>` : '';
+            document.getElementById('detailSub').innerHTML =
+                (has(m.region) ? `<span class="chip">${m.region}</span>` : '') +
+                (has(m.studio) ? `<span class="chip dark">${m.studio}</span>` : '') +
+                studioBadgeHTML +
+                (has(m.city) ? `<span>${m.city}</span>` : '');
+
+            const bioContainer = document.getElementById('detailBio');
+            bioContainer.innerHTML = "";
+            if (Array.isArray(m.bio)) {
+                m.bio.forEach(paragraph => {
+                    const p = document.createElement('p');
+                    p.style.marginBottom = "10px";
+                    p.innerText = paragraph;
+                    bioContainer.appendChild(p);
+                });
+            } else if (typeof m.bio === 'string') {
+                const p = document.createElement('p');
+                p.innerText = m.bio;
+                bioContainer.appendChild(p);
+            }
+
+            document.getElementById('detailData').innerHTML = [
+                dataItem('Full Name', m.name),
+                dataItem('Age', withUnit(m.age, 'years')),
+                dataItem('Birthday', m.birthday),
+                dataItem('Region / City', [m.region, m.city].filter(has).join(' / ') || '-'),
+                dataItem('Height', withUnit(m.height, 'cm')),
+                dataItem('Weight', withUnit(m.weight, 'kg')),
+                dataItem('Measurements', m.measurements || '-'),
+                dataItem('Cup Size', m.cupSize || '-'),
+                dataItem('Blood Type', m.bloodType),
+                dataItem('Languages', (m.languages || []).join(', ') || '-'),
+                dataItem('Studio', m.studio),
+                dataItem('Debut Year', m.debutYear)
+            ].join('');
+
+            document.getElementById('detailTags').innerHTML =
+                m.tags.map(t => `<span class="chip tag">#${t}</span>`).join('');
+
+            document.getElementById('detailSocial').innerHTML = [
+                dataItem('<i class="fa-brands fa-instagram"></i> Instagram', m.social.instagram),
+                dataItem('<i class="fa-brands fa-x-twitter"></i> X (Twitter)', m.social.twitter)
+            ].join('');
+
+            tablePage = 1;
+            renderDataTable(m);
+
+            // RENDER CUSTOM BUTTONS KE KEDUA KONTAINER (CSS di atas yang mengatur tampil/tidaknya berdasarkan layar)
+            const deskContainer = document.getElementById('detailButtonsDesktop');
+            const deskWrap = document.getElementById('desktopButtonsContainer');
+            const deskTitle = document.getElementById('titleDesktopButtons');
+
+            const mobContainer = document.getElementById('detailButtonsMobile');
+            const mobWrap = document.getElementById('mobileButtonsContainer');
+
+            if (m.buttons && Array.isArray(m.buttons) && m.buttons.length > 0) {
+                const buttonsHTML = m.buttons.map(btn => `
+                    <a href="${btn.link}" target="_blank" rel="noopener noreferrer" style="
+                        display: inline-block;
+                        padding: 8px 16px;
+                        background-color: ${btn.bg};
+                        color: ${btn.color};
+                        text-decoration: none;
+                        border-radius: 8px;
+                        font-weight: 600;
+                        font-size: 0.85rem;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+                        transition: opacity 0.2s;
+                    " onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">${btn.text}</a>
+                `).join('');
+
+                deskContainer.innerHTML = buttonsHTML;
+                deskWrap.style.display = 'block';
+                deskTitle.style.display = 'block';
+
+                mobContainer.innerHTML = buttonsHTML;
+                mobWrap.style.display = ''; // Dikosongkan stylenya agar diatur sepenuhnya oleh CSS @media query
+            } else {
+                deskContainer.innerHTML = '';
+                deskWrap.style.display = 'none';
+                deskTitle.style.display = 'none';
+
+                mobContainer.innerHTML = '';
+                mobWrap.style.display = 'none';
+            }
+
+            showSection('detailView');
+
+            if (pushState) {
+                history.pushState({ model: m.slug, tab: currentTab }, '', '#model-' + m.slug);
+            }
+        }
+
+        // Terima format YYYY-MM-DD atau DD-MM-YYYY (pemisah - atau /)
+        function dateValue(text) {
+            const t = String(text || '').trim();
+            let p = t.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+            if (p) return Date.UTC(p[1], p[2] - 1, p[3]);
+            p = t.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+            if (p) return Date.UTC(p[3], p[2] - 1, p[1]);
+            return null;
+        }
+
+        let tableSort = 'newest';
+        let tablePerPage = 5;
+        let tablePage = 1;
+
+        // Tanpa tanggal selalu ditaruh paling bawah, apa pun urutannya
+        function compareByDate(a, b) {
+            const x = dateValue(a.date), y = dateValue(b.date);
+            if (x === null || y === null) return (x === null) - (y === null);
+            return tableSort === 'newest' ? y - x : x - y;
+        }
+
+        function renderDataTable(m) {
+            const all = Array.isArray(m.dataTable) ? [...m.dataTable].sort(compareByDate) : [];
+            document.getElementById('detailTableSection').style.display = all.length ? 'block' : 'none';
+
+            const pageCount = Math.max(1, Math.ceil(all.length / tablePerPage));
+            tablePage = Math.min(tablePage, pageCount);
+            const start = (tablePage - 1) * tablePerPage;
+            const rows = all.slice(start, start + tablePerPage);
+
+            document.getElementById('tableInfo').innerText =
+                all.length ? `Menampilkan ${start + 1}-${start + rows.length} dari ${all.length} data` : '';
+            buildPagination(document.getElementById('tablePagination'), pageCount, tablePage, p => {
+                tablePage = p;
+                renderDataTable(m);
+            });
+
+            document.getElementById('detailTableBody').innerHTML = rows.map((row, i) => {
+                const thumb = row.img
+                    ? `<button type="button" class="table-thumb-btn" data-img="${esc(row.img)}" data-alt="${esc(row.code || '')}" aria-label="Lihat gambar">
+                           <img class="table-thumb" src="${esc(row.img)}" alt="${esc(row.code || '')}" loading="lazy">
+                       </button>`
+                    : '<span>-</span>';
+                const link = row.link
+                    ? `<a class="table-link" href="${esc(row.link)}" target="_blank" rel="noopener noreferrer" title="Buka link" aria-label="Buka link">
+                           <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                       </a>`
+                    : '';
+                return `
+                    <tr>
+                        <td class="col-no">${start + i + 1}</td>
+                        <td><div class="table-img-cell">${thumb}${link}</div></td>
+                        <td class="col-code">${esc(row.code || '-')}</td>
+                        <td class="col-date">${esc(row.date || '-')}</td>
+                        <td>${esc(row.deskripsi || '-')}</td>
+                        <td>${esc(row.ket || '-')}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function openMiniViewer(src, alt) {
+            const img = document.getElementById('miniViewerImg');
+            img.src = src;
+            img.alt = alt;
+            document.getElementById('miniViewer').style.display = 'flex';
+        }
+
+        function closeMiniViewer() {
+            document.getElementById('miniViewer').style.display = 'none';
+        }
+
+        document.getElementById('detailTableBody').addEventListener('click', e => {
+            const btn = e.target.closest('.table-thumb-btn');
+            if (btn) openMiniViewer(btn.dataset.img, btn.dataset.alt);
+        });
+
+        document.getElementById('tableSort').addEventListener('change', e => {
+            tableSort = e.target.value;
+            tablePage = 1;
+            if (currentModel) renderDataTable(currentModel);
+        });
+        document.getElementById('tablePerPage').addEventListener('change', e => {
+            tablePerPage = Number(e.target.value);
+            tablePage = 1;
+            if (currentModel) renderDataTable(currentModel);
+        });
+
+        function goBack() {
+            navigateTo(currentTab);
+        }
+
+        function routeFromHash() {
+            const hash = location.hash;
+            const modelMatch = hash.match(/^#model-([a-z0-9-]+)$/);
+
+            if (modelMatch) {
+                openModelDetail(modelMatch[1], false);
+            } else if (hash === '#favorite') {
+                navigateTo('fav', false);
+            } else {
+                navigateTo('all', false);
+            }
+        }
+
+        window.addEventListener('popstate', routeFromHash);
+
+        function openPhotoViewer(index = 0) {
+            if (!currentModel) return;
+            const photos = getPhotoList(currentModel);
+            if (photos.length === 0) return;
+
+            currentPhotoIndex = index;
+            updateViewerImage();
+            document.getElementById('photoViewer').style.display = 'flex';
+        }
+
+        function updateViewerImage() {
+            const photos = getPhotoList(currentModel);
+            if (photos.length === 0) return;
+
+            const imgEl = document.getElementById('photoViewerImg');
+            const counterEl = document.getElementById('viewerCounter');
+            const prevBtn = document.getElementById('prevPhotoBtn');
+            const nextBtn = document.getElementById('nextPhotoBtn');
+
+            imgEl.src = photos[currentPhotoIndex];
+            counterEl.innerText = `${currentPhotoIndex + 1} / ${photos.length}`;
+
+            if (photos.length <= 1) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                counterEl.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'flex';
+                counterEl.style.display = 'block';
+            }
+        }
+
+        function changeViewerPhoto(direction) {
+            if (!currentModel) return;
+            const photos = getPhotoList(currentModel);
+            if (photos.length <= 1) return;
+
+            currentPhotoIndex += direction;
+            if (currentPhotoIndex < 0) {
+                currentPhotoIndex = photos.length - 1;
+            } else if (currentPhotoIndex >= photos.length) {
+                currentPhotoIndex = 0;
+            }
+
+            updateViewerImage();
+            document.getElementById('detailPhoto').src = photos[currentPhotoIndex];
+        }
+
+        function closePhotoViewer() {
+            document.getElementById('photoViewer').style.display = 'none';
+        }
+
+        document.addEventListener('keydown', e => { 
+            if (e.target && ['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+            if (document.getElementById('miniViewer').style.display === 'flex') {
+                if (e.key === 'Escape') closeMiniViewer();
+                return;
+            }
+            if (e.key === 'Escape') {
+                closePhotoViewer();
+            } else if (e.key === 'ArrowRight') {
+                changeViewerPhoto(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeViewerPhoto(-1);
+            }
+        });
+
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        document.getElementById('tableSort').value = tableSort;
+        document.getElementById('tablePerPage').value = tablePerPage;
+        routeFromHash();
+    </script>
+</body>
+</html>

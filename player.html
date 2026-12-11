@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lovely - Player</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a1a2e'/><text x='50' y='72' text-anchor='middle' font-family='Arial' font-weight='700' font-size='64' fill='%23e94560'>L</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="component/style.css">
+  <link rel="stylesheet" href="component/navbar.css">
+  <link rel="stylesheet" href="component/footer.css">
+  <link rel="stylesheet" href="component/auth.css">
+  <style>
+    .container { max-width:1200px; margin:30px auto; padding:0 20px; width:100%; flex:1; }
+    .back { display:inline-flex; align-items:center; gap:8px; color:var(--dark); font-weight:600; font-size:.95rem; text-decoration:none; margin-bottom:15px; }
+    .back:hover { color:var(--accent); }
+    .player-box { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,.2); }
+    .player-box iframe, .player-box video, .player-box > img { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .player-box > img { object-fit:cover; opacity:.45; }
+    .player-empty { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#fff; text-align:center; padding:20px; background:linear-gradient(135deg,var(--dark),var(--blue)); }
+    .player-empty i { font-size:3rem; color:var(--accent); }
+    .player-box > img + .player-empty { background:none; }
+    .info { background:#fff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,.08); padding:26px 30px; margin-top:20px; }
+    .info h1 { font-size:1.7rem; color:var(--dark); line-height:1.3; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px 18px; margin:12px 0 4px; font-size:.88rem; color:#666; align-items:center; }
+    .meta i { color:var(--accent); margin-right:5px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .chip { background:var(--accent); color:#fff; padding:3px 10px; border-radius:5px; font-size:.75rem; font-weight:600; }
+    .chip.dark { background:var(--blue); }
+    .chip.tag { background:#f1f2f6; color:var(--dark); border-radius:20px; padding:5px 12px; }
+    a.chip { text-decoration:none; }
+    .sec-title { font-size:1.05rem; font-weight:700; color:var(--dark); border-bottom:2px solid var(--bg); padding-bottom:8px; margin:24px 0 12px; }
+    .bio { font-size:.95rem; color:#555; line-height:1.7; white-space:pre-line; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .cbtn { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:8px; font-weight:600; font-size:.85rem; text-decoration:none; box-shadow:0 2px 5px rgba(0,0,0,.15); transition:opacity .2s; }
+    .cbtn:hover { opacity:.85; }
+    .cbtn img { width:20px; height:20px; object-fit:contain; border-radius:4px; }
+    .comment { background:#f8f9fa; border:1px solid #eee; border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+    .comment-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; font-size:.82rem; color:#888; }
+    .comment-head b { color:var(--dark); font-size:.9rem; }
+    .badge-admin { background:var(--dark); color:#fff; border-radius:4px; padding:1px 7px; font-size:.68rem; font-weight:600; }
+    .comment p { font-size:.92rem; color:#444; line-height:1.6; white-space:pre-line; }
+    .muted { color:#888; font-size:.9rem; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; align-items:start; }
+    .chip.model { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+    .chip.model i { margin-right:4px; font-size:.7rem; }
+    a.chip.model:hover { background:var(--accent); color:#fff; }
+    .side-title { font-size:1.05rem; font-weight:700; color:var(--dark); margin-bottom:12px; }
+    .rel { display:flex; gap:12px; background:#fff; border-radius:10px; padding:10px; margin-bottom:12px; text-decoration:none; color:inherit; box-shadow:0 2px 8px rgba(0,0,0,.07); transition:transform .25s,box-shadow .25s; }
+    .rel:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(233,69,96,.22); }
+    .rel-thumb { position:relative; flex:0 0 122px; aspect-ratio:16/9; align-self:flex-start; border-radius:8px; overflow:hidden; background:linear-gradient(135deg,var(--dark),var(--blue)); }
+    .rel-thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .rel-thumb .dur { position:absolute; right:4px; bottom:4px; background:rgba(0,0,0,.75); color:#fff; font-size:.62rem; font-weight:600; padding:1px 6px; border-radius:4px; }
+    .rel-info { min-width:0; display:flex; flex-direction:column; gap:4px; }
+    .rel-title { font-size:.85rem; font-weight:600; color:var(--dark); line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .rel-meta { font-size:.72rem; color:#888; display:flex; gap:10px; flex-wrap:wrap; }
+    .rel-meta i { color:var(--accent); margin-right:3px; }
+    .rel-why { font-size:.7rem; color:var(--accent); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .side-empty { background:#fff; border-radius:10px; padding:18px; text-align:center; font-size:.85rem; color:#888; }
+    .notfound { text-align:center; background:#fff; border-radius:12px; padding:50px 20px; color:#777; }
+    @media (max-width:900px) {
+      .layout { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:768px) {
+      .info { padding:18px; }
+      .info h1 { font-size:1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar"></div>
+  <main class="container" id="root"></main>
+  <div id="footer"></div>
+
+  <script src="lovely.js"></script>
+  <script src="data.js"></script>
+  <script src="component/sync.js"></script>
+  <script src="component/navbar.js"></script>
+  <script src="component/footer.js"></script>
+  <script src="component/auth.js"></script>
+  <script>
+    Navbar.setActive('');
+    const root = document.getElementById('root');
+
+    function h(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    const list = v => (v === undefined || v === null || v === '') ? [] : [].concat(v);
+    // hanya izinkan http(s) atau path relatif
+    function safeUrl(u) {
+      const s = String(u || '').trim();
+      return /^(https?:\/\/|\.{0,2}\/|[\w-][\w./%-]*$)/i.test(s) ? s : '';
+    }
+    function safeColor(c) { return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(c || '').trim()) ? c.trim() : '#e94560'; }
+    function textOn(hex) {
+      let c = hex.slice(1); if (c.length === 3) c = c.replace(/./g, '$&$&');
+      const [r, g, b] = [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16));
+      return (r * 299 + g * 587 + b * 114) / 1000 > 160 ? '#1a1a2e' : '#fff';
+    }
+    function icon(cls) { const i = document.createElement('i'); i.className = cls; return i; }
+    function metaItem(ic, text) { const s = h('span'); s.append(icon(ic), text); return s; }
+
+    function buildPlayer(v) {
+      const box = h('div', 'player-box');
+      const src = safeUrl(v.src);
+      const yt = src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+      if (yt) {
+        const f = h('iframe'); f.src = 'https://www.youtube.com/embed/' + yt[1]; f.allowFullscreen = true;
+        f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture'; f.title = v.title;
+        box.append(f);
+      } else if (/\.(mp4|webm|ogg)(\?|#|$)/i.test(src)) {
+        const vd = h('video'); vd.controls = true; vd.preload = 'metadata'; vd.src = src;
+        if (safeUrl(v.img)) vd.poster = safeUrl(v.img);
+        box.append(vd);
+      } else if (/^https?:\/\//i.test(src)) {
+        const f = h('iframe'); f.src = src; f.allowFullscreen = true; f.title = v.title;
+        box.append(f);
+      } else {
+        if (safeUrl(v.img)) { const im = h('img'); im.src = safeUrl(v.img); im.alt = ''; im.onerror = () => im.remove(); box.append(im); }
+        const e = h('div', 'player-empty');
+        e.append(icon('fa-solid fa-circle-play'), h('div', '', 'Video belum tersedia'));
+        box.append(e);
+      }
+      return box;
+    }
+
+    const resolveModel = m => (typeof findModel === 'function' ? findModel(m) : null);
+
+    const normModel = m => { const f = resolveModel(m); return f ? 'slug:' + f.slug : 'n:' + String(m).trim().toLowerCase(); };
+    const normTag = t => String(t).trim().toLowerCase();
+
+    // Video terkait: yang model-nya sama dulu, baru yang tag-nya sama
+    function relatedTo(v) {
+      const mk = new Set(list(v.model).map(normModel));
+      const tk = new Set(list(v.tag).map(normTag));
+      return videoDatabase
+        .filter(x => x.slug !== v.slug)
+        .map(x => ({
+          x,
+          sm: list(x.model).filter(m => mk.has(normModel(m))),
+          st: list(x.tag).filter(t => tk.has(normTag(t)))
+        }))
+        .filter(r => r.sm.length || r.st.length)
+        .sort((a, b) =>
+          (b.sm.length > 0) - (a.sm.length > 0) ||
+          b.sm.length - a.sm.length ||
+          b.st.length - a.st.length ||
+          String(b.x.date || '').localeCompare(String(a.x.date || '')))
+        .slice(0, 8);
+    }
+
+    function viewText(n) { n = Number(n) || 0; return n.toLocaleString('id-ID') + (n === 1 ? ' view' : ' views'); }
+
+    function relCard(r) {
+      const v = r.x;
+      const a = h('a', 'rel'); a.href = 'player.html?id=' + encodeURIComponent(v.slug);
+      const th = h('div', 'rel-thumb');
+      if (safeUrl(v.img)) { const im = h('img'); im.src = safeUrl(v.img); im.alt = ''; im.loading = 'lazy'; im.onerror = () => im.remove(); th.append(im); }
+      if (v.duration) th.append(h('span', 'dur', v.duration));
+      const info = h('div', 'rel-info');
+      info.append(h('div', 'rel-title', v.title));
+      const meta = h('div', 'rel-meta');
+      meta.append(metaItem('fa-regular fa-eye', (Number(v.views) || 0).toLocaleString('id-ID')));
+      if (v.date) meta.append(metaItem('fa-regular fa-calendar', v.date));
+      info.append(meta);
+      const why = r.sm.length ? 'Model: ' + r.sm.join(', ') : r.st.map(t => '#' + t).join(' ');
+      info.append(h('div', 'rel-why', why));
+      a.append(th, info);
+      return a;
+    }
+
+    function render() {
+      const id = new URLSearchParams(location.search).get('id');
+      const db = typeof videoDatabase === 'undefined' ? [] : videoDatabase;
+      const v = db.find(x => x.slug === id);
+
+      const back = h('a', 'back'); back.href = 'index.html'; back.append(icon('fa-solid fa-arrow-left'), ' Kembali');
+      root.replaceChildren(back);
+
+      if (!v) {
+        const n = h('div', 'notfound');
+        n.append(h('h2', '', 'Video tidak ditemukan'), h('p', 'muted', 'Cek link atau data di data.js.'));
+        root.append(n);
+        document.title = 'lovely - Tidak ditemukan';
+        return;
+      }
+      document.title = v.title + ' - lovely';
+
+      const layout = h('div', 'layout');
+      const main = h('div'); const side = h('aside');
+      layout.append(main, side);
+      root.append(layout);
+
+      main.append(buildPlayer(v));
+
+      const info = h('div', 'info');
+      info.append(h('h1', '', v.title));
+
+      const meta = h('div', 'meta');
+      if (v.date) meta.append(metaItem('fa-regular fa-calendar', v.date));
+      if (v.duration) meta.append(metaItem('fa-regular fa-clock', v.duration));
+      if (v.rate !== undefined && v.rate !== '') meta.append(metaItem('fa-solid fa-star', Number(v.rate).toFixed(1) + ' / 5'));
+      meta.append(metaItem('fa-regular fa-eye', viewText(v.views)));
+      info.append(meta);
+
+      // Satu baris: region, genre, model, tag
+      const chips = h('div', 'chips');
+      if (v.region) chips.append(h('span', 'chip', v.region));
+      list(v.genre).forEach(g => chips.append(h('span', 'chip dark', g)));
+      list(v.model).forEach(m => {
+        const found = resolveModel(m);
+        const c = found ? h('a', 'chip model') : h('span', 'chip model');
+        if (found) c.href = 'lovely.html#model-' + found.slug;
+        c.append(icon('fa-solid fa-user'), found ? found.name : String(m));
+        chips.append(c);
+      });
+      list(v.tag).forEach(t => chips.append(h('span', 'chip tag', '#' + t)));
+      if (chips.children.length) info.append(chips);
+
+      if (v.bio) { info.append(h('h3', 'sec-title', 'Bio'), h('div', 'bio', v.bio)); }
+
+      const buttons = list(v.buttons).filter(b => b && safeUrl(b.url));
+      if (buttons.length) {
+        info.append(h('h3', 'sec-title', 'Links'));
+        const wrap = h('div', 'btns');
+        buttons.forEach(b => {
+          const bg = safeColor(b.bg);
+          const a = h('a', 'cbtn'); a.href = safeUrl(b.url); a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.style.background = bg; a.style.color = textOn(bg);
+          if (safeUrl(b.img)) { const im = h('img'); im.src = safeUrl(b.img); im.alt = ''; im.onerror = () => im.remove(); a.append(im); }
+          a.append(b.text || 'Buka');
+          wrap.append(a);
+        });
+        info.append(wrap);
+      }
+
+      // Komentar: hanya admin, diisi lewat data.js (read-only di halaman)
+      const comments = list(v.comments);
+      info.append(h('h3', 'sec-title', 'Komentar Admin (' + comments.length + ')'));
+      if (!comments.length) info.append(h('p', 'muted', 'Belum ada komentar.'));
+      comments.forEach(c => {
+        const box = h('div', 'comment');
+        const head = h('div', 'comment-head');
+        head.append(h('b', '', c.author || 'Admin'), h('span', 'badge-admin', 'ADMIN'));
+        if (c.date) head.append(h('span', '', c.date));
+        box.append(head, h('p', '', c.text || ''));
+        info.append(box);
+      });
+      main.append(info);
+
+      // Sidebar: video terkait
+      side.append(h('h3', 'side-title', 'Video Terkait'));
+      const rel = relatedTo(v);
+      if (!rel.length) side.append(h('div', 'side-empty', 'Belum ada video terkait.'));
+      rel.forEach(r => side.append(relCard(r)));
+    }
+    render();
+  </script>
+</body>
+</html>
