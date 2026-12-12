@@ -1,26 +1,35 @@
 // Komponen Navbar. Pakai: <div id="navbar"></div>
 (function () {
+  // Folder root situs (dihitung dari lokasi navbar.js), supaya link benar dari folder mana pun (mis. article/)
+  const SCRIPT = document.currentScript;
+  const BASE = SCRIPT && SCRIPT.src ? new URL('../', SCRIPT.src).href : '';
   const root = document.getElementById('navbar');
   if (!root) return;
 
   root.outerHTML = `
   <nav class="navbar">
-    <a class="nav-brand" href="index.html">lovely<span>.com</span></a>
+    <a class="nav-brand" href="${BASE}index.html">lovely<span>.com</span></a>
     <div class="nav-right">
       <div class="nav-links" id="navLinks">
-        <a href="index.html" data-nav="home">Home</a>
-        <a href="lovely.html#home" data-nav="all">All Models</a>
-        <a href="lovely.html#favorite" data-nav="fav"><i class="fa-solid fa-heart"></i> Favorites</a>
+        <a href="${BASE}index.html" data-nav="home">Home</a>
+        <div class="nav-cat" id="navCat" data-nav="categories">
+          <button type="button" class="nav-cat-btn" id="navCatBtn" aria-haspopup="true" aria-expanded="false">Categories <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="cat-menu"><div class="cat-menu-inner" id="catMenu"></div></div>
+        </div>
+        <a href="${BASE}lovely.html#home" data-nav="all">All Models</a>
+        <a href="${BASE}index.html#favorites" data-nav="fav"><i class="fa-solid fa-heart"></i> Favorites</a>
+        <a href="${BASE}article/article.html" data-nav="article"><i class="fa-regular fa-newspaper"></i> Article</a>
       </div>
-      <button type="button" class="nav-icon nav-search" id="searchToggle" aria-label="Cari" title="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button type="button" class="nav-icon nav-search" id="searchToggle" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
       <div class="nav-auth" id="navAuth"></div>
       <button type="button" class="nav-icon nav-burger" id="navBurger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
-        <div id="searchDropdown" class="search-dropdown" role="dialog" aria-label="Pencarian">
+        <div id="searchDropdown" class="search-dropdown" role="dialog" aria-label="Search">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input id="searchInput" type="text" placeholder="Cari nama, kota, studio, genre, bio..." autocomplete="off">
-                <button type="button" id="searchClear" class="search-clear" aria-label="Hapus"><i class="fa-solid fa-xmark"></i></button>
+                <input id="searchInput" type="text" placeholder="Search models, videos, genre, tag..." autocomplete="off">
+                <button type="button" id="searchClear" class="search-clear" aria-label="Clear"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" id="searchGo" class="search-go">Search</button>
             </div>
             <div class="search-results" id="searchResults"></div>
         </div>
@@ -34,177 +43,315 @@
   });
   links.addEventListener('click', e => { if (e.target.closest('a')) links.classList.remove('open'); });
 
-  window.Navbar = {
-    setActive(name) {
-      links.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
-    }
+  const searchToggle = document.getElementById('searchToggle');
+  const searchDropdown = document.getElementById('searchDropdown');
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  const searchResults = document.getElementById('searchResults');
+
+
+  // =====================================================================
+  // Mesin pencarian bersama (dropdown navbar + halaman hasil di index)
+  // =====================================================================
+  const list = v => (v === undefined || v === null || v === '') ? [] : [].concat(v);
+  const normText = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const has = v => v !== undefined && v !== null && String(v).trim() !== '' && String(v).trim() !== '-';
+
+  const MODEL_LABELS = {
+    name: 'Name', region: 'Region', city: 'City', studio: 'Studio', bio: 'Bio',
+    tags: 'Genre', languages: 'Languages', instagram: 'Instagram', twitter: 'X (Twitter)',
+    birthday: 'Birthday', bloodType: 'Blood type', debutYear: 'Debut year',
+    age: 'Age', height: 'Height', weight: 'Weight', badge: 'Badge',
+    altName: 'Alt name', code: 'Code', date: 'Date', deskripsi: 'Description', ket: 'Note',
+    measurements: 'Measurements', cupSize: 'Cup size', studioBadge: 'Studio badge'
+  };
+  const VIDEO_LABELS = {
+    title: 'Title', bio: 'Bio', model: 'Model', region: 'Region', genre: 'Genre',
+    tag: 'Tag', date: 'Date', duration: 'Duration', comments: 'Comments'
   };
 
-        const getPhotoList = m => (m && m.photo ? [m.photo].flat() : []);
-        let searchIndex = null;
-        let searchHits = [];
-        let searchActive = -1;
+  function flatten(value, key, out) {
+    if (value === null || value === undefined) return;
+    if (Array.isArray(value)) { value.forEach(v => flatten(v, key, out)); return; }
+    if (typeof value === 'object') {
+      Object.keys(value).forEach(k => { if (k !== 'photo') flatten(value[k], k, out); });
+      return;
+    }
+    out.push({ key, text: String(value) });
+  }
+  const finish = (entries, item) => {
+    entries.forEach(e => { e.norm = normText(e.text); });
+    return Object.assign(item, { entries, blob: entries.map(e => e.norm).join(' | ') });
+  };
 
-        const FIELD_LABELS = {
-            name: 'Nama', region: 'Region', city: 'Kota', studio: 'Studio', bio: 'Bio',
-            tags: 'Genre', languages: 'Bahasa', instagram: 'Instagram', twitter: 'X (Twitter)',
-            birthday: 'Ulang tahun', bloodType: 'Gol. darah', debutYear: 'Tahun debut',
-            age: 'Umur', height: 'Tinggi', weight: 'Berat', badge: 'Badge',
-            altName: 'Nama alternatif', code: 'Code', date: 'Date', deskripsi: 'Deskripsi', ket: 'Ket', measurements: 'Ukuran', cupSize: 'Cup size', studioBadge: 'Badge studio'
-        };
-        const fieldLabel = k => FIELD_LABELS[k] || k;
-        const normText = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let modelIdx = null, videoIdx = null;
+  function buildModelIdx() {
+    modelIdx = modelDatabase.map(m => {
+      const entries = [];
+      Object.keys(m).forEach(k => {
+        if (k === 'photo' || k === 'favorite' || k === 'auto') return;
+        const value = k === 'dataTable' && Array.isArray(m[k])
+          ? m[k].map(({ code, date, deskripsi, ket }) => ({ code, date, deskripsi, ket }))
+          : m[k];
+        flatten(value, k, entries);
+      });
+      return finish(entries, { m });
+    });
+  }
+  function buildVideoIdx() {
+    videoIdx = videoDatabase.map(v => {
+      const entries = [];
+      ['title', 'bio', 'model', 'region', 'genre', 'tag', 'date', 'duration'].forEach(k =>
+        list(v[k]).forEach(x => entries.push({ key: k, text: String(x) })));
+      list(v.comments).forEach(c => c && c.text && entries.push({ key: 'comments', text: String(c.text) }));
+      return finish(entries, { v });
+    });
+  }
 
-        function flattenEntries(value, key, out) {
-            if (value === null || value === undefined) return;
-            if (Array.isArray(value)) { value.forEach(v => flattenEntries(v, key, out)); return; }
-            if (typeof value === 'object') {
-                Object.keys(value).forEach(k => { if (k !== 'photo') flattenEntries(value[k], k, out); });
-                return;
-            }
-            out.push({ key, text: String(value) });
-        }
+  function labelsFor(item, tokens, labelMap, skip) {
+    const out = [];
+    item.entries.forEach(e => {
+      if (skip.includes(e.key)) return;
+      if (tokens.some(t => e.norm.includes(t))) {
+        const l = labelMap[e.key] || e.key;
+        if (!out.includes(l)) out.push(l);
+      }
+    });
+    return out;
+  }
+  const nameScore = (text, tokens) => { const n = normText(text || ''); return tokens.reduce((s, t) => s + (n.includes(t) ? 2 : 0), 0); };
 
-        function buildSearchIndex() {
-            searchIndex = modelDatabase.map(m => {
-                const entries = [];
-                Object.keys(m).forEach(k => {
-                    if (k === 'photo' || k === 'favorite') return;
-                    // Dari tabel, hanya code, date, deskripsi, dan ket yang ikut dicari (URL tidak)
-                    const value = k === 'dataTable' && Array.isArray(m[k])
-                        ? m[k].map(({ code, date, deskripsi, ket }) => ({ code, date, deskripsi, ket }))
-                        : m[k];
-                    flattenEntries(value, k, entries);
-                });
-                entries.forEach(e => { e.norm = normText(e.text); });
-                return { m, entries, blob: entries.map(e => e.norm).join(' | ') };
-            });
-        }
+  // query -> { tokens, models: [{m, labels}], videos: [{v, labels}] }
+  function query(raw) {
+    const tokens = normText(raw).split(/\s+/).filter(Boolean);
+    const res = { tokens, models: [], videos: [] };
+    if (!tokens.length) return res;
 
-        function highlight(text, tokens) {
-            const n = normText(text);
-            if (n.length !== text.length) return esc(text);
-            const marks = new Array(text.length).fill(false);
-            tokens.forEach(t => {
-                let p = n.indexOf(t);
-                while (p !== -1) {
-                    for (let k = p; k < p + t.length; k++) marks[k] = true;
-                    p = n.indexOf(t, p + t.length);
-                }
-            });
-            let out = '', open = false;
-            for (let k = 0; k < text.length; k++) {
-                if (marks[k] && !open) { out += '<mark>'; open = true; }
-                if (!marks[k] && open) { out += '</mark>'; open = false; }
-                out += esc(text[k]);
-            }
-            if (open) out += '</mark>';
-            return out;
-        }
+    if (typeof modelDatabase !== 'undefined') {
+      if (!modelIdx) buildModelIdx();
+      res.models = modelIdx
+        .filter(i => tokens.every(t => i.blob.includes(t)))
+        .map(i => ({ m: i.m, labels: labelsFor(i, tokens, MODEL_LABELS, ['name', 'slug']), score: nameScore(i.m.name, tokens) }))
+        .sort((a, b) => b.score - a.score);
+    }
+    if (typeof videoDatabase !== 'undefined') {
+      if (!videoIdx) buildVideoIdx();
+      res.videos = videoIdx
+        .filter(i => tokens.every(t => i.blob.includes(t)))
+        .map(i => ({ v: i.v, labels: labelsFor(i, tokens, VIDEO_LABELS, ['title']), score: nameScore(i.v.title, tokens) }))
+        .sort((a, b) => b.score - a.score || String(b.v.date || '').localeCompare(String(a.v.date || '')));
+    }
+    return res;
+  }
 
-        function runSearch() {
-            const raw = searchInput.value;
-            searchClear.classList.toggle('show', raw.length > 0);
-            const tokens = normText(raw).split(/\s+/).filter(Boolean);
-            searchActive = -1;
+  function highlight(text, tokens) {
+    const n = normText(text);
+    if (n.length !== text.length) return esc(text);
+    const marks = new Array(text.length).fill(false);
+    tokens.forEach(t => {
+      let p = n.indexOf(t);
+      while (p !== -1) {
+        for (let k = p; k < p + t.length; k++) marks[k] = true;
+        p = n.indexOf(t, p + t.length);
+      }
+    });
+    let out = '', open = false;
+    for (let k = 0; k < text.length; k++) {
+      if (marks[k] && !open) { out += '<mark>'; open = true; }
+      if (!marks[k] && open) { out += '</mark>'; open = false; }
+      out += esc(text[k]);
+    }
+    if (open) out += '</mark>';
+    return out;
+  }
 
-            if (!tokens.length) {
-                searchHits = [];
-                searchResults.innerHTML = '<div class="search-msg">Ketik kata kunci: nama, kota, studio, genre, bahasa, bio, dll.</div>';
-                return;
-            }
-            if (typeof modelDatabase === 'undefined') { searchResults.innerHTML = '<div class="search-msg">Data (lovely.js) belum ditemukan.</div>'; return; }
-            if (!searchIndex) buildSearchIndex();
+  // =====================================================================
+  // Dropdown: klik hasil = langsung ke link. Enter / tombol Search = halaman hasil
+  // =====================================================================
+  const PREVIEW = 5;
+  let activeIdx = -1;
 
-            const hits = searchIndex
-                .filter(i => tokens.every(t => i.blob.includes(t)))
-                .map(i => {
-                    const nameNorm = normText(i.m.name || '');
-                    return { i, score: tokens.reduce((s, t) => s + (nameNorm.includes(t) ? 2 : 0), 0) };
-                })
-                .sort((a, b) => b.score - a.score);
-            searchHits = hits.map(h => h.i);
+  const modelHref = m => BASE + 'lovely.html#model-' + encodeURIComponent(m.slug);
+  const videoHref = v => BASE + 'player.html?id=' + encodeURIComponent(v.slug);
+  const firstPhoto = m => (m && m.photo ? [m.photo].flat()[0] : '') || '';
 
-            if (!searchHits.length) {
-                searchResults.innerHTML = `<div class="search-msg">Tidak ada hasil untuk "${esc(raw)}"</div>`;
-                return;
-            }
+  function modelItem(r, tokens) {
+    const m = r.m, thumb = firstPhoto(m);
+    const sub = [m.region, m.studio, m.city].filter(has).map(esc).join(' • ');
+    return `<a class="search-item" href="${esc(modelHref(m))}">
+      ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : '<span class="search-ph"></span>'}
+      <div class="search-item-text">
+        <div class="search-item-name">${highlight(m.name || '', tokens)}<span class="search-type">Model</span></div>
+        ${sub ? `<div class="search-item-sub">${sub}</div>` : ''}
+        ${r.labels.length ? `<div class="search-item-match">Matched in: ${esc(r.labels.join(', '))}</div>` : ''}
+      </div></a>`;
+  }
+  function videoItem(r, tokens) {
+    const v = r.v;
+    const sub = [v.region, list(v.genre).join(', '), v.date].filter(has).map(esc).join(' • ');
+    return `<a class="search-item video" href="${esc(videoHref(v))}">
+      ${v.img ? `<img src="${esc(v.img)}" alt="" loading="lazy">` : '<span class="search-ph"></span>'}
+      <div class="search-item-text">
+        <div class="search-item-name">${highlight(v.title || '', tokens)}<span class="search-type video">Video</span></div>
+        ${sub ? `<div class="search-item-sub">${sub}</div>` : ''}
+        ${r.labels.length ? `<div class="search-item-match">Matched in: ${esc(r.labels.join(', '))}</div>` : ''}
+      </div></a>`;
+  }
 
-            const LIMIT = 30;
-            const items = searchHits.slice(0, LIMIT).map((i, idx) => {
-                const m = i.m;
-                const labels = [];
-                i.entries.forEach(e => {
-                    if (e.key === 'name' || e.key === 'slug') return;
-                    if (tokens.some(t => e.norm.includes(t))) {
-                        const l = fieldLabel(e.key);
-                        if (!labels.includes(l)) labels.push(l);
-                    }
-                });
-                const thumb = getPhotoList(m)[0] || '';
-                const sub = [m.region, m.studio, m.city].filter(Boolean).map(esc).join(' • ');
-                return `
-                    <button type="button" class="search-item" data-idx="${idx}" data-slug="${esc(m.slug)}">
-                        <img src="${esc(thumb)}" alt="" loading="lazy">
-                        <div class="search-item-text">
-                            <div class="search-item-name">${highlight(m.name || '', tokens)}</div>
-                            <div class="search-item-sub">${sub}</div>
-                            ${labels.length ? `<div class="search-item-match">Cocok di: ${esc(labels.join(', '))}</div>` : ''}
-                        </div>
-                    </button>`;
-            }).join('');
+  function renderDropdown() {
+    const raw = searchInput.value;
+    searchClear.classList.toggle('show', raw.length > 0);
+    activeIdx = -1;
+    const q = query(raw);
 
-            searchResults.innerHTML =
-                `<div class="search-count">${searchHits.length} hasil${searchHits.length > LIMIT ? ` (menampilkan ${LIMIT} teratas)` : ''}</div>` + items;
-        }
+    if (!q.tokens.length) {
+      searchResults.innerHTML = '<div class="search-msg">Type a keyword: model, title, region, genre, tag, etc.</div>';
+      return;
+    }
+    const total = q.models.length + q.videos.length;
+    if (!total) {
+      searchResults.innerHTML = `<div class="search-msg">No results for "${esc(raw)}"</div>`;
+      return;
+    }
+    let html = '';
+    if (q.models.length) {
+      html += `<div class="search-count">Models (${q.models.length})</div>` +
+        q.models.slice(0, PREVIEW).map(r => modelItem(r, q.tokens)).join('');
+    }
+    if (q.videos.length) {
+      html += `<div class="search-count">Videos (${q.videos.length})</div>` +
+        q.videos.slice(0, PREVIEW).map(r => videoItem(r, q.tokens)).join('');
+    }
+    html += `<button type="button" class="search-all" id="searchAll">See all ${total} ${total === 1 ? 'result' : 'results'} <span>Enter</span></button>`;
+    searchResults.innerHTML = html;
+  }
 
-        function setSearchActive(idx) {
-            const els = searchResults.querySelectorAll('.search-item');
-            if (!els.length) return;
-            searchActive = (idx + els.length) % els.length;
-            els.forEach((el, k) => el.classList.toggle('active', k === searchActive));
-            els[searchActive].scrollIntoView({ block: 'nearest' });
-        }
+  function setActive(idx) {
+    const els = searchResults.querySelectorAll('.search-item');
+    if (!els.length) return;
+    activeIdx = (idx + els.length) % els.length;
+    els.forEach((el, k) => el.classList.toggle('active', k === activeIdx));
+    els[activeIdx].scrollIntoView({ block: 'nearest' });
+  }
 
-        function openSearch() {
-            links.classList.remove('open');
-            searchDropdown.classList.add('open');
-            searchToggle.classList.add('active');
-            runSearch();
-            searchInput.focus();
-        }
+  function openSearch() {
+    links.classList.remove('open');
+    const nc = document.getElementById('navCat'); if (nc) nc.classList.remove('open');
+    searchDropdown.classList.add('open');
+    searchToggle.classList.add('active');
+    renderDropdown();
+    searchInput.focus();
+  }
+  function closeSearch() {
+    searchDropdown.classList.remove('open');
+    searchToggle.classList.remove('active');
+  }
 
-        function closeSearch() {
-            searchDropdown.classList.remove('open');
-            searchToggle.classList.remove('active');
-        }
+  // Enter / tombol Search: di index tampilkan hasil (SPA), di halaman lain pindah ke index
+  function submitSearch() {
+    const q = searchInput.value.trim();
+    if (!q) { searchInput.focus(); return; }
+    closeSearch();
+    if (typeof window.onSearchSubmit === 'function') window.onSearchSubmit(q);
+    else location.href = BASE + 'index.html#search=' + encodeURIComponent(q);
+  }
 
-        function selectSearchResult(slug) {
-            closeSearch();
-            location.href = 'lovely.html#model-' + slug;
-        }
+  searchToggle.addEventListener('click', () => searchDropdown.classList.contains('open') ? closeSearch() : openSearch());
+  searchInput.addEventListener('input', renderDropdown);
+  searchClear.addEventListener('click', () => { searchInput.value = ''; renderDropdown(); searchInput.focus(); });
+  document.getElementById('searchGo').addEventListener('click', submitSearch);
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeSearch();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      const items = searchResults.querySelectorAll('.search-item');
+      if (activeIdx >= 0 && items[activeIdx]) items[activeIdx].click();  // dipilih dengan panah -> langsung ke link
+      else submitSearch();
+    }
+  });
+  searchResults.addEventListener('click', e => {
+    if (e.target.closest('#searchAll')) submitSearch();
+    else if (e.target.closest('.search-item')) closeSearch();   // link jalan seperti biasa
+  });
+  document.addEventListener('click', e => {
+    if (!searchDropdown.contains(e.target) && !searchToggle.contains(e.target)) closeSearch();
+    if (!e.target.closest('.navbar')) links.classList.remove('open');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
-        searchToggle.addEventListener('click', () => {
-            searchDropdown.classList.contains('open') ? closeSearch() : openSearch();
+
+  // =====================================================================
+  // Categories: tag dari data.js, 4 terbanyak di dropdown + See all
+  // =====================================================================
+  const SiteTags = (() => {
+    const key = t => String(t).trim().toLowerCase();
+    function all() {
+      if (typeof videoDatabase === 'undefined') return [];
+      const map = new Map();
+      videoDatabase.forEach(v => {
+        const seen = new Set();
+        list(v.tag).forEach(t => {
+          const name = String(t).trim(), k = key(name);
+          if (!k || seen.has(k)) return;          // satu video dihitung sekali per tag
+          seen.add(k);
+          const e = map.get(k) || { tag: name, count: 0 };
+          e.count++; map.set(k, e);
         });
-        searchInput.addEventListener('input', runSearch);
-        searchClear.addEventListener('click', () => { searchInput.value = ''; runSearch(); searchInput.focus(); });
-        searchInput.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { closeSearch(); }
-            else if (e.key === 'ArrowDown') { e.preventDefault(); setSearchActive(searchActive + 1); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); setSearchActive(searchActive - 1); }
-            else if (e.key === 'Enter') {
-                const target = searchHits[searchActive >= 0 ? searchActive : 0];
-                if (target) selectSearchResult(target.m.slug);
-            }
-        });
-        searchResults.addEventListener('click', e => {
-            const btn = e.target.closest('.search-item');
-            if (btn) selectSearchResult(btn.dataset.slug);
-        });
-        document.addEventListener('click', e => {
-            if (!searchDropdown.contains(e.target) && !searchToggle.contains(e.target)) closeSearch();
-            if (!e.target.closest('.navbar')) links.classList.remove('open');
-        });
+      });
+      return [...map.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+    }
+    const videosFor = tag => (typeof videoDatabase === 'undefined' ? [] : videoDatabase)
+      .filter(v => list(v.tag).some(t => key(t) === key(tag)))
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const find = tag => all().find(x => key(x.tag) === key(tag)) || null;
+    const href = tag => BASE + 'index.html#tag=' + encodeURIComponent(tag);
+    return { all, top: n => all().slice(0, n), videosFor, find, href, categoriesHref: BASE + 'index.html#categories' };
+  })();
+
+  (function buildCategoryMenu() {
+    const navCat = document.getElementById('navCat');
+    const btn = document.getElementById('navCatBtn');
+    const menu = document.getElementById('catMenu');
+    if (typeof videoDatabase === 'undefined') { navCat.hidden = true; return; }
+
+    const top = SiteTags.top(4);
+    if (!top.length) {
+      const p = document.createElement('div'); p.className = 'cat-empty'; p.textContent = 'No categories yet';
+      menu.append(p);
+    }
+    top.forEach(({ tag, count }) => {
+      const a = document.createElement('a');
+      a.className = 'cat-item'; a.href = SiteTags.href(tag);
+      const name = document.createElement('span'); name.textContent = '#' + tag;
+      const c = document.createElement('b'); c.textContent = count;
+      a.append(name, c);
+      menu.append(a);
+    });
+    const all = document.createElement('a');
+    all.className = 'cat-all'; all.href = SiteTags.categoriesHref;
+    all.append('See all ');
+    const arrow = document.createElement('i'); arrow.className = 'fa-solid fa-arrow-right';
+    all.append(arrow);
+    menu.append(all);
+
+    const setOpen = open => { navCat.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', e => { e.stopPropagation(); setOpen(!navCat.classList.contains('open')); closeSearch(); });
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', e => { if (!navCat.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  })();
+
+  window.Navbar = {
+    setActive(name) {
+      links.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
+    },
+    setSearchValue(q) { searchInput.value = q; searchClear.classList.toggle('show', !!q); },
+    closeSearch,
+    base: BASE
+  };
+  window.SiteSearch = { query, highlight };
+  window.SiteTags = SiteTags;
 })();

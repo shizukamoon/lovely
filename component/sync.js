@@ -77,7 +77,7 @@
       languages: [],
       debutYear: '-',
       tags: genres,
-      bio: 'Profil dibuat otomatis dari data video. Lengkapi datanya di lovely.js.',
+      bio: 'Profile created automatically from video data. Complete the details in lovely.js.',
       social: { instagram: '-', twitter: '-' },
       photo: [placeholder(name)],
       // Tabel diisi otomatis dari video yang memuat model ini

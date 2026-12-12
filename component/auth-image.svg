@@ -7,5 +7,5 @@
   <circle cx="40" cy="450" r="140" fill="#fff" opacity=".06"/>
   <path d="M200 270C110 215 105 135 155 125c24-4 40 12 45 28 5-16 21-32 45-28 50 10 45 90-45 145z" fill="#fff" opacity=".95"/>
   <text x="200" y="340" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="46" font-weight="700" fill="#fff">lovely</text>
-  <text x="200" y="372" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="15" fill="#fff" opacity=".8">Koleksi favorit kamu</text>
+  <text x="200" y="372" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="15" fill="#fff" opacity=".8">Your favorite collection</text>
 </svg>

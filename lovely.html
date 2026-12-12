@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -436,14 +436,14 @@
     <div id="detailView" class="view-section">
         <main class="container">
             <button type="button" class="back-btn" onclick="goBack()">
-                <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar
+                <i class="fa-solid fa-arrow-left"></i> Back to List
             </button>
             <div class="detail-card">
                 <!-- Kolom Kiri: Foto Utama + Tombol Custom (Khusus Desktop/PC) -->
                 <div class="detail-photo-col">
                     <div class="detail-photo-wrap">
                         <img id="detailPhoto" class="detail-photo" src="" alt="" onclick="openPhotoViewer(currentPhotoIndex)">
-                        <div class="photo-hint" id="photoHint">Klik foto untuk melihat galeri</div>
+                        <div class="photo-hint" id="photoHint">Click photo to view gallery</div>
                     </div>
                     <!-- Tombol Custom Desktop (di sebelah kiri, di bawah foto) -->
                     <div class="desktop-buttons-wrap" id="desktopButtonsContainer" style="display: none;">
@@ -487,19 +487,19 @@
                     <div id="detailTableSection" style="display: none;">
                         <h3 class="detail-section-title">Data Table</h3>
                         <div class="table-controls">
-                            <label>Urutkan
+                            <label>Sort
                                 <select id="tableSort">
                                     <option value="newest">Newest</option>
                                     <option value="oldest">Oldest</option>
                                 </select>
                             </label>
-                            <label>Tampilkan
+                            <label>Show
                                 <select id="tablePerPage">
                                     <option value="5">5</option>
                                     <option value="10">10</option>
                                     <option value="15">15</option>
                                 </select>
-                                per halaman
+                                per page
                             </label>
                         </div>
                         <div class="table-wrap">
@@ -510,8 +510,8 @@
                                         <th>Img</th>
                                         <th>Code</th>
                                         <th>Date</th>
-                                        <th>Deskripsi</th>
-                                        <th>Ket</th>
+                                        <th>Description</th>
+                                        <th>Note</th>
                                     </tr>
                                 </thead>
                                 <tbody id="detailTableBody"></tbody>
@@ -620,7 +620,7 @@
             modelGrid.innerHTML = "";
 
             if (total === 0) {
-                modelGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#777; padding:40px;">Belum ada model favorit.</p>';
+                modelGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#777; padding:40px;">No favorite models yet.</p>';
                 renderPagination(0);
                 return;
             }
@@ -744,10 +744,10 @@
 
             const photoHint = document.getElementById('photoHint');
             if (photos.length > 1) {
-                photoHint.innerText = `Klik foto untuk melihat galeri (${photos.length} foto)`;
+                photoHint.innerText = `Click photo to view gallery (${photos.length} photos)`;
                 photoHint.style.display = 'block';
             } else {
-                photoHint.innerText = 'Klik foto untuk memperbesar';
+                photoHint.innerText = 'Click photo to enlarge';
                 photoHint.style.display = 'block';
             }
 
@@ -891,7 +891,7 @@
             const rows = all.slice(start, start + tablePerPage);
 
             document.getElementById('tableInfo').innerText =
-                all.length ? `Menampilkan ${start + 1}-${start + rows.length} dari ${all.length} data` : '';
+                all.length ? `Showing ${start + 1}-${start + rows.length} of ${all.length} entries` : '';
             buildPagination(document.getElementById('tablePagination'), pageCount, tablePage, p => {
                 tablePage = p;
                 renderDataTable(m);
@@ -899,12 +899,12 @@
 
             document.getElementById('detailTableBody').innerHTML = rows.map((row, i) => {
                 const thumb = row.img
-                    ? `<button type="button" class="table-thumb-btn" data-img="${esc(row.img)}" data-alt="${esc(row.code || '')}" aria-label="Lihat gambar">
+                    ? `<button type="button" class="table-thumb-btn" data-img="${esc(row.img)}" data-alt="${esc(row.code || '')}" aria-label="View image">
                            <img class="table-thumb" src="${esc(row.img)}" alt="${esc(row.code || '')}" loading="lazy">
                        </button>`
                     : '<span>-</span>';
                 const link = row.link
-                    ? `<a class="table-link" href="${esc(row.link)}" target="_blank" rel="noopener noreferrer" title="Buka link" aria-label="Buka link">
+                    ? `<a class="table-link" href="${esc(row.link)}" target="_blank" rel="noopener noreferrer" title="Open link" aria-label="Open link">
                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
                        </a>`
                     : '';

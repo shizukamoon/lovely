@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,6 +57,9 @@
     .rel-meta { font-size:.72rem; color:#888; display:flex; gap:10px; flex-wrap:wrap; }
     .rel-meta i { color:var(--accent); margin-right:3px; }
     .rel-why { font-size:.7rem; color:var(--accent); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .rel-more { width:100%; padding:10px; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:8px; font-weight:600; font-size:.85rem; cursor:pointer; }
+    .rel-more:hover { background:var(--accent); color:#fff; }
+    .rel-more[hidden] { display:none; }
     .side-empty { background:#fff; border-radius:10px; padding:18px; text-align:center; font-size:.85rem; color:#888; }
     .notfound { text-align:center; background:#fff; border-radius:12px; padding:50px 20px; color:#777; }
     @media (max-width:900px) {
@@ -122,7 +125,7 @@
       } else {
         if (safeUrl(v.img)) { const im = h('img'); im.src = safeUrl(v.img); im.alt = ''; im.onerror = () => im.remove(); box.append(im); }
         const e = h('div', 'player-empty');
-        e.append(icon('fa-solid fa-circle-play'), h('div', '', 'Video belum tersedia'));
+        e.append(icon('fa-solid fa-circle-play'), h('div', '', 'Video not available'));
         box.append(e);
       }
       return box;
@@ -149,11 +152,10 @@
           (b.sm.length > 0) - (a.sm.length > 0) ||
           b.sm.length - a.sm.length ||
           b.st.length - a.st.length ||
-          String(b.x.date || '').localeCompare(String(a.x.date || '')))
-        .slice(0, 8);
+          String(b.x.date || '').localeCompare(String(a.x.date || '')));
     }
 
-    function viewText(n) { n = Number(n) || 0; return n.toLocaleString('id-ID') + (n === 1 ? ' view' : ' views'); }
+    function viewText(n) { n = Number(n) || 0; return n.toLocaleString('en-US') + (n === 1 ? ' view' : ' views'); }
 
     function relCard(r) {
       const v = r.x;
@@ -164,7 +166,7 @@
       const info = h('div', 'rel-info');
       info.append(h('div', 'rel-title', v.title));
       const meta = h('div', 'rel-meta');
-      meta.append(metaItem('fa-regular fa-eye', (Number(v.views) || 0).toLocaleString('id-ID')));
+      meta.append(metaItem('fa-regular fa-eye', (Number(v.views) || 0).toLocaleString('en-US')));
       if (v.date) meta.append(metaItem('fa-regular fa-calendar', v.date));
       info.append(meta);
       const why = r.sm.length ? 'Model: ' + r.sm.join(', ') : r.st.map(t => '#' + t).join(' ');
@@ -178,14 +180,14 @@
       const db = typeof videoDatabase === 'undefined' ? [] : videoDatabase;
       const v = db.find(x => x.slug === id);
 
-      const back = h('a', 'back'); back.href = 'index.html'; back.append(icon('fa-solid fa-arrow-left'), ' Kembali');
+      const back = h('a', 'back'); back.href = 'index.html'; back.append(icon('fa-solid fa-arrow-left'), ' Back');
       root.replaceChildren(back);
 
       if (!v) {
         const n = h('div', 'notfound');
-        n.append(h('h2', '', 'Video tidak ditemukan'), h('p', 'muted', 'Cek link atau data di data.js.'));
+        n.append(h('h2', '', 'Video not found'), h('p', 'muted', 'Check the link or data.js.'));
         root.append(n);
-        document.title = 'lovely - Tidak ditemukan';
+        document.title = 'lovely - Not found';
         return;
       }
       document.title = v.title + ' - lovely';
@@ -205,6 +207,7 @@
       if (v.duration) meta.append(metaItem('fa-regular fa-clock', v.duration));
       if (v.rate !== undefined && v.rate !== '') meta.append(metaItem('fa-solid fa-star', Number(v.rate).toFixed(1) + ' / 5'));
       meta.append(metaItem('fa-regular fa-eye', viewText(v.views)));
+      if (v.favorite === true || v.favorite === 'true') { const f = metaItem('fa-solid fa-heart', 'Favorite'); f.style.color = 'var(--accent)'; f.style.fontWeight = '600'; meta.append(f); }
       info.append(meta);
 
       // Satu baris: region, genre, model, tag
@@ -214,11 +217,11 @@
       list(v.model).forEach(m => {
         const found = resolveModel(m);
         const c = found ? h('a', 'chip model') : h('span', 'chip model');
-        if (found) c.href = 'lovely.html#model-' + found.slug;
+        if (found) { c.href = 'index.html#model=' + encodeURIComponent(found.slug); c.title = 'Show all videos of ' + found.name; }
         c.append(icon('fa-solid fa-user'), found ? found.name : String(m));
         chips.append(c);
       });
-      list(v.tag).forEach(t => chips.append(h('span', 'chip tag', '#' + t)));
+      list(v.tag).forEach(t => { const a = h('a', 'chip tag', '#' + t); a.href = 'index.html#tag=' + encodeURIComponent(t); chips.append(a); });
       if (chips.children.length) info.append(chips);
 
       if (v.bio) { info.append(h('h3', 'sec-title', 'Bio'), h('div', 'bio', v.bio)); }
@@ -232,16 +235,16 @@
           const a = h('a', 'cbtn'); a.href = safeUrl(b.url); a.target = '_blank'; a.rel = 'noopener noreferrer';
           a.style.background = bg; a.style.color = textOn(bg);
           if (safeUrl(b.img)) { const im = h('img'); im.src = safeUrl(b.img); im.alt = ''; im.onerror = () => im.remove(); a.append(im); }
-          a.append(b.text || 'Buka');
+          a.append(b.text || 'Open');
           wrap.append(a);
         });
         info.append(wrap);
       }
 
-      // Komentar: hanya admin, diisi lewat data.js (read-only di halaman)
+      // Comments: hanya admin, diisi lewat data.js (read-only di halaman)
       const comments = list(v.comments);
-      info.append(h('h3', 'sec-title', 'Komentar Admin (' + comments.length + ')'));
-      if (!comments.length) info.append(h('p', 'muted', 'Belum ada komentar.'));
+      info.append(h('h3', 'sec-title', 'Admin Comments (' + comments.length + ')'));
+      if (!comments.length) info.append(h('p', 'muted', 'No comments yet.'));
       comments.forEach(c => {
         const box = h('div', 'comment');
         const head = h('div', 'comment-head');
@@ -253,10 +256,25 @@
       main.append(info);
 
       // Sidebar: video terkait
-      side.append(h('h3', 'side-title', 'Video Terkait'));
+      side.append(h('h3', 'side-title', 'Related Videos'));
       const rel = relatedTo(v);
-      if (!rel.length) side.append(h('div', 'side-empty', 'Belum ada video terkait.'));
-      rel.forEach(r => side.append(relCard(r)));
+      if (!rel.length) {
+        side.append(h('div', 'side-empty', 'No related videos yet.'));
+      } else {
+        const STEP = 5;
+        let shown = 0;
+        const holder = h('div');
+        const more = h('button', 'rel-more'); more.type = 'button';
+        const showMore = () => {
+          rel.slice(shown, shown + STEP).forEach(r => holder.append(relCard(r)));
+          shown = Math.min(rel.length, shown + STEP);
+          more.hidden = shown >= rel.length;
+          more.textContent = 'Load more (' + (rel.length - shown) + ' left)';
+        };
+        more.addEventListener('click', showMore);
+        side.append(holder, more);
+        showMore();
+      }
     }
     render();
   </script>

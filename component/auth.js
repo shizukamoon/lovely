@@ -23,7 +23,7 @@
   document.body.insertAdjacentHTML('beforeend', `
   <div class="auth-overlay" id="authOverlay">
     <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-      <button type="button" class="auth-close" id="authClose" aria-label="Tutup">&times;</button>
+      <button type="button" class="auth-close" id="authClose" aria-label="Close">&times;</button>
       <div class="auth-image" aria-hidden="true"></div>
       <div class="auth-body">
         <h2 class="auth-title" id="authTitle"></h2>
@@ -31,8 +31,8 @@
         <form class="auth-form" id="authForm" novalidate>
           <label>Username<input id="authUser" autocomplete="username" maxlength="24"></label>
           <label>Password<input id="authPass" type="password"></label>
-          <label id="authConfirmWrap">Ulangi password<input id="authConfirm" type="password" autocomplete="new-password"></label>
-          <label class="auth-show"><input type="checkbox" id="authShow"> Tampilkan password</label>
+          <label id="authConfirmWrap">Confirm password<input id="authConfirm" type="password" autocomplete="new-password"></label>
+          <label class="auth-show"><input type="checkbox" id="authShow"> Show password</label>
           <div class="auth-error" id="authError" role="alert"></div>
           <button type="submit" class="auth-submit" id="authSubmit"></button>
         </form>
@@ -48,11 +48,11 @@
   function setMode(next) {
     mode = next;
     const reg = mode === 'register';
-    $('authTitle').textContent = reg ? 'Buat Akun' : 'Selamat Datang';
-    $('authSub').textContent = reg ? 'Daftar dulu, cuma sebentar.' : 'Masuk ke akun lovely kamu.';
-    $('authSubmit').textContent = reg ? 'Daftar' : 'Masuk';
-    $('authAsk').textContent = reg ? 'Sudah punya akun?' : 'Belum punya akun?';
-    $('authSwitch').textContent = reg ? 'Masuk' : 'Daftar';
+    $('authTitle').textContent = reg ? 'Create Account' : 'Welcome Back';
+    $('authSub').textContent = reg ? 'Sign up, it only takes a moment.' : 'Sign in to your lovely account.';
+    $('authSubmit').textContent = reg ? 'Sign Up' : 'Sign In';
+    $('authAsk').textContent = reg ? 'Already have an account?' : "Don't have an account?";
+    $('authSwitch').textContent = reg ? 'Sign In' : 'Sign Up';
     $('authConfirmWrap').hidden = !reg;
     $('authPass').autocomplete = reg ? 'new-password' : 'current-password';
     $('authError').textContent = '';
@@ -109,8 +109,8 @@
     const password = $('authPass').value;
     const fail = msg => { $('authError').textContent = msg; };
 
-    if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) return fail('Username 3-24 karakter: huruf, angka, atau _');
-    if (password.length < 6) return fail('Password minimal 6 karakter.');
+    if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) return fail('Username must be 3-24 characters: letters, numbers, or _');
+    if (password.length < 6) return fail('Password must be at least 6 characters.');
 
     try {
       const users = read(USERS, {});
@@ -118,18 +118,18 @@
       const hashed = await hash(key + ':' + password);
 
       if (mode === 'register') {
-        if (exists) return fail('Username sudah dipakai.');
-        if (password !== $('authConfirm').value) return fail('Password tidak sama.');
+        if (exists) return fail('Username is already taken.');
+        if (password !== $('authConfirm').value) return fail('Passwords do not match.');
         users[key] = { username, password: hashed };
         write(USERS, users);
       } else if (!exists || users[key].password !== hashed) {
-        return fail('Username atau password salah.');
+        return fail('Incorrect username or password.');
       }
       write(SESSION, users[key].username);
       close();
       render();
     } catch {
-      fail('Browser menolak menyimpan data (cek mode private / izin storage).');
+      fail('The browser refused to save data (check private mode / storage permission).');
     }
   });
 

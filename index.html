@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,18 +24,52 @@
     .page-head { display:flex; justify-content:space-between; align-items:center; margin:34px 0 18px; }
     .page-head h2 { font-size:1.4rem; color:var(--dark); }
     .page-head a { color:var(--accent); font-weight:600; font-size:.9rem; text-decoration:none; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:18px; }
-    .card { border-radius:10px; overflow:hidden; background:#000; box-shadow:0 4px 8px rgba(0,0,0,.08); text-decoration:none; transition:transform .3s,box-shadow .3s; }
+    .slider { position:relative; }
+    .slider-track { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:6px 2px 14px; scrollbar-width:none; }
+    .slider-track::-webkit-scrollbar { display:none; }
+    .card { position:relative; flex:0 0 190px; scroll-snap-align:start; border-radius:10px; overflow:hidden; background:#000; box-shadow:0 4px 8px rgba(0,0,0,.08); text-decoration:none; transition:transform .3s,box-shadow .3s; }
     .card:hover { transform:translateY(-5px); box-shadow:0 8px 16px rgba(233,69,96,.25); }
     .card img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top; background:#ddd; }
-    .card div { color:#fff; font-size:.8rem; font-weight:600; text-align:center; padding:9px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .card .cname { color:#fff; font-size:.8rem; font-weight:600; text-align:center; padding:9px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .card .ccount { position:absolute; top:8px; right:8px; background:rgba(0,0,0,.72); color:#fff; font-size:.65rem; font-weight:600; padding:2px 8px; border-radius:10px; }
+    .slider-btn { position:absolute; top:calc(50% - 20px); z-index:3; width:40px; height:40px; border-radius:50%; border:none; background:#fff; color:var(--dark); box-shadow:0 3px 10px rgba(0,0,0,.25); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .slider-btn:hover { background:var(--accent); color:#fff; }
+    .slider-btn.prev { left:-14px; }
+    .slider-btn.next { right:-14px; }
     .empty { grid-column:1/-1; text-align:center; color:#777; padding:40px; background:#fff; border-radius:12px; }
+    .pagination { display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap; margin:28px 0 10px; }
+    .page-btn { padding:8px 14px; border:1px solid #ddd; background:#fff; color:#333; cursor:pointer; border-radius:6px; font-weight:500; transition:all .3s; }
+    .page-btn:hover:not(:disabled) { background:#f1f1f1; border-color:#bbb; }
+    .page-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .page-btn:disabled { background:#f9f9f9; color:#ccc; border-color:#eee; cursor:not-allowed; }
+    .page-dots { padding:8px 6px; color:#777; font-weight:500; }
+    .back-home { display:inline-flex; align-items:center; gap:8px; color:var(--dark); font-weight:600; font-size:.95rem; text-decoration:none; margin-bottom:6px; }
+    .back-home:hover { color:var(--accent); }
+    .sub-head { font-size:1.1rem; font-weight:700; color:var(--dark); margin:22px 0 14px; }
+    .mgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:14px; }
+    .mgrid .card { flex:none; }
+    .cmatch { background:#000; color:#f0a0ae; font-size:.65rem; text-align:center; padding:0 8px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vmatch { font-size:.72rem; color:var(--accent); font-weight:600; }
+    mark { background:#ffe1e6; color:var(--accent); border-radius:3px; padding:0 1px; }
+    .tag-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+    .tag-card { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border-radius:10px; padding:16px 18px; box-shadow:0 4px 8px rgba(0,0,0,.08); text-decoration:none; color:var(--dark); font-weight:600; transition:transform .25s,box-shadow .25s; }
+    .tag-card:hover { transform:translateY(-3px); box-shadow:0 8px 16px rgba(233,69,96,.25); color:var(--accent); }
+    .tag-card span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tag-card b { flex-shrink:0; background:var(--accent); color:#fff; font-size:.72rem; border-radius:10px; padding:2px 10px; }
+    .model-head { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:6px 0 22px; }
+    .model-avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; object-position:top; border:3px solid var(--accent); background:#ddd; flex-shrink:0; }
+    .model-info { min-width:0; }
+    .model-info h2 { font-size:1.5rem; color:var(--dark); }
+    .model-info span { font-size:.9rem; color:#777; }
+    .model-head .btn { margin-left:auto; }
+    [hidden] { display:none !important; }
     .vgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
     .vcard { display:flex; flex-direction:column; min-width:0; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 8px rgba(0,0,0,.08); text-decoration:none; color:inherit; transition:transform .3s,box-shadow .3s; }
     .vcard:hover { transform:translateY(-5px); box-shadow:0 8px 16px rgba(233,69,96,.25); }
     .vthumb { position:relative; aspect-ratio:16/9; background:linear-gradient(135deg,var(--dark),var(--blue)); overflow:hidden; }
     .vthumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .vthumb .dur { position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.75); color:#fff; font-size:.72rem; font-weight:600; padding:2px 8px; border-radius:5px; }
+    .vfav { position:absolute; top:8px; right:8px; z-index:2; width:28px; height:28px; border-radius:50%; background:#fff; color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:.8rem; box-shadow:0 2px 6px rgba(0,0,0,.3); }
     .vribbon { position:absolute; top:0; left:0; width:100px; height:100px; overflow:hidden; z-index:2; pointer-events:none; }
     .vribbon span { position:absolute; top:20px; left:-34px; width:140px; padding:4px 0; background:#000; color:#fff; font-size:.58rem; font-weight:700; text-transform:uppercase; text-align:center; letter-spacing:.5px; transform:rotate(-45deg); box-shadow:0 2px 5px rgba(0,0,0,.4); }
     .vbody { padding:14px 16px 16px; display:flex; flex-direction:column; gap:9px; flex:1; min-width:0; }
@@ -48,14 +82,16 @@
     .vmeta .views i { color:var(--accent); }
     .vmeta .rate i { color:#f5a623; }
     .vbio { font-size:.82rem; color:#666; line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .vmore { display:block; margin:24px auto 0; padding:10px 26px; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:8px; font-weight:600; cursor:pointer; }
-    .vmore:hover { background:var(--accent); color:#fff; }
-    .vmore[hidden] { display:none; }
     @media (max-width:768px) {
       .hero { padding:36px 22px; }
       .hero h1 { font-size:1.6rem; }
-      .grid { grid-template-columns:repeat(2,1fr); gap:12px; }
-      .vgrid { grid-template-columns:1fr; }
+        .vgrid { grid-template-columns:1fr; }
+      .tag-grid { grid-template-columns:repeat(2,1fr); }
+      .model-head .btn { margin-left:0; width:100%; text-align:center; }
+      .card { flex-basis:150px; }
+      .slider-btn { width:34px; height:34px; }
+      .slider-btn.prev { left:-6px; }
+      .slider-btn.next { right:-6px; }
     }
   </style>
 </head>
@@ -63,32 +99,91 @@
   <div id="navbar"></div>
 
   <main class="container">
+    <div id="homeView">
     <section class="hero">
       <h1 id="greeting"></h1>
-      <p>Kumpulan koleksi favorit untuk belajar dan hiburan, rapi di satu tempat.</p>
+      <p>A collection of favorites for learning and entertainment, neatly in one place.</p>
       <div class="hero-actions">
-        <a class="btn" href="lovely.html#home">Lihat All Models</a>
-        <button type="button" class="btn outline" id="heroLogin">Login / Daftar</button>
+        <a class="btn" href="lovely.html#home">View All Models</a>
+        <button type="button" class="btn outline" id="heroLogin">Login / Sign Up</button>
       </div>
     </section>
 
     <div class="page-head">
-      <h2>Pilihan Model</h2>
-      <a href="lovely.html#home">Lihat semua &rarr;</a>
+      <h2>Featured Models</h2>
+      <a href="lovely.html#home">View all &rarr;</a>
     </div>
-    <div class="grid" id="featured"></div>
+    <div class="slider">
+      <button type="button" class="slider-btn prev" id="sliderPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="slider-track" id="featured"></div>
+      <button type="button" class="slider-btn next" id="sliderNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
 
     <div class="page-head">
-      <h2>Video Terbaru</h2>
+      <h2>Latest Videos</h2>
       <span class="count" id="videoCount" style="font-size:.9rem;color:#777"></span>
     </div>
     <div class="vgrid" id="videos"></div>
-    <button type="button" class="vmore" id="videoMore" hidden>Tampilkan lebih banyak</button>
+    <div class="pagination" id="videoPagination"></div>
+    </div>
+
+    <section id="searchView" hidden>
+      <a href="index.html" class="back-home" id="searchBack"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      <div class="page-head">
+        <h2 id="searchTitle"></h2>
+        <span id="searchCount" style="font-size:.9rem;color:#777"></span>
+      </div>
+      <div id="searchBody"></div>
+      <div class="pagination" id="searchPagination"></div>
+    </section>
+
+    <section id="favoritesView" hidden>
+      <a href="index.html" class="back-home" data-home><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      <div class="page-head">
+        <h2><i class="fa-solid fa-heart" style="color:var(--accent)"></i> Favorites</h2>
+        <span id="favCount" style="font-size:.9rem;color:#777"></span>
+      </div>
+      <div id="favBody"></div>
+      <div class="pagination" id="favPagination"></div>
+    </section>
+
+    <section id="categoriesView" hidden>
+      <a href="index.html" class="back-home" data-home><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      <div class="page-head">
+        <h2>Categories</h2>
+        <span id="catCount" style="font-size:.9rem;color:#777"></span>
+      </div>
+      <div class="tag-grid" id="tagGrid"></div>
+    </section>
+
+    <section id="modelView" hidden>
+      <a href="index.html" class="back-home" data-home><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      <div class="model-head">
+        <img id="modelAvatar" class="model-avatar" alt="" hidden>
+        <div class="model-info">
+          <h2 id="modelTitle"></h2>
+          <span id="modelCount"></span>
+        </div>
+        <a id="modelProfile" class="btn" href="lovely.html"><i class="fa-regular fa-user"></i> View Profile</a>
+      </div>
+      <div class="vgrid" id="modelVideos"></div>
+      <div class="pagination" id="modelPagination"></div>
+    </section>
+
+    <section id="tagView" hidden>
+      <a href="#categories" class="back-home"><i class="fa-solid fa-arrow-left"></i> All Categories</a>
+      <div class="page-head">
+        <h2 id="tagTitle"></h2>
+        <span id="tagCount" style="font-size:.9rem;color:#777"></span>
+      </div>
+      <div class="vgrid" id="tagVideos"></div>
+      <div class="pagination" id="tagPagination"></div>
+    </section>
   </main>
 
   <div id="footer"></div>
 
-  <!-- Data model (file kamu yang sudah ada) -->
+  <!-- Data -->
   <script src="lovely.js"></script>
   <script src="data.js"></script>
   <script src="component/sync.js"></script>
@@ -102,7 +197,7 @@
       const h1 = document.getElementById('greeting');
       const accent = document.createElement('span');
       accent.textContent = user || 'lovely';
-      h1.replaceChildren(user ? 'Halo, ' : 'Selamat datang di ', accent);
+      h1.replaceChildren(user ? 'Hello, ' : 'Welcome to ', accent);
       document.getElementById('heroLogin').hidden = !!user;
     });
   </script>
@@ -110,108 +205,403 @@
   <script>
     document.getElementById('heroLogin').addEventListener('click', () => Auth.open('login'));
 
-    (function renderFeatured() {
-      const grid = document.getElementById('featured');
-      const list = typeof modelDatabase === 'undefined' ? [] : modelDatabase.slice(0, 6);
-      if (!list.length) {
-        const p = document.createElement('p');
-        p.className = 'empty';
-        p.textContent = 'Belum ada data. Taruh index.html satu folder dengan lovely.js.';
-        return grid.append(p);
+    // ---------- helper ----------
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const ic = cls => { const i = document.createElement('i'); i.className = cls; return i; };
+    const asList = v => (v === undefined || v === null || v === '') ? [] : [].concat(v);
+
+    // jumlah video per model (satu video dihitung sekali per model)
+    const modelCounts = (() => {
+      const counts = new Map();
+      if (typeof videoDatabase !== 'undefined' && typeof findModel === 'function') {
+        videoDatabase.forEach(v => {
+          new Set(asList(v.model).map(r => (findModel(r) || {}).slug).filter(Boolean))
+            .forEach(sl => counts.set(sl, (counts.get(sl) || 0) + 1));
+        });
       }
-      list.forEach(m => {
-        const card = document.createElement('a');
-        card.className = 'card';
-        card.href = 'lovely.html#model-' + m.slug;
-        const img = document.createElement('img');
-        img.src = [m.photo].flat()[0] || '';
-        img.alt = m.name;
-        img.loading = 'lazy';
-        const name = document.createElement('div');
-        name.textContent = m.name;
-        card.append(img, name);
-        grid.append(card);
+      return counts;
+    })();
+
+    function pagination(container, pageCount, page, onSelect) {
+      container.replaceChildren();
+      container.style.display = pageCount <= 1 ? 'none' : 'flex';
+      if (pageCount <= 1) return;
+      const btn = (label, fn, opts = {}) => {
+        const b = el('button', 'page-btn' + (opts.active ? ' active' : ''));
+        b.type = 'button';
+        if (typeof label === 'string') b.textContent = label; else b.append(label);
+        b.disabled = !!opts.disabled;
+        b.addEventListener('click', fn);
+        return b;
+      };
+      container.append(btn(ic('fa-solid fa-chevron-left'), () => onSelect(page - 1), { disabled: page === 1 }));
+      let pages;
+      if (pageCount <= 7) pages = Array.from({ length: pageCount }, (_, i) => i + 1);
+      else if (page <= 3) pages = [1, 2, 3, '...', pageCount - 1, pageCount];
+      else if (page >= pageCount - 2) pages = [1, 2, '...', pageCount - 2, pageCount - 1, pageCount];
+      else pages = [1, '...', page - 1, page, page + 1, '...', pageCount];
+      pages.forEach(p => container.append(p === '...' ? el('span', 'page-dots', '...') : btn(String(p), () => onSelect(p), { active: p === page })));
+      container.append(btn(ic('fa-solid fa-chevron-right'), () => onSelect(page + 1), { disabled: page === pageCount }));
+    }
+
+    // ---------- kartu model ----------
+    function modelCard(m, match) {
+      const card = el('a', 'card');
+      card.href = 'lovely.html#model-' + m.slug;
+      const img = el('img'); img.src = [m.photo].flat()[0] || ''; img.alt = m.name; img.loading = 'lazy';
+      card.append(img, el('div', 'cname', m.name));
+      if (match) card.append(el('div', 'cmatch', 'Matched in: ' + match));
+      const c = modelCounts.get(m.slug) || 0;
+      if (c > 0) card.append(el('span', 'ccount', c + (c === 1 ? ' video' : ' videos')));
+      return card;
+    }
+
+    // ---------- kartu video ----------
+    function videoCard(v, match) {
+      const a = el('a', 'vcard');
+      a.href = 'player.html?id=' + encodeURIComponent(v.slug);
+
+      const thumb = el('div', 'vthumb');
+      if (v.img) {
+        const im = el('img'); im.src = v.img; im.alt = v.title; im.loading = 'lazy';
+        im.onerror = () => im.remove();
+        thumb.append(im);
+      }
+      if (v.recommended === true || v.recommended === 'true' || v.recomended === true) {
+        const r = el('div', 'vribbon'); r.append(el('span', '', 'Recommended'));
+        thumb.append(r);
+      }
+      if (v.favorite === true || v.favorite === 'true') {
+        const f = el('span', 'vfav'); f.title = 'Favorite'; f.append(ic('fa-solid fa-heart'));
+        thumb.append(f);
+      }
+      if (v.duration) thumb.append(el('span', 'dur', v.duration));
+
+      const body = el('div', 'vbody');
+      const t = el('div', 'vtitle', v.title); t.title = v.title;
+      body.append(t);
+
+      const chips = el('div', 'vchips');
+      if (v.region) chips.append(el('span', 'vchip', v.region));
+      asList(v.genre).forEach(g => chips.append(el('span', 'vchip dark', g)));
+      if (chips.children.length) body.append(chips);
+
+      const meta = el('div', 'vmeta');
+      if (v.date) { const d = el('span', 'date'); d.append(ic('fa-regular fa-calendar'), v.date); meta.append(d); }
+      const n = Number(v.views) || 0;
+      const w = el('span', 'views'); w.title = n.toLocaleString('en-US') + (n === 1 ? ' view' : ' views');
+      w.append(ic('fa-regular fa-eye'), n.toLocaleString('en-US'));
+      meta.append(w);
+      if (v.rate !== undefined && v.rate !== '') { const r = el('span', 'rate'); r.append(ic('fa-solid fa-star'), Number(v.rate).toFixed(1)); meta.append(r); }
+      body.append(meta);
+
+      if (v.bio) body.append(el('div', 'vbio', v.bio));
+      if (match) body.append(el('div', 'vmatch', 'Matched in: ' + match));
+
+      a.append(thumb, body);
+      return a;
+    }
+
+    // ---------- Featured models: slider, urut dari model terbanyak di data.js ----------
+    (function renderFeatured() {
+      const track = document.getElementById('featured');
+      const models = typeof modelDatabase === 'undefined' ? [] : modelDatabase;
+      if (!models.length) {
+        const p = el('p', 'empty', 'No data yet. Put index.html in the same folder as lovely.js.');
+        p.style.flex = '1';
+        track.append(p);
+        document.getElementById('sliderPrev').hidden = document.getElementById('sliderNext').hidden = true;
+        return;
+      }
+      models
+        .map((m, i) => ({ m, i, c: modelCounts.get(m.slug) || 0 }))
+        .sort((a, b) => b.c - a.c || a.i - b.i)     // seri: urutan asli di lovely.js
+        .forEach(({ m }) => track.append(modelCard(m)));
+
+      // panah looping supaya terasa tanpa batas
+      const step = () => Math.max(track.clientWidth * 0.9, 200);
+      document.getElementById('sliderNext').addEventListener('click', () => {
+        const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        end ? track.scrollTo({ left: 0 }) : track.scrollBy({ left: step() });
+      });
+      document.getElementById('sliderPrev').addEventListener('click', () => {
+        track.scrollLeft <= 4 ? track.scrollTo({ left: track.scrollWidth }) : track.scrollBy({ left: -step() });
       });
     })();
 
-    // ---- Kartu video (data dari data.js) ----
+    // ---------- Latest videos: 12 per halaman ----------
+    const PER = 12;
     (function renderVideos() {
-      const PER = 8;
       const grid = document.getElementById('videos');
-      const more = document.getElementById('videoMore');
+      const pager = document.getElementById('videoPagination');
       const all = (typeof videoDatabase === 'undefined' ? [] : [...videoDatabase])
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-      document.getElementById('videoCount').textContent = all.length + ' video';
-      let shown = 0;
+      document.getElementById('videoCount').textContent = all.length + (all.length === 1 ? ' video' : ' videos');
+      let page = 1;
 
-      const el = (tag, cls, text) => {
-        const e = document.createElement(tag);
-        if (cls) e.className = cls;
-        if (text !== undefined) e.textContent = text;
-        return e;
-      };
-      const ic = cls => { const i = document.createElement('i'); i.className = cls; return i; };
-
-      function card(v) {
-        const a = el('a', 'vcard');
-        a.href = 'player.html?id=' + encodeURIComponent(v.slug);
-
-        // 1. Gambar (+ ribbon Recommended di kiri atas)
-        const thumb = el('div', 'vthumb');
-        if (v.img) {
-          const im = el('img'); im.src = v.img; im.alt = v.title; im.loading = 'lazy';
-          im.onerror = () => im.remove();
-          thumb.append(im);
-        }
-        if (v.recommended === true || v.recommended === 'true' || v.recomended === true) {
-          const r = el('div', 'vribbon'); r.append(el('span', '', 'Recommended'));
-          thumb.append(r);
-        }
-        if (v.duration) thumb.append(el('span', 'dur', v.duration));
-
-        const body = el('div', 'vbody');
-
-        // 2. Title (1 baris)
-        const t = el('div', 'vtitle', v.title); t.title = v.title;
-        body.append(t);
-
-        // 3. Region + genre
-        const chips = el('div', 'vchips');
-        if (v.region) chips.append(el('span', 'vchip', v.region));
-        [].concat(v.genre || []).forEach(g => chips.append(el('span', 'vchip dark', g)));
-        if (chips.children.length) body.append(chips);
-
-        // 4. Date, view, rate
-        const meta = el('div', 'vmeta');
-        if (v.date) { const d = el('span', 'date'); d.append(ic('fa-regular fa-calendar'), v.date); meta.append(d); }
-        const n = Number(v.views) || 0;
-        const w = el('span', 'views'); w.title = n.toLocaleString('id-ID') + (n === 1 ? ' view' : ' views');
-        w.append(ic('fa-regular fa-eye'), n.toLocaleString('id-ID'));
-        meta.append(w);
-        if (v.rate !== undefined && v.rate !== '') { const r = el('span', 'rate'); r.append(ic('fa-solid fa-star'), Number(v.rate).toFixed(1)); meta.append(r); }
-        body.append(meta);
-
-        // 5. Bio
-        if (v.bio) body.append(el('div', 'vbio', v.bio));
-
-        a.append(thumb, body);
-        return a;
+      function renderPage() {
+        grid.replaceChildren();
+        all.slice((page - 1) * PER, page * PER).forEach(v => grid.append(videoCard(v)));
+        pagination(pager, Math.ceil(all.length / PER), page, go);
       }
-
-      function showMore() {
-        all.slice(shown, shown + PER).forEach(v => grid.append(card(v)));
-        shown = Math.min(all.length, shown + PER);
-        more.hidden = shown >= all.length;
+      function go(p) {
+        page = p;
+        renderPage();
+        document.getElementById('videoCount').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-
       if (!all.length) {
-        const p = el('p', 'empty', 'Belum ada video. Isi data di data.js.');
-        grid.append(p);
+        grid.append(el('p', 'empty', 'No videos yet. Add data in data.js.'));
+        pager.style.display = 'none';
         return;
       }
-      more.addEventListener('click', showMore);
-      showMore();
+      renderPage();
     })();
+
+    // ---------- SPA: home / search / categories / tag ----------
+    const views = {
+      home: document.getElementById('homeView'),
+      search: document.getElementById('searchView'),
+      categories: document.getElementById('categoriesView'),
+      tag: document.getElementById('tagView'),
+      favorites: document.getElementById('favoritesView'),
+      model: document.getElementById('modelView')
+    };
+    function setView(name) {
+      Object.keys(views).forEach(k => { views[k].hidden = k !== name; });
+      Navbar.setActive(name === 'home' ? 'home' : name === 'favorites' ? 'fav' : (name === 'categories' || name === 'tag') ? 'categories' : '');
+      window.scrollTo({ top: 0 });
+    }
+
+    // --- hasil pencarian ---
+    const sBody = document.getElementById('searchBody');
+    const sPager = document.getElementById('searchPagination');
+    let searchPage = 1, lastResult = null;
+
+    function renderSearchBody() {
+      const r = lastResult;
+      sBody.replaceChildren();
+      const total = r.models.length + r.videos.length;
+      document.getElementById('searchCount').textContent = total + (total === 1 ? ' result' : ' results');
+
+      if (!total) {
+        const box = el('div', 'empty');
+        box.style.cssText = 'text-align:center;color:#777;padding:50px 20px;background:#fff;border-radius:12px;';
+        box.append(el('h3', '', 'No results found'), el('p', '', 'Try a different keyword, or check the spelling.'));
+        sBody.append(box);
+        sPager.style.display = 'none';
+        return;
+      }
+      if (r.models.length) {
+        sBody.append(el('h3', 'sub-head', 'Models (' + r.models.length + ')'));
+        const g = el('div', 'mgrid');
+        r.models.forEach(x => g.append(modelCard(x.m, x.labels.join(', '))));
+        sBody.append(g);
+      }
+      if (r.videos.length) {
+        sBody.append(el('h3', 'sub-head', 'Videos (' + r.videos.length + ')'));
+        const g = el('div', 'vgrid');
+        r.videos.slice((searchPage - 1) * PER, searchPage * PER).forEach(x => g.append(videoCard(x.v, x.labels.join(', '))));
+        sBody.append(g);
+      }
+      pagination(sPager, Math.ceil(r.videos.length / PER), searchPage, p => {
+        searchPage = p;
+        renderSearchBody();
+        document.getElementById('searchTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    function showSearch(q, push) {
+      lastResult = SiteSearch.query(q);
+      searchPage = 1;
+      document.getElementById('searchTitle').textContent = 'Search results for “' + q + '”';
+      document.title = q + ' - Search - lovely';
+      setView('search');
+      Navbar.setSearchValue(q);
+      renderSearchBody();
+      if (push) history.pushState({}, '', '#search=' + encodeURIComponent(q));
+    }
+
+    // --- categories: semua tag ---
+    function showCategories(push) {
+      const tags = SiteTags.all();
+      const grid = document.getElementById('tagGrid');
+      grid.replaceChildren();
+      document.getElementById('catCount').textContent = tags.length + (tags.length === 1 ? ' tag' : ' tags');
+      if (!tags.length) {
+        grid.append(el('p', 'empty', 'No tags yet. Add tags to your videos in data.js.'));
+      }
+      tags.forEach(({ tag, count }) => {
+        const a = el('a', 'tag-card');
+        a.href = '#tag=' + encodeURIComponent(tag);
+        a.append(el('span', '', '#' + tag), el('b', '', String(count)));
+        grid.append(a);
+      });
+      document.title = 'Categories - lovely';
+      Navbar.setSearchValue('');
+      setView('categories');
+      if (push) history.pushState({}, '', '#categories');
+    }
+
+    // --- favorites: model (lovely.js) + video (data.js) dengan favorite: true ---
+    let favVideos = [], favPage = 1;
+    const isFav = x => x && (x.favorite === true || x.favorite === 'true');
+    function renderFavBody() {
+      const body = document.getElementById('favBody');
+      const pager = document.getElementById('favPagination');
+      body.replaceChildren();
+      const models = typeof modelDatabase === 'undefined' ? [] : modelDatabase.filter(isFav);
+      const total = models.length + favVideos.length;
+      document.getElementById('favCount').textContent = total + (total === 1 ? ' item' : ' items');
+      if (!total) {
+        const box = el('div', 'empty');
+        box.style.cssText = 'text-align:center;color:#777;padding:50px 20px;background:#fff;border-radius:12px;';
+        box.append(el('h3', '', 'No favorites yet'), el('p', '', 'Set favorite: true on a model (lovely.js) or a video (data.js).'));
+        body.append(box);
+        pager.style.display = 'none';
+        return;
+      }
+      if (models.length) {
+        body.append(el('h3', 'sub-head', 'Favorite Models (' + models.length + ')'));
+        const g = el('div', 'mgrid');
+        models.forEach(m => g.append(modelCard(m)));
+        body.append(g);
+      }
+      if (favVideos.length) {
+        body.append(el('h3', 'sub-head', 'Favorite Videos (' + favVideos.length + ')'));
+        const g = el('div', 'vgrid');
+        favVideos.slice((favPage - 1) * PER, favPage * PER).forEach(v => g.append(videoCard(v)));
+        body.append(g);
+      }
+      pagination(pager, Math.ceil(favVideos.length / PER), favPage, p => {
+        favPage = p;
+        renderFavBody();
+        document.getElementById('favCount').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+    function showFavorites(push) {
+      favVideos = (typeof videoDatabase === 'undefined' ? [] : videoDatabase)
+        .filter(isFav)
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      favPage = 1;
+      document.title = 'Favorites - lovely';
+      Navbar.setSearchValue('');
+      setView('favorites');
+      renderFavBody();
+      if (push) history.pushState({}, '', '#favorites');
+    }
+
+    // --- satu model: semua video model itu (12 per halaman) + tombol View Profile ---
+    let modelVideos = [], modelPage = 1;
+    function renderModelPage() {
+      const grid = document.getElementById('modelVideos');
+      const pager = document.getElementById('modelPagination');
+      grid.replaceChildren();
+      if (!modelVideos.length) {
+        grid.append(el('p', 'empty', 'No videos found for this model.'));
+        pager.style.display = 'none';
+        return;
+      }
+      modelVideos.slice((modelPage - 1) * PER, modelPage * PER).forEach(v => grid.append(videoCard(v)));
+      pagination(pager, Math.ceil(modelVideos.length / PER), modelPage, p => {
+        modelPage = p;
+        renderModelPage();
+        document.getElementById('modelTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    function showModel(slug, push) {
+      const m = typeof modelDatabase === 'undefined' ? null : modelDatabase.find(x => x.slug === slug);
+      Navbar.setSearchValue('');
+      if (!m) {
+        document.getElementById('modelTitle').textContent = 'Model not found';
+        document.getElementById('modelCount').textContent = '';
+        document.getElementById('modelAvatar').hidden = true;
+        document.getElementById('modelProfile').hidden = true;
+        modelVideos = [];
+        document.title = 'Model not found - lovely';
+        setView('model');
+        renderModelPage();
+        return;
+      }
+      modelVideos = (typeof videoDatabase === 'undefined' ? [] : videoDatabase)
+        .filter(v => asList(v.model).some(r => (findModel(r) || {}).slug === m.slug))
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      modelPage = 1;
+      document.getElementById('modelTitle').textContent = m.name;
+      document.getElementById('modelCount').textContent = modelVideos.length + (modelVideos.length === 1 ? ' video' : ' videos');
+      const av = document.getElementById('modelAvatar');
+      const photo = [m.photo].flat()[0] || '';
+      av.hidden = !photo;
+      if (photo) { av.src = photo; av.alt = m.name; av.onerror = () => { av.hidden = true; }; }
+      const prof = document.getElementById('modelProfile');
+      prof.hidden = false;
+      prof.href = 'lovely.html#model-' + encodeURIComponent(m.slug);
+      document.title = m.name + ' - lovely';
+      setView('model');
+      renderModelPage();
+      if (push) history.pushState({}, '', '#model=' + encodeURIComponent(m.slug));
+    }
+
+    // --- satu tag: daftar video (12 per halaman) ---
+    let tagVideos = [], tagPage = 1;
+    function renderTagPage() {
+      const grid = document.getElementById('tagVideos');
+      grid.replaceChildren();
+      if (!tagVideos.length) {
+        grid.append(el('p', 'empty', 'No videos found for this tag.'));
+        document.getElementById('tagPagination').style.display = 'none';
+        return;
+      }
+      tagVideos.slice((tagPage - 1) * PER, tagPage * PER).forEach(v => grid.append(videoCard(v)));
+      pagination(document.getElementById('tagPagination'), Math.ceil(tagVideos.length / PER), tagPage, p => {
+        tagPage = p;
+        renderTagPage();
+        document.getElementById('tagTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    function showTag(name, push) {
+      const found = SiteTags.find(name);
+      const label = found ? found.tag : name;
+      tagVideos = SiteTags.videosFor(name);
+      tagPage = 1;
+      document.getElementById('tagTitle').textContent = '#' + label;
+      document.getElementById('tagCount').textContent = tagVideos.length + (tagVideos.length === 1 ? ' video' : ' videos');
+      document.title = '#' + label + ' - lovely';
+      Navbar.setSearchValue('');
+      setView('tag');
+      renderTagPage();
+      if (push) history.pushState({}, '', '#tag=' + encodeURIComponent(label));
+    }
+
+    function showHome(push) {
+      document.title = 'lovely - Home';
+      Navbar.setSearchValue('');
+      setView('home');
+      if (push) history.pushState({}, '', location.pathname);
+    }
+
+    window.onSearchSubmit = q => showSearch(q, true);
+    document.querySelectorAll('.back-home[data-home], #searchBack').forEach(a =>
+      a.addEventListener('click', e => { e.preventDefault(); showHome(true); }));
+
+    function route() {
+      const hash = location.hash;
+      const dec = v => { try { return decodeURIComponent(v).trim(); } catch { return ''; } };
+      let m;
+      if ((m = hash.match(/^#search=(.*)$/)) && dec(m[1])) showSearch(dec(m[1]), false);
+      else if (hash === '#categories') showCategories(false);
+      else if (hash === '#favorites') showFavorites(false);
+      else if ((m = hash.match(/^#tag=(.*)$/)) && dec(m[1])) showTag(dec(m[1]), false);
+      else if ((m = hash.match(/^#model=(.*)$/)) && dec(m[1])) showModel(dec(m[1]), false);
+      else showHome(false);
+    }
+    window.addEventListener('popstate', route);
+    window.addEventListener('hashchange', route);
+    route();
   </script>
 </body>
 </html>

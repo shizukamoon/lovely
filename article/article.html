@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lovely - Articles</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a1a2e'/><text x='50' y='72' text-anchor='middle' font-family='Arial' font-weight='700' font-size='64' fill='%23e94560'>L</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../component/style.css">
+  <link rel="stylesheet" href="../component/navbar.css">
+  <link rel="stylesheet" href="../component/footer.css">
+  <link rel="stylesheet" href="../component/auth.css">
+  <style>
+    .container { max-width:1000px; margin:30px auto; padding:0 20px; width:100%; flex:1; }
+    [hidden] { display:none !important; }
+    .page-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .page-head h1 { font-size:1.4rem; color:var(--dark); }
+    .page-head span { font-size:.9rem; color:#777; }
+
+    /* daftar article: gambar kiri, teks kanan */
+    .art-list { display:flex; flex-direction:column; gap:18px; }
+    .art-card { display:flex; gap:20px; background:#fff; border-radius:12px; padding:14px; box-shadow:0 4px 8px rgba(0,0,0,.08); text-decoration:none; color:inherit; transition:transform .3s,box-shadow .3s; }
+    .art-card:hover { transform:translateY(-4px); box-shadow:0 8px 16px rgba(233,69,96,.25); }
+    .art-thumb { position:relative; flex:0 0 280px; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:linear-gradient(135deg,var(--dark),var(--blue)); }
+    .art-thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .3s; }
+    .art-card:hover .art-thumb img { transform:scale(1.05); }
+    .art-body { min-width:0; display:flex; flex-direction:column; justify-content:center; gap:9px; }
+    .art-title { font-size:1.2rem; font-weight:700; color:var(--dark); line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .art-date { font-size:.82rem; color:#888; }
+    .art-date i { color:var(--accent); margin-right:5px; }
+    .art-sum { font-size:.9rem; color:#666; line-height:1.6; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .art-more { font-size:.85rem; font-weight:600; color:var(--accent); }
+    .empty { text-align:center; color:#777; padding:40px; background:#fff; border-radius:12px; }
+
+    /* baca article */
+    .back { display:inline-flex; align-items:center; gap:8px; color:var(--dark); font-weight:600; font-size:.95rem; text-decoration:none; margin-bottom:15px; }
+    .back:hover { color:var(--accent); }
+    .read { background:#fff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,.08); overflow:hidden; }
+    .read-cover { width:100%; aspect-ratio:16/8; object-fit:cover; display:block; background:linear-gradient(135deg,var(--dark),var(--blue)); }
+    .read-body { padding:28px 34px 34px; }
+    .read-title { font-size:1.9rem; line-height:1.3; color:var(--dark); }
+    .read-meta { display:flex; flex-wrap:wrap; gap:6px 18px; margin:12px 0 22px; padding-bottom:16px; border-bottom:2px solid var(--bg); font-size:.85rem; color:#777; }
+    .read-meta i { color:var(--accent); margin-right:5px; }
+    .read-content p { font-size:1rem; color:#444; line-height:1.85; margin-bottom:16px; }
+    .read-content h2 { font-size:1.3rem; color:var(--dark); margin:26px 0 12px; }
+    .read-content blockquote { border-left:4px solid var(--accent); background:#fdf0f2; padding:14px 18px; margin:18px 0; border-radius:0 8px 8px 0; color:#555; font-style:italic; line-height:1.7; }
+    .read-content ul { margin:0 0 16px 22px; color:#444; line-height:1.9; }
+    .read-content figure { margin:20px 0; }
+    .read-content figure img { max-width:100%; border-radius:10px; display:block; }
+    .read-content figure a, .read > a { display:block; }
+    .read-content figure a img:hover, .read > a .read-cover:hover { opacity:.92; }
+    .read-content figcaption { font-size:.8rem; color:#888; margin-top:6px; text-align:center; }
+
+    @media (max-width:768px) {
+      .container { margin:20px auto; }
+      .art-card { gap:12px; padding:10px; }
+      .art-thumb { flex-basis:120px; aspect-ratio:1/1; }
+      .art-title { font-size:1rem; }
+      .art-sum { -webkit-line-clamp:2; font-size:.82rem; }
+      .art-more { display:none; }
+      .read-body { padding:20px 18px 24px; }
+      .read-title { font-size:1.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container">
+    <section id="listView">
+      <div class="page-head">
+        <h1>Latest Articles</h1>
+        <span id="listCount"></span>
+      </div>
+      <div class="art-list" id="artList"></div>
+    </section>
+
+    <section id="readView" hidden>
+      <a href="article.html" class="back" id="backList"><i class="fa-solid fa-arrow-left"></i> Back to Articles</a>
+      <article class="read" id="readBox"></article>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <!-- Data navbar (model, video, tag) + data article -->
+  <script src="../lovely.js"></script>
+  <script src="../data.js"></script>
+  <script src="../component/sync.js"></script>
+  <script src="data-article.js"></script>
+  <script src="../component/navbar.js"></script>
+  <script src="../component/footer.js"></script>
+  <script src="../component/auth.js"></script>
+  <script>
+    Navbar.setActive('article');
+
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const ic = cls => { const i = document.createElement('i'); i.className = cls; return i; };
+
+    // hanya http(s) atau path relatif
+    function safeUrl(u) {
+      const s = String(u || '').trim();
+      return /^(https?:\/\/|\.{0,2}\/|[\w-][\w./%-]*$)/i.test(s) ? s : '';
+    }
+    // gambar di data-article.js ditulis relatif terhadap root situs; dari folder article/ perlu prefix ../
+    function imgUrl(u) {
+      const s = safeUrl(u);
+      return (!s || /^(https?:\/\/|\/|\.\.\/)/i.test(s)) ? s : '../' + s;
+    }
+    function fmtDate(d) {
+      const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return d || '';
+      return new Date(Date.UTC(m[1], m[2] - 1, m[3])).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+    }
+
+    const db = typeof articleDatabase === 'undefined' ? [] : articleDatabase;
+    const LIMIT = (typeof articleSettings !== 'undefined' && Number(articleSettings.latestLimit)) || 6;
+    const sorted = [...db].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const listView = document.getElementById('listView');
+    const readView = document.getElementById('readView');
+
+    function showList(push) {
+      document.title = 'lovely - Articles';
+      readView.hidden = true; listView.hidden = false;
+      const latest = sorted.slice(0, LIMIT);
+      const box = document.getElementById('artList');
+      box.replaceChildren();
+      document.getElementById('listCount').textContent = latest.length + (latest.length === 1 ? ' article' : ' articles');
+      if (!latest.length) box.append(el('div', 'empty', 'No articles yet. Add them in data-article.js.'));
+      latest.forEach(a => {
+        const card = el('a', 'art-card');
+        card.href = '#read=' + encodeURIComponent(a.slug);
+        const th = el('div', 'art-thumb');
+        const src = imgUrl(a.img);
+        if (src) { const im = el('img'); im.src = src; im.alt = a.title; im.loading = 'lazy'; im.onerror = () => im.remove(); th.append(im); }
+        const body = el('div', 'art-body');
+        body.append(el('div', 'art-title', a.title));
+        const d = el('div', 'art-date'); d.append(ic('fa-regular fa-calendar'), fmtDate(a.date)); body.append(d);
+        if (a.summary) body.append(el('div', 'art-sum', a.summary));
+        body.append(el('span', 'art-more', 'Read article →'));
+        card.append(th, body);
+        box.append(card);
+      });
+      if (push) history.pushState({}, '', location.pathname);
+      window.scrollTo({ top: 0 });
+    }
+
+    // bungkus gambar dengan link kalau href diisi (hanya http(s) / path relatif)
+    function linkWrap(node, href) {
+      const url = safeUrl(href);
+      if (!url) return node;
+      const a = el('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.append(node);
+      return a;
+    }
+
+    function renderContent(blocks) {
+      const wrap = el('div', 'read-content');
+      [].concat(blocks || []).forEach(b => {
+        if (typeof b === 'string') wrap.append(el('p', '', b));
+        else if (b && b.h) wrap.append(el('h2', '', b.h));
+        else if (b && b.quote) wrap.append(el('blockquote', '', b.quote));
+        else if (b && Array.isArray(b.list)) { const ul = el('ul'); b.list.forEach(x => ul.append(el('li', '', x))); wrap.append(ul); }
+        else if (b && b.img && imgUrl(b.img)) {
+          const f = el('figure'); const im = el('img'); im.src = imgUrl(b.img); im.alt = b.caption || ''; im.loading = 'lazy';
+          f.append(linkWrap(im, b.href)); if (b.caption) f.append(el('figcaption', '', b.caption)); wrap.append(f);
+        }
+      });
+      return wrap;
+    }
+
+    function showRead(slug, push) {
+      const a = db.find(x => x.slug === slug);
+      const box = document.getElementById('readBox');
+      box.replaceChildren();
+      listView.hidden = true; readView.hidden = false;
+      if (!a) {
+        document.title = 'lovely - Article not found';
+        const b = el('div', 'read-body');
+        b.append(el('h1', 'read-title', 'Article not found'), el('p', '', 'Check the link or data-article.js.'));
+        box.append(b);
+        return;
+      }
+      document.title = a.title + ' - lovely';
+      const cover = imgUrl(a.img);
+      if (cover) { const im = el('img', 'read-cover'); im.src = cover; im.alt = a.title; im.onerror = () => im.remove(); box.append(linkWrap(im, a.imgHref)); }
+      const body = el('div', 'read-body');
+      body.append(el('h1', 'read-title', a.title));
+      const meta = el('div', 'read-meta');
+      const d = el('span'); d.append(ic('fa-regular fa-calendar'), fmtDate(a.date)); meta.append(d);
+      if (a.author) { const w = el('span'); w.append(ic('fa-regular fa-user'), a.author); meta.append(w); }
+      body.append(meta, renderContent(a.content));
+      box.append(body);
+      if (push) history.pushState({}, '', '#read=' + encodeURIComponent(slug));
+      window.scrollTo({ top: 0 });
+    }
+
+    document.getElementById('backList').addEventListener('click', e => { e.preventDefault(); showList(true); });
+
+    function route() {
+      const m = location.hash.match(/^#read=(.*)$/);
+      let slug = '';
+      try { slug = m ? decodeURIComponent(m[1]) : ''; } catch { slug = ''; }
+      slug ? showRead(slug, false) : showList(false);
+    }
+    window.addEventListener('popstate', route);
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
+</body>
+</html>

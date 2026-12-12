@@ -16,6 +16,7 @@
      date      : YYYY-MM-DD
      duration  : mis. "45:12"
      rate      : angka 0 - 5 (boleh desimal, mis. 4.5)
+     favorite  : true / false -> kalau true, video masuk halaman Favorites + ikon hati di kartu
      recommended: true / false -> kalau true, kartu dapat ribbon hitam "Recommended"
      views     : jumlah view (angka, mis. 1) -> ikon mata di kartu & player
      src       : link video (mp4 / webm / YouTube / embed https). Boleh kosong
@@ -33,7 +34,7 @@ const videoDatabase = [
     slug: 'contoh-video-1',
     title: 'Contoh Video Pertama',
     img: '',
-    bio: 'Ringkasan singkat video. Ganti dengan catatan kamu tentang isi video ini supaya gampang diingat.',
+    bio: 'Short video summary. Replace this with your own notes about the video so it is easy to remember.',
     model: ['Contoh 1'],
     region: 'Japan',
     genre: ['Drama', 'Romance'],
@@ -42,29 +43,31 @@ const videoDatabase = [
     duration: '45:12',
     rate: 4.5,
     views: 1,
+    favorite: true,
     recommended: true,
     src: '',
     buttons: [
-      { text: 'Sumber', img: '', bg: '#e94560', url: 'https://example.com' },
+      { text: 'Source', img: '', bg: '#e94560', url: 'https://example.com' },
       { text: 'Subtitle', img: '', bg: '#0f3460', url: 'https://example.com/sub' }
     ],
     comments: [
-      { author: 'Admin', date: '2026-12-10', text: 'Alur ceritanya enak, kualitas gambar bagus.' }
+      { author: 'Admin', date: '2026-12-10', text: 'Great storyline and the picture quality is excellent.' }
     ]
   },
   {
     slug: 'contoh-video-2',
     title: 'Contoh Video Kedua dengan Judul yang Cukup Panjang Sekali',
     img: '',
-    bio: 'Catatan untuk video kedua. Teks panjang akan dipotong otomatis di kartu, lengkapnya ada di halaman player.',
+    bio: 'Notes for the second video. Long text is trimmed automatically on the card; the full text is on the player page.',
     model: ['Contoh 2', 'Contoh 3'],
     region: 'Korea',
     genre: 'Comedy',
-    tag: ['baru'],
+    tag: ['new'],
     date: '2026-12-05',
     duration: '1:02:30',
     rate: 4,
     views: 128,
+    favorite: false,
     recommended: false,
     src: '',
     buttons: [],
@@ -74,21 +77,22 @@ const videoDatabase = [
     slug: 'contoh-video-3',
     title: 'Contoh Video Ketiga',
     img: '',
-    bio: 'Video belajar bahasa asing.',
+    bio: 'A foreign language learning video.',
     model: ['Contoh 3'],
     region: 'Thailand',
     genre: ['Education'],
-    tag: ['belajar'],
+    tag: ['learning'],
     date: '2026-11-28',
     duration: '18:40',
     rate: 3.5,
     views: 2450,
+    favorite: true,
     recommended: true,
     src: '',
-    buttons: [{ text: 'Catatan', img: '', bg: '#f5a623', url: 'https://example.com/notes' }],
+    buttons: [{ text: 'Notes', img: '', bg: '#f5a623', url: 'https://example.com/notes' }],
     comments: [
-      { author: 'Admin', date: '2026-11-29', text: 'Bagus buat latihan listening.' },
-      { author: 'Admin', date: '2026-12-01', text: 'Sudah ditonton ulang, masih relevan.' }
+      { author: 'Admin', date: '2026-11-29', text: 'Good for listening practice.' },
+      { author: 'Admin', date: '2026-12-01', text: 'Watched it again, still relevant.' }
     ]
   }
   ,
@@ -96,15 +100,16 @@ const videoDatabase = [
     slug: 'contoh-video-4',
     title: 'Contoh Video Keempat',
     img: '',
-    bio: 'Model sama dengan video pertama, jadi muncul paling atas di video terkait.',
+    bio: 'Same model as the first video, so it appears at the top of related videos.',
     model: ['Contoh 1'],
     region: 'Japan',
     genre: ['Drama'],
-    tag: ['baru'],
+    tag: ['new'],
     date: '2026-11-20',
     duration: '32:05',
     rate: 4.2,
     views: 56,
+    favorite: false,
     src: '',
     buttons: [],
     comments: []
@@ -113,7 +118,7 @@ const videoDatabase = [
     slug: 'contoh-video-5',
     title: 'Contoh Video Kelima',
     img: '',
-    bio: 'Model beda, tapi punya tag yang sama dengan video pertama.',
+    bio: 'Different model, but shares tags with the first video.',
     model: ['Contoh 4'],
     region: 'China',
     genre: ['Action'],
@@ -122,6 +127,7 @@ const videoDatabase = [
     duration: '58:00',
     rate: 3.8,
     views: 9,
+    favorite: false,
     src: '',
     buttons: [],
     comments: []
