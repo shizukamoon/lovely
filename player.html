@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="component/navbar.css">
   <link rel="stylesheet" href="component/footer.css">
   <link rel="stylesheet" href="component/auth.css">
+  <link rel="stylesheet" href="component/region.css">
+  <link rel="stylesheet" href="component/viewer.css">
   <style>
     .container { max-width:1200px; margin:30px auto; padding:0 20px; width:100%; flex:1; }
     .back { display:inline-flex; align-items:center; gap:8px; color:var(--dark); font-weight:600; font-size:.95rem; text-decoration:none; margin-bottom:15px; }
@@ -43,9 +45,12 @@
     .comment p { font-size:.92rem; color:#444; line-height:1.6; white-space:pre-line; }
     .muted { color:#888; font-size:.9rem; }
     .layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; align-items:start; }
-    .chip.model { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+    .chip.region { background:#000; }
+    .chip.model { background:#e94560; color:#fff; }
     .chip.model i { margin-right:4px; font-size:.7rem; }
-    a.chip.model:hover { background:var(--accent); color:#fff; }
+    .chip.studio { background:#1a1a2e; color:#fff; }
+    .chip.studio i { margin-right:4px; font-size:.7rem; }
+    a.chip.model:hover { background:#d63a54; }
     .side-title { font-size:1.05rem; font-weight:700; color:var(--dark); margin-bottom:12px; }
     .rel { display:flex; gap:12px; background:#fff; border-radius:10px; padding:10px; margin-bottom:12px; text-decoration:none; color:inherit; box-shadow:0 2px 8px rgba(0,0,0,.07); transition:transform .25s,box-shadow .25s; }
     .rel:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(233,69,96,.22); }
@@ -79,6 +84,8 @@
   <script src="lovely.js"></script>
   <script src="data.js"></script>
   <script src="component/sync.js"></script>
+  <script src="component/region.js"></script>
+  <script src="component/viewer.js"></script>
   <script src="component/navbar.js"></script>
   <script src="component/footer.js"></script>
   <script src="component/auth.js"></script>
@@ -161,7 +168,13 @@
       const v = r.x;
       const a = h('a', 'rel'); a.href = 'player.html?id=' + encodeURIComponent(v.slug);
       const th = h('div', 'rel-thumb');
-      if (safeUrl(v.img)) { const im = h('img'); im.src = safeUrl(v.img); im.alt = ''; im.loading = 'lazy'; im.onerror = () => im.remove(); th.append(im); }
+      if (safeUrl(v.img)) { const im = h('img'); im.src = safeUrl(v.img); im.alt = ''; im.loading = 'lazy'; im.onerror = () => im.remove(); th.append(im); th.style.cursor = 'zoom-in'; }
+      // klik gambar = zoom viewer; teks tetap buka player
+      th.addEventListener('click', e => {
+        const im = th.querySelector('img'); if (!im) return;
+        e.preventDefault(); e.stopPropagation();
+        ImageViewer.open(im.src, { title: v.title, href: a.href });
+      });
       if (v.duration) th.append(h('span', 'dur', v.duration));
       const info = h('div', 'rel-info');
       info.append(h('div', 'rel-title', v.title));
@@ -212,7 +225,8 @@
 
       // Satu baris: region, genre, model, tag
       const chips = h('div', 'chips');
-      if (v.region) chips.append(h('span', 'chip', v.region));
+      if (v.region) chips.append(Region.fill(h('span', 'chip region'), v.region));
+      list(v.studio).forEach(s => { const a = h('a', 'chip studio'); a.href = 'index.html#studio=' + encodeURIComponent(s); a.title = 'Show all videos from ' + s; a.append(icon('fa-solid fa-clapperboard'), String(s)); chips.append(a); });
       list(v.genre).forEach(g => chips.append(h('span', 'chip dark', g)));
       list(v.model).forEach(m => {
         const found = resolveModel(m);

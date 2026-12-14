@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="component/navbar.css">
   <link rel="stylesheet" href="component/footer.css">
   <link rel="stylesheet" href="component/auth.css">
+  <link rel="stylesheet" href="component/region.css">
+  <link rel="stylesheet" href="component/viewer.css">
   <style>
     .container { max-width:1200px; margin:30px auto; padding:0 20px; width:100%; }
     .hero { background:linear-gradient(135deg,var(--dark),var(--blue)); color:#fff; border-radius:16px; padding:60px 40px; box-shadow:0 8px 20px rgba(0,0,0,.15); }
@@ -42,6 +44,9 @@
     .page-btn:hover:not(:disabled) { background:#f1f1f1; border-color:#bbb; }
     .page-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
     .page-btn:disabled { background:#f9f9f9; color:#ccc; border-color:#eee; cursor:not-allowed; }
+    .page-jump { display:inline-flex; align-items:center; gap:6px; margin-left:10px; font-size:.82rem; color:#777; }
+    .page-jump input { width:70px; padding:8px; border:1px solid #ddd; border-radius:6px; font-size:.85rem; text-align:center; outline:none; }
+    .page-jump input:focus { border-color:var(--accent); }
     .page-dots { padding:8px 6px; color:#777; font-weight:500; }
     .back-home { display:inline-flex; align-items:center; gap:8px; color:var(--dark); font-weight:600; font-size:.95rem; text-decoration:none; margin-bottom:6px; }
     .back-home:hover { color:var(--accent); }
@@ -67,26 +72,30 @@
     .vcard { display:flex; flex-direction:column; min-width:0; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 8px rgba(0,0,0,.08); text-decoration:none; color:inherit; transition:transform .3s,box-shadow .3s; }
     .vcard:hover { transform:translateY(-5px); box-shadow:0 8px 16px rgba(233,69,96,.25); }
     .vthumb { position:relative; aspect-ratio:16/9; background:linear-gradient(135deg,var(--dark),var(--blue)); overflow:hidden; }
+    .vthumb.zoomable { cursor:zoom-in; }
     .vthumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .vthumb .dur { position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.75); color:#fff; font-size:.72rem; font-weight:600; padding:2px 8px; border-radius:5px; }
-    .vfav { position:absolute; top:8px; right:8px; z-index:2; width:28px; height:28px; border-radius:50%; background:#fff; color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:.8rem; box-shadow:0 2px 6px rgba(0,0,0,.3); }
     .vribbon { position:absolute; top:0; left:0; width:100px; height:100px; overflow:hidden; z-index:2; pointer-events:none; }
-    .vribbon span { position:absolute; top:20px; left:-34px; width:140px; padding:4px 0; background:#000; color:#fff; font-size:.58rem; font-weight:700; text-transform:uppercase; text-align:center; letter-spacing:.5px; transform:rotate(-45deg); box-shadow:0 2px 5px rgba(0,0,0,.4); }
+    .vribbon span { position:absolute; top:20px; left:-35px; width:130px; background-color:#1a1a2e; color:#fff; font-size:.5rem; font-weight:700; text-align:center; padding:2px 0; transform:rotate(-45deg); box-shadow:0 2px 6px rgba(0,0,0,.4); z-index:2; text-transform:uppercase; }
     .vbody { padding:14px 16px 16px; display:flex; flex-direction:column; gap:9px; flex:1; min-width:0; }
     .vtitle { font-size:1rem; font-weight:700; color:var(--dark); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .vchips { display:flex; flex-wrap:wrap; gap:6px; }
     .vchip { background:var(--accent); color:#fff; padding:2px 9px; border-radius:5px; font-size:.7rem; font-weight:600; }
+    .vchip.region { background:#000; }
     .vchip.dark { background:var(--blue); }
     .vmeta { display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px; font-size:.78rem; color:#777; }
     .vmeta i { margin-right:4px; }
     .vmeta .views i { color:var(--accent); }
     .vmeta .rate i { color:#f5a623; }
+    .vmeta .fav { color:var(--accent); }
+    .vmeta .fav i { margin-right:0; }
     .vbio { font-size:.82rem; color:#666; line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
     @media (max-width:768px) {
       .hero { padding:36px 22px; }
       .hero h1 { font-size:1.6rem; }
         .vgrid { grid-template-columns:1fr; }
       .tag-grid { grid-template-columns:repeat(2,1fr); }
+      .page-jump { width:100%; justify-content:center; margin:6px 0 0; }
       .model-head .btn { margin-left:0; width:100%; text-align:center; }
       .card { flex-basis:150px; }
       .slider-btn { width:34px; height:34px; }
@@ -156,6 +165,25 @@
       <div class="tag-grid" id="tagGrid"></div>
     </section>
 
+    <section id="studiosView" hidden>
+      <a href="index.html" class="back-home" data-home><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      <div class="page-head">
+        <h2>Studios</h2>
+        <span id="studioListCount" style="font-size:.9rem;color:#777"></span>
+      </div>
+      <div class="tag-grid" id="studioGrid"></div>
+    </section>
+
+    <section id="studioView" hidden>
+      <a href="#studios" class="back-home"><i class="fa-solid fa-arrow-left"></i> All Studios</a>
+      <div class="page-head">
+        <h2 id="studioTitle"></h2>
+        <span id="studioCount" style="font-size:.9rem;color:#777"></span>
+      </div>
+      <div class="vgrid" id="studioVideos"></div>
+      <div class="pagination" id="studioPagination"></div>
+    </section>
+
     <section id="modelView" hidden>
       <a href="index.html" class="back-home" data-home><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
       <div class="model-head">
@@ -187,6 +215,8 @@
   <script src="lovely.js"></script>
   <script src="data.js"></script>
   <script src="component/sync.js"></script>
+  <script src="component/region.js"></script>
+  <script src="component/viewer.js"></script>
   <script src="component/navbar.js"></script>
   <script>Navbar.setActive("home");</script>
   <script src="component/footer.js"></script>
@@ -247,6 +277,20 @@
       else pages = [1, '...', page - 1, page, page + 1, '...', pageCount];
       pages.forEach(p => container.append(p === '...' ? el('span', 'page-dots', '...') : btn(String(p), () => onSelect(p), { active: p === page })));
       container.append(btn(ic('fa-solid fa-chevron-right'), () => onSelect(page + 1), { disabled: page === pageCount }));
+
+      // lompat ke halaman: ketik nomor lalu Enter / Go
+      const jump = el('form', 'page-jump'); jump.noValidate = true;
+      const inp = el('input'); inp.type = 'number'; inp.min = 1; inp.max = pageCount;
+      inp.placeholder = '1-' + pageCount; inp.setAttribute('aria-label', 'Jump to page');
+      const go = el('button', 'page-btn', 'Go'); go.type = 'submit';
+      jump.append(el('span', '', 'Go to page'), inp, go);
+      jump.addEventListener('submit', e => {
+        e.preventDefault();
+        const n = parseInt(inp.value, 10);
+        if (!Number.isFinite(n)) { inp.focus(); return; }
+        onSelect(Math.min(pageCount, Math.max(1, n)));
+      });
+      container.append(jump);
     }
 
     // ---------- kartu model ----------
@@ -269,16 +313,20 @@
       const thumb = el('div', 'vthumb');
       if (v.img) {
         const im = el('img'); im.src = v.img; im.alt = v.title; im.loading = 'lazy';
-        im.onerror = () => im.remove();
+        im.onerror = () => { im.remove(); thumb.classList.remove('zoomable'); };
         thumb.append(im);
+        thumb.classList.add('zoomable');
       }
+      // klik gambar = modal viewer (zoom); bagian teks kartu tetap membuka player
+      thumb.addEventListener('click', e => {
+        if (!thumb.querySelector('img')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        ImageViewer.open(v.img, { title: v.title, href: a.href });
+      });
       if (v.recommended === true || v.recommended === 'true' || v.recomended === true) {
         const r = el('div', 'vribbon'); r.append(el('span', '', 'Recommended'));
         thumb.append(r);
-      }
-      if (v.favorite === true || v.favorite === 'true') {
-        const f = el('span', 'vfav'); f.title = 'Favorite'; f.append(ic('fa-solid fa-heart'));
-        thumb.append(f);
       }
       if (v.duration) thumb.append(el('span', 'dur', v.duration));
 
@@ -287,7 +335,7 @@
       body.append(t);
 
       const chips = el('div', 'vchips');
-      if (v.region) chips.append(el('span', 'vchip', v.region));
+      if (v.region) chips.append(Region.fill(el('span', 'vchip region'), v.region));
       asList(v.genre).forEach(g => chips.append(el('span', 'vchip dark', g)));
       if (chips.children.length) body.append(chips);
 
@@ -298,6 +346,7 @@
       w.append(ic('fa-regular fa-eye'), n.toLocaleString('en-US'));
       meta.append(w);
       if (v.rate !== undefined && v.rate !== '') { const r = el('span', 'rate'); r.append(ic('fa-solid fa-star'), Number(v.rate).toFixed(1)); meta.append(r); }
+      if (v.favorite === true || v.favorite === 'true') { const f = el('span', 'fav'); f.title = 'Favorite'; f.append(ic('fa-solid fa-heart')); meta.append(f); }
       body.append(meta);
 
       if (v.bio) body.append(el('div', 'vbio', v.bio));
@@ -368,12 +417,14 @@
       search: document.getElementById('searchView'),
       categories: document.getElementById('categoriesView'),
       tag: document.getElementById('tagView'),
+      studios: document.getElementById('studiosView'),
+      studio: document.getElementById('studioView'),
       favorites: document.getElementById('favoritesView'),
       model: document.getElementById('modelView')
     };
     function setView(name) {
       Object.keys(views).forEach(k => { views[k].hidden = k !== name; });
-      Navbar.setActive(name === 'home' ? 'home' : name === 'favorites' ? 'fav' : (name === 'categories' || name === 'tag') ? 'categories' : '');
+      Navbar.setActive(name === 'home' ? 'home' : name === 'favorites' ? 'fav' : (name === 'categories' || name === 'tag') ? 'categories' : (name === 'studios' || name === 'studio') ? 'studios' : '');
       window.scrollTo({ top: 0 });
     }
 
@@ -577,6 +628,56 @@
       if (push) history.pushState({}, '', '#tag=' + encodeURIComponent(label));
     }
 
+    // --- studio: semua studio ---
+    function showStudios(push) {
+      const list = SiteStudios.all();
+      const grid = document.getElementById('studioGrid');
+      grid.replaceChildren();
+      document.getElementById('studioListCount').textContent = list.length + (list.length === 1 ? ' studio' : ' studios');
+      if (!list.length) grid.append(el('p', 'empty', 'No studios yet. Add a studio field to your videos in data.js.'));
+      list.forEach(({ tag, count }) => {
+        const a = el('a', 'tag-card');
+        a.href = '#studio=' + encodeURIComponent(tag);
+        a.append(el('span', '', tag), el('b', '', String(count)));
+        grid.append(a);
+      });
+      document.title = 'Studios - lovely';
+      Navbar.setSearchValue('');
+      setView('studios');
+      if (push) history.pushState({}, '', '#studios');
+    }
+
+    // --- satu studio: daftar video (12 per halaman) ---
+    let studioVideos = [], studioPage = 1;
+    function renderStudioPage() {
+      const grid = document.getElementById('studioVideos');
+      grid.replaceChildren();
+      if (!studioVideos.length) {
+        grid.append(el('p', 'empty', 'No videos found for this studio.'));
+        document.getElementById('studioPagination').style.display = 'none';
+        return;
+      }
+      studioVideos.slice((studioPage - 1) * PER, studioPage * PER).forEach(v => grid.append(videoCard(v)));
+      pagination(document.getElementById('studioPagination'), Math.ceil(studioVideos.length / PER), studioPage, p => {
+        studioPage = p;
+        renderStudioPage();
+        document.getElementById('studioTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    function showStudio(name, push) {
+      const found = SiteStudios.find(name);
+      const label = found ? found.tag : name;
+      studioVideos = SiteStudios.videosFor(name);
+      studioPage = 1;
+      document.getElementById('studioTitle').textContent = label;
+      document.getElementById('studioCount').textContent = studioVideos.length + (studioVideos.length === 1 ? ' video' : ' videos');
+      document.title = label + ' - Studio - lovely';
+      Navbar.setSearchValue('');
+      setView('studio');
+      renderStudioPage();
+      if (push) history.pushState({}, '', '#studio=' + encodeURIComponent(label));
+    }
+
     function showHome(push) {
       document.title = 'lovely - Home';
       Navbar.setSearchValue('');
@@ -594,6 +695,8 @@
       let m;
       if ((m = hash.match(/^#search=(.*)$/)) && dec(m[1])) showSearch(dec(m[1]), false);
       else if (hash === '#categories') showCategories(false);
+      else if (hash === '#studios') showStudios(false);
+      else if ((m = hash.match(/^#studio=(.*)$/)) && dec(m[1])) showStudio(dec(m[1]), false);
       else if (hash === '#favorites') showFavorites(false);
       else if ((m = hash.match(/^#tag=(.*)$/)) && dec(m[1])) showTag(dec(m[1]), false);
       else if ((m = hash.match(/^#model=(.*)$/)) && dec(m[1])) showModel(dec(m[1]), false);

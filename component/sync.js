@@ -2,11 +2,24 @@
 // masuk ke modelDatabase (lovely.js) kalau belum ada, jadi muncul di lovely.html.
 // Muat SETELAH lovely.js dan data.js, SEBELUM script komponen lain.
 (function () {
+  const SCRIPT = document.currentScript;
+  const BASE = SCRIPT && SCRIPT.src ? new URL('../', SCRIPT.src).href : '';
+  // Foto untuk model yang tidak ada di lovely.js (file milik kamu sendiri di folder img/)
+  const UNKNOWN_IMG = BASE + 'img/unknown.webp';
+
+  // Kalau unknown.webp tidak ketemu, coba ejaan lain: img/uknown.webp
+  document.addEventListener('error', e => {
+    const im = e.target;
+    if (im && im.tagName === 'IMG' && /\/unknown\.webp(\?.*)?$/.test(im.src) && !im.dataset.unkTried) {
+      im.dataset.unkTried = '1';
+      im.src = im.src.replace('/unknown.webp', '/uknown.webp');
+    }
+  }, true);
+
   if (typeof modelDatabase === 'undefined' || typeof videoDatabase === 'undefined') return;
 
   const list = v => (v === undefined || v === null || v === '') ? [] : [].concat(v);
   const key = s => String(s).trim().toLowerCase();
-  const xml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // Cari model berdasarkan slug, nama, atau altName
   function findModel(ref) {
@@ -27,15 +40,6 @@
     let slug = base, n = 2;
     while (modelDatabase.some(m => m.slug === slug)) slug = base + '-' + n++;
     return slug;
-  }
-
-  function placeholder(name) {
-    const ini = name.trim().split(/\s+/).slice(0, 2).map(w => [...w][0] || '').join('').toUpperCase();
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#1a1a2e"/><stop offset="1" stop-color="#e94560"/></linearGradient></defs>' +
-      '<rect width="300" height="400" fill="url(#g)"/><text x="150" y="225" text-anchor="middle" font-family="Arial,sans-serif" ' +
-      'font-weight="700" font-size="110" fill="#fff">' + xml(ini) + '</text></svg>';
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
   // Kumpulkan model yang belum ada
@@ -79,7 +83,7 @@
       tags: genres,
       bio: 'Profile created automatically from video data. Complete the details in lovely.js.',
       social: { instagram: '-', twitter: '-' },
-      photo: [placeholder(name)],
+      photo: [UNKNOWN_IMG],
       // Tabel diisi otomatis dari video yang memuat model ini
       dataTable: videos.map(v => ({
         code: v.slug,

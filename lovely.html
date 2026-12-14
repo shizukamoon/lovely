@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="component/navbar.css">
     <link rel="stylesheet" href="component/footer.css">
     <link rel="stylesheet" href="component/auth.css">
+    <link rel="stylesheet" href="component/region.css">
+    <link rel="stylesheet" href="component/viewer.css">
 
     <style>
         .view-section { display: none; flex: 1; width: 100%; }
@@ -41,76 +43,23 @@
             gap: 18px;
             margin-bottom: 30px;
         }
+        /* kartu model: tampilan sama dengan Featured Models di index */
         .model-img-card {
             position: relative;
-            background: #f4f7f6;
+            background: #000;
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 4px 8px rgba(0,0,0,0.08);
             cursor: pointer;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            aspect-ratio: 3 / 4;
-            display: flex;
-            flex-direction: column;
         }
-        .poster-area {
-            flex: 1;
-            min-height: 0;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            container-type: size;
-            position: relative;
-            overflow: hidden;
-        }
-        .poster-bg {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            filter: blur(18px) saturate(1.1);
-            transform: scale(1.25);
-        }
+        .model-img-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(233,69,96,0.25); }
+        .model-img-card img.cover { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; background: #ddd; cursor: zoom-in; }
         .card-name {
-            --bar: 34px;
-            width: 0;
-            min-width: 100%;
-            height: var(--bar);
-            line-height: var(--bar);
-            background: #000;
-            color: #fff;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-align: center;
-            padding: 0 8px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            color: #fff; font-size: .8rem; font-weight: 600; text-align: center;
+            padding: 9px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .img-wrap {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            max-width: 100cqw;
-            max-height: 100cqh;
-        }
-        .model-img-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(233,69,96,0.25);
-        }
-        .model-img-card img {
-            --bar: 34px;
-            --r: 0.75;
-            display: block;
-            height: auto;
-            width: min(100cqw, calc((100cqh - var(--bar)) * var(--r)));
-            transition: transform 0.3s ease;
-        }
-        .model-img-card:hover img { transform: scale(1.04); }
-
+        .card-count { position:absolute; top:8px; right:8px; z-index:11; background:rgba(0,0,0,.72); color:#fff; font-size:.65rem; font-weight:600; padding:2px 8px; border-radius:10px; pointer-events:none; }
         .ribbon-wrapper {
             position: absolute;
             top: 0;
@@ -160,6 +109,10 @@
         .page-btn:hover:not(:disabled) { background-color: #f1f1f1; border-color: #bbb; }
         .page-btn.active { background-color: #e94560; color: white; border-color: #e94560; }
         .page-btn:disabled { background-color: #f9f9f9; color: #ccc; border-color: #eee; cursor: not-allowed; }
+        .chip.region { background-color: #000; }
+        .page-jump { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 0.82rem; color: #777; }
+        .page-jump input { width: 70px; padding: 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.85rem; text-align: center; outline: none; }
+        .page-jump input:focus { border-color: #e94560; }
         .page-dots { padding: 8px 6px; color: #777; font-weight: 500; }
 
         .back-btn {
@@ -408,6 +361,7 @@
         @media (max-width: 768px) {
             .model-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .detail-card { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 20px; }
+            .page-jump { width: 100%; justify-content: center; margin: 6px 0 0; }
             .detail-photo { max-width: 300px; margin: 0 auto; display: block; }
             .detail-name { font-size: 1.5rem; }
             .data-grid { grid-template-columns: 1fr; }
@@ -549,6 +503,8 @@
     <script src="lovely.js"></script>
     <script src="data.js"></script>
     <script src="component/sync.js"></script>
+    <script src="component/region.js"></script>
+    <script src="component/viewer.js"></script>
     <script src="component/navbar.js"></script>
     <script src="component/footer.js"></script>
     <script src="component/auth.js"></script>
@@ -558,6 +514,18 @@
         let currentTab = 'all'; 
         let currentModel = null;
         let currentPhotoIndex = 0;
+
+        // jumlah video per model (dari data.js)
+        const modelCounts = (() => {
+            const counts = new Map();
+            if (typeof videoDatabase !== 'undefined' && typeof findModel === 'function') {
+                videoDatabase.forEach(v => {
+                    new Set([].concat(v.model || []).map(r => (findModel(r) || {}).slug).filter(Boolean))
+                        .forEach(sl => counts.set(sl, (counts.get(sl) || 0) + 1));
+                });
+            }
+            return counts;
+        })();
 
         const modelGrid = document.getElementById('modelGrid');
         const paginationEl = document.getElementById('pagination');
@@ -642,20 +610,23 @@
                 const photos = getPhotoList(m);
                 const firstPhoto = photos.length > 0 ? photos[0] : '';
 
-                card.innerHTML = `
-                    <div class="poster-area">
-                        <div class="poster-bg"></div>
-                        <div class="img-wrap">
-                            ${ribbonHTML}
-                            <img src="${firstPhoto}" alt="${m.name}" loading="lazy" onload="fitPoster(this)">
-                            <div class="card-name">${m.name}</div>
-                        </div>
-                    </div>
-                `;
-                if (firstPhoto) {
-                    card.querySelector('.poster-bg').style.backgroundImage = `url("${firstPhoto}")`;
+                card.innerHTML = `${ribbonHTML}<img class="cover" src="${firstPhoto}" alt="${m.name}" loading="lazy"><div class="card-name">${m.name}</div>`;
+
+                const cnt = modelCounts.get(m.slug) || 0;
+                if (cnt > 0) {
+                    const b = document.createElement('span');
+                    b.className = 'card-count';
+                    b.textContent = cnt + (cnt === 1 ? ' video' : ' videos');
+                    card.appendChild(b);
                 }
-                card.addEventListener('click', () => openModelDetail(m.slug));
+                // klik gambar = zoom viewer; klik nama = buka profil
+                card.addEventListener('click', e => {
+                    if (firstPhoto && e.target.closest('img.cover')) {
+                        ImageViewer.open(firstPhoto, { title: m.name, href: '#model-' + m.slug, label: 'Profile' });
+                        return;
+                    }
+                    openModelDetail(m.slug);
+                });
                 modelGrid.appendChild(card);
             });
 
@@ -711,6 +682,25 @@
             next.disabled = activePage === pageCount;
             next.onclick = () => onSelect(activePage + 1);
             container.appendChild(next);
+
+            // lompat ke halaman: ketik nomor lalu Enter / Go
+            const jump = document.createElement('form');
+            jump.className = 'page-jump'; jump.noValidate = true;
+            jump.innerHTML = '<span>Go to page</span>';
+            const inp = document.createElement('input');
+            inp.type = 'number'; inp.min = 1; inp.max = pageCount;
+            inp.placeholder = '1-' + pageCount;
+            inp.setAttribute('aria-label', 'Jump to page');
+            const go = document.createElement('button');
+            go.type = 'submit'; go.className = 'page-btn'; go.textContent = 'Go';
+            jump.append(inp, go);
+            jump.addEventListener('submit', e => {
+                e.preventDefault();
+                const n = parseInt(inp.value, 10);
+                if (!Number.isFinite(n)) { inp.focus(); return; }
+                onSelect(Math.min(pageCount, Math.max(1, n)));
+            });
+            container.appendChild(jump);
         }
 
         function goToPage(p) {
@@ -768,7 +758,7 @@
             const studioBadgeHTML = (m.studioBadge && String(m.studioBadge).trim() !== '')
                 ? `<span class="chip badge-black">${m.studioBadge}</span>` : '';
             document.getElementById('detailSub').innerHTML =
-                (has(m.region) ? `<span class="chip">${m.region}</span>` : '') +
+                (has(m.region) ? `<span class="chip region">${Region.html(m.region)}</span>` : '') +
                 (has(m.studio) ? `<span class="chip dark">${m.studio}</span>` : '') +
                 studioBadgeHTML +
                 (has(m.city) ? `<span>${m.city}</span>` : '');

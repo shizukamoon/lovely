@@ -1,0 +1,7 @@
+/* Bendera region: hanya gambar PNG, tanpa kotak/bingkai. <img class="flag"> dibuat oleh component/region.js */
+.flag {
+    height: 1.05em;
+    width: auto;
+    vertical-align: -0.15em;
+    margin-right: 5px;
+}

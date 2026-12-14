@@ -1,0 +1,14 @@
+/* Modal viewer gambar (zoom). Dipakai lewat ImageViewer.open(src, { title, href }) */
+.iv { position:fixed; inset:0; z-index:7000; background:rgba(0,0,0,.92); display:flex; flex-direction:column; }
+.iv[hidden] { display:none; }
+.iv-bar { display:flex; align-items:center; gap:8px; padding:10px 14px; color:#fff; position:relative; z-index:2; }
+.iv-title { flex:1; min-width:0; font-weight:600; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.iv-btn { min-width:36px; height:36px; padding:0 10px; border:none; border-radius:8px; background:rgba(255,255,255,.15); color:#fff; font:600 .95rem 'Poppins',sans-serif; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+.iv-btn:hover { background:rgba(255,255,255,.3); }
+.iv-btn.watch { background:#e94560; font-size:.8rem; }
+.iv-btn.watch:hover { background:#d63a54; }
+.iv-btn[hidden] { display:none; }
+.iv-stage { flex:1; min-height:0; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; touch-action:none; cursor:zoom-in; }
+.iv-stage.zoomed { cursor:grab; }
+.iv-stage.dragging { cursor:grabbing; }
+.iv-img { max-width:94vw; max-height:100%; object-fit:contain; border-radius:6px; user-select:none; -webkit-user-drag:none; transform-origin:center; will-change:transform; }

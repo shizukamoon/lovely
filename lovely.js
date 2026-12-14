@@ -1,5 +1,50 @@
 const rawModels = [
     {
+        name: "堺希美 Nozomi Sakai",
+		altName: "-",
+        favorite: true,
+		badge: "My Lovely",
+		studioBadge: "Exclusive Creampie",
+		photo: 
+		[
+            "img/japan/avstar/堺希美 Nozomi Sakai.webp",
+            "img/japan/avstar/堺希美 Nozomi Sakai-2.webp"
+        ],
+        region: "Japan",
+        city: "-",
+        birthday: "1996-11-30",
+        height: 158,
+        weight: 59,
+		measurements: "94-59-89",
+		cupSize: "H",
+        bloodType: "-",
+        studio: "Caribbeancom - 1pondo - Heyzo",
+        debutYear: 0,
+        languages: ["Japanese"],
+        tags: ["Beauty Face", "Nice Pussy", "Big Tits"],
+        instagram: "-",
+        twitter: "@sakai__nozomi",
+		bio:
+		[
+			"-",
+			""
+        ],
+		buttons: [
+            { text: "Javdatabase", bg: "#e94560", color: "#ffffff", link: "https://www.javdatabase.com/idols/nozomi-sakai/" },
+            { text: "Erodougazo", bg: "#8B0000 ", color: "#ffffff", link: "https://erodougazo.com/actress/av/%E5%A0%BA%E5%B8%8C%E7%BE%8E/" }
+        ], 
+		dataTable: [
+        {
+            img: "img/japan/1pondo/112126_001.webp",
+            link: "https://www.1pondo.tv/movies/060623_001/",
+            code: "1PONDO-112126_001",
+			date: "2026-11-21",
+            deskripsi: "ようこそ、私のヤリ部屋へ！情熱の赤いランジェリー~ Welcome to my hookup room! Passionate red lingerie~",
+            ket: "POV , Creampie"
+        }
+		]
+	},
+    {
         name: "香水じゅん Jun Kasui",
 		altName: "-",
         favorite: true,

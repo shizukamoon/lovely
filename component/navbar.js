@@ -16,6 +16,10 @@
           <button type="button" class="nav-cat-btn" id="navCatBtn" aria-haspopup="true" aria-expanded="false">Categories <i class="fa-solid fa-chevron-down"></i></button>
           <div class="cat-menu"><div class="cat-menu-inner" id="catMenu"></div></div>
         </div>
+        <div class="nav-cat" id="navStudio" data-nav="studios">
+          <button type="button" class="nav-cat-btn" id="navStudioBtn" aria-haspopup="true" aria-expanded="false">Studio <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="cat-menu"><div class="cat-menu-inner" id="studioMenu"></div></div>
+        </div>
         <a href="${BASE}lovely.html#home" data-nav="all">All Models</a>
         <a href="${BASE}index.html#favorites" data-nav="fav"><i class="fa-solid fa-heart"></i> Favorites</a>
         <a href="${BASE}article/article.html" data-nav="article"><i class="fa-regular fa-newspaper"></i> Article</a>
@@ -67,7 +71,7 @@
     measurements: 'Measurements', cupSize: 'Cup size', studioBadge: 'Studio badge'
   };
   const VIDEO_LABELS = {
-    title: 'Title', bio: 'Bio', model: 'Model', region: 'Region', genre: 'Genre',
+    title: 'Title', bio: 'Bio', model: 'Model', studio: 'Studio', region: 'Region', genre: 'Genre',
     tag: 'Tag', date: 'Date', duration: 'Duration', comments: 'Comments'
   };
 
@@ -102,7 +106,7 @@
   function buildVideoIdx() {
     videoIdx = videoDatabase.map(v => {
       const entries = [];
-      ['title', 'bio', 'model', 'region', 'genre', 'tag', 'date', 'duration'].forEach(k =>
+      ['title', 'bio', 'model', 'studio', 'region', 'genre', 'tag', 'date', 'duration'].forEach(k =>
         list(v[k]).forEach(x => entries.push({ key: k, text: String(x) })));
       list(v.comments).forEach(c => c && c.text && entries.push({ key: 'comments', text: String(c.text) }));
       return finish(entries, { v });
@@ -237,7 +241,7 @@
 
   function openSearch() {
     links.classList.remove('open');
-    const nc = document.getElementById('navCat'); if (nc) nc.classList.remove('open');
+    document.querySelectorAll('.nav-cat').forEach(n => n.classList.remove('open'));
     searchDropdown.classList.add('open');
     searchToggle.classList.add('active');
     renderDropdown();
@@ -286,16 +290,17 @@
   // =====================================================================
   // Categories: tag dari data.js, 4 terbanyak di dropdown + See all
   // =====================================================================
-  const SiteTags = (() => {
+  // Taksonomi generik dari field video (tag / studio): hitung, urutkan, filter
+  function makeTaxonomy(field, hashName, listHash) {
     const key = t => String(t).trim().toLowerCase();
     function all() {
       if (typeof videoDatabase === 'undefined') return [];
       const map = new Map();
       videoDatabase.forEach(v => {
         const seen = new Set();
-        list(v.tag).forEach(t => {
+        list(v[field]).forEach(t => {
           const name = String(t).trim(), k = key(name);
-          if (!k || seen.has(k)) return;          // satu video dihitung sekali per tag
+          if (!k || seen.has(k)) return;          // satu video dihitung sekali per nilai
           seen.add(k);
           const e = map.get(k) || { tag: name, count: 0 };
           e.count++; map.set(k, e);
@@ -304,45 +309,55 @@
       return [...map.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
     }
     const videosFor = tag => (typeof videoDatabase === 'undefined' ? [] : videoDatabase)
-      .filter(v => list(v.tag).some(t => key(t) === key(tag)))
+      .filter(v => list(v[field]).some(t => key(t) === key(tag)))
       .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     const find = tag => all().find(x => key(x.tag) === key(tag)) || null;
-    const href = tag => BASE + 'index.html#tag=' + encodeURIComponent(tag);
-    return { all, top: n => all().slice(0, n), videosFor, find, href, categoriesHref: BASE + 'index.html#categories' };
-  })();
+    const href = tag => BASE + 'index.html#' + hashName + '=' + encodeURIComponent(tag);
+    return { all, top: n => all().slice(0, n), videosFor, find, href, categoriesHref: BASE + 'index.html#' + listHash };
+  }
+  const SiteTags = makeTaxonomy('tag', 'tag', 'categories');
+  const SiteStudios = makeTaxonomy('studio', 'studio', 'studios');
 
-  (function buildCategoryMenu() {
-    const navCat = document.getElementById('navCat');
-    const btn = document.getElementById('navCatBtn');
-    const menu = document.getElementById('catMenu');
-    if (typeof videoDatabase === 'undefined') { navCat.hidden = true; return; }
+  // Dropdown navbar: 4 teratas + See all
+  function buildMenu(tax, ids, prefix, emptyText) {
+    const navEl = document.getElementById(ids.nav);
+    const btn = document.getElementById(ids.btn);
+    const menu = document.getElementById(ids.menu);
+    if (typeof videoDatabase === 'undefined') { navEl.hidden = true; return; }
 
-    const top = SiteTags.top(4);
+    const top = tax.top(4);
     if (!top.length) {
-      const p = document.createElement('div'); p.className = 'cat-empty'; p.textContent = 'No categories yet';
+      const p = document.createElement('div'); p.className = 'cat-empty'; p.textContent = emptyText;
       menu.append(p);
     }
     top.forEach(({ tag, count }) => {
       const a = document.createElement('a');
-      a.className = 'cat-item'; a.href = SiteTags.href(tag);
-      const name = document.createElement('span'); name.textContent = '#' + tag;
+      a.className = 'cat-item'; a.href = tax.href(tag);
+      const name = document.createElement('span'); name.textContent = prefix + tag;
       const c = document.createElement('b'); c.textContent = count;
       a.append(name, c);
       menu.append(a);
     });
     const all = document.createElement('a');
-    all.className = 'cat-all'; all.href = SiteTags.categoriesHref;
+    all.className = 'cat-all'; all.href = tax.categoriesHref;
     all.append('See all ');
     const arrow = document.createElement('i'); arrow.className = 'fa-solid fa-arrow-right';
     all.append(arrow);
     menu.append(all);
 
-    const setOpen = open => { navCat.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', e => { e.stopPropagation(); setOpen(!navCat.classList.contains('open')); closeSearch(); });
+    const setOpen = open => { navEl.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = !navEl.classList.contains('open');
+      document.querySelectorAll('.nav-cat.open').forEach(n => { if (n !== navEl) n.classList.remove('open'); });
+      setOpen(willOpen); closeSearch();
+    });
     menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('click', e => { if (!navCat.contains(e.target)) setOpen(false); });
+    document.addEventListener('click', e => { if (!navEl.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
-  })();
+  }
+  buildMenu(SiteTags, { nav: 'navCat', btn: 'navCatBtn', menu: 'catMenu' }, '#', 'No categories yet');
+  buildMenu(SiteStudios, { nav: 'navStudio', btn: 'navStudioBtn', menu: 'studioMenu' }, '', 'No studios yet');
 
   window.Navbar = {
     setActive(name) {
@@ -354,4 +369,5 @@
   };
   window.SiteSearch = { query, highlight };
   window.SiteTags = SiteTags;
+  window.SiteStudios = SiteStudios;
 })();
