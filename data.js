@@ -1,5 +1,33 @@
 const videoDatabase = [
   {
+    slug: 'jesk-indo-model',
+    title: 'Jesk Big Tits',
+	studio: 'LIVE',
+    img: 'https://bokephub.com/jesk-kombo-dildo-geter-kacamata-orgasme-hot51',
+    bio: 'JESK',
+    model: ['Jesk'],
+    region: 'Indonesia',
+    genre: ['Uncensored'],
+    tag: ['big tits', 'uncensored', 'live'],
+    date: '2026-11-09',
+    duration: '02:44:41',
+    rate: 4.5,
+    views: 2,
+    favorite: true,
+    recommended: true,
+    src: '',
+    buttons: [
+      { text: 'Eporner', img: '', bg: '#8B0000 ', url: 'https://jp.eporner.com/video-bbx1MMVk8JG/jesk-tobrut-colmek-squirt/' },
+      { text: 'Bokephub', img: '', bg: '#000000 ', url: 'https://bokephub.com/tag/jesk' },
+      { text: 'Streamtape 1', img: '', bg: '#C2A3FD ', url: 'https://streamtape.to/v/4BGaxKjLgbCK406' },
+      { text: 'Streamtape 2', img: '', bg: '#C2A3FD ', url: 'https://streamtape.to/v/oxvG01boQjCJQQM' },
+      { text: 'Streamtape 3', img: '', bg: '#C2A3FD ', url: 'https://streamtape.to/v/wDLpJQzqO8S6L9' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: '-' }
+    ]
+  },
+  {
     slug: 'namh-081',
     title: 'NAMH-081',
 	studio: 'NAMH',
@@ -258,7 +286,7 @@ const videoDatabase = [
     model: ['桜田桃羽 Momoha Sakurada'],
     region: 'Japan',
     genre: ['Uncensored'],
-    tag: ['big tits', 'creampie', 'uncensored', "orgy", 'real sperm pussy filled'],
+    tag: ['big tits', 'creampie', 'uncensored', 'orgy', 'real sperm pussy filled'],
     date: '2026-08-10',
     duration: '01:01:40',
     rate: 4.5,
@@ -357,6 +385,564 @@ const videoDatabase = [
     ],
     comments: [
       { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/041126_001/str.jpg' }
+    ]
+  },
+  {
+    slug: '1pondo-101026_001',
+    title: '1PONDO-101026_001',
+	studio: '1PONDO',
+    img: 'img/japan/1pondo/101026_001.webp',
+    bio: '完全主観！ヤリマン乱交パーティー Purely Subjective! Slutty Orgy Party', 
+    model: ['瑞希ゆき Yuki Mizuki', '最上もも Momo Mogami', '山岸るな Runa Yamagishi'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'big tits', 'creampie', 'harem', 'uncensored', 'real sperm pussy filled'],
+    date: '2026-10-10',
+    duration: '01:01:38',
+    rate: 4.5,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.1pondo.tv/sample/movies/101026_001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/101026_001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/1p-101026-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-101026_001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-101026-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/aekzkjagkv9y' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/101026_001/str.jpg' }
+    ]
+  },
+  {
+    slug: '1pondo-071426_001',
+    title: '1PONDO-071426_001',
+	studio: '1PONDO',
+    img: 'img/japan/1pondo/071426_001.webp',
+    bio: 'PtoMセックス 瑞希ゆき PtoM SEX: Yuki Mizuki',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2026-07-14',
+    duration: '01:01:35',
+    rate: 4.5,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.1pondo.tv/sample/movies/071426_001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/071426_001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/1p-071426-001-EbIDJPZ5CO' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-071426_001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-071426-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: '	' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/071426_001/str.jpg' }
+    ]
+  },
+  {
+    slug: '1pondo-012226_001',
+    title: '1PONDO-012226_001',
+	studio: '1PONDO',
+    img: 'img/japan/1pondo/012226_001.webp',
+    bio: '撫子美人のおもてなし Hospitality from a beautiful woman named Nadeshiko',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2026-01-22',
+    duration: '01:01:21',
+    rate: 4.5,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.1pondo.tv/sample/movies/012226_001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/012226_001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/1p-012226-001-3ZE1lmFpK9' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-012226_001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-012226-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/92c52vhfreyt' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/012226_001/str.jpg' }
+    ]
+  },
+  {
+    slug: '1pondo-122325_001',
+    title: '1PONDO-122325_001',
+	studio: '1PONDO',
+    img: 'img/japan/1pondo/122325_001.webp',
+    bio: 'プロフェショナルSEXY女優の流儀 瑞希ゆき The Professional Sexy Actress’s Style: Yuki Mizuki',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2025-12-23',
+    duration: '01:01:14',
+    rate: 4.5,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.1pondo.tv/sample/movies/122325_001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/122325_001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/1p-122325-001-mGfiT3Fonl' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-122325_001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-122325-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/p1skjsymzddg' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/122325_001/str.jpg' }
+    ]
+  },
+  {
+    slug: '1pondo-112225_001',
+    title: '1PONDO-112225_001',
+	studio: '1PONDO',
+    img: 'img/japan/1pondo/112225_001.webp',
+    bio: 'まんチラの誘惑 ~ママ友の下半身に誘われて~ Seducing by Flashing Pussy: Yuki Mizuki',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored', 'real sperm pussy filled'],
+    date: '2025-11-22',
+    duration: '01:01:36',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.1pondo.tv/sample/movies/112225_001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/112225_001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/1p-112225-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-112225_001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-112225-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/7mqdjl2omjo6' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/112225_001/str.jpg' }
+    ]
+  },
+  {
+    slug: '1pondo-083025_001',
+    title: '1PONDO-083025_001',
+	studio: '1PONDO',
+    img: 'img/japan/1pondo/083025_001.webp',
+    bio: '朝ゴミ出しする近所の遊び好きノーブラ奥さん 瑞希ゆき Braless Neighbor In The Morning: Yuki Mizuki',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2025-08-30',
+    duration: '01:01:21',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.1pondo.tv/sample/movies/083025_001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/083025_001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/1p-083025-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-083025_001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-083025-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/ndvi3t384u9w' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/083025_001/str.jpg' }
+    ]
+  },
+  {
+    slug: '1pondo-041025_001',
+    title: '1PONDO-041025_001',
+	studio: '1PONDO',
+    img: 'img/japan/1pondo/041025_001.webp',
+    bio: '立ちバック選手権 瑞希ゆき Standing back time trial!: Hitomi Tanmura',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2025-04-10',
+    duration: '30:21',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: false,
+    src: 'https://smovie.1pondo.tv/sample/movies/041025_001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/041025_001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/1p-041025-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-041025_001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-041025-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/f9aqtlaffv7e' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/041025_001/str.jpg' }
+    ]
+  },
+  {
+    slug: '1pondo-020625_001',
+    title: '1PONDO-020625_001',
+	studio: '1PONDO',
+    img: 'img/japan/1pondo/020625_001.webp',
+    bio: '寸止め淫語レズビアン Lesbians with Dirty Talk',
+    model: ['瑞希ゆき Yuki Mizuki', '最上もも Momo Mogami'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'big tits', 'lesbian', 'uncensored'],
+    date: '2025-02-06',
+    duration: '01:01:31',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.1pondo.tv/sample/movies/020625_001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/020625_001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/1p-020625-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-020625_001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-020625-001' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/020625_001/str.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-092626-001',
+    title: 'CARIBBEANCOM-092626-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/092626-001.webp',
+    bio: '男に媚びない女子社員が男の竿に屈服する！ A female employee who refuses to pander to men succumbs to cocks!',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored', 'orgy'],
+    date: '2026-09-26',
+    duration: '01:01:49',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/092626-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/092626-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-092626-001-gnD4DqbyUx' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-092626-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-092626-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/w0fx2uotegrf' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/092626-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-122625-001',
+    title: 'CARIBBEANCOM-122625-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/122625-001.webp',
+    bio: 'タイムファックバンディット 時間よ止まれ ~OL3人組温泉旅行編~ Time Fuck Bandits : Let Time Stands Still This Way at hot spring',  
+    model: ['瑞希ゆき Yuki Mizuki', '最上もも Momo Mogami', '山岸るな Runa Yamagishi'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'big tits', 'creampie', 'harem', 'uncensored', 'real sperm pussy filled'],
+    date: '2025-12-26',
+    duration: '01:01:34',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/122625-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/122625-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-122625-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-122625-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-122625-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/gxy94f2ct4ei' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/122625-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-111026-001',
+    title: 'CARIBBEANCOM-111026-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/111026-001.webp',
+    bio: 'セクシー女優エンサイクロペディア ~私たちの身体を隅々まで見て下さい15~',  
+    model: ['瑞希ゆき Yuki Mizuki', '田中莉乃 Rino Tanaka', '石崎れいな Reina Ishisaki', '江波りゅう Ryu Enami'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'pussy encyclopedia', 'uncensored'],
+    date: '2026-10-11',
+    duration: '01:21:09',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/111026-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/111026-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-111026-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-111026-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-111026-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/34bxmk4jobmt' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/111026-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-070326-001',
+    title: 'CARIBBEANCOM-070326-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/070326-001.webp',
+    bio: 'お掃除クンニしてよ！ ~セフレがクンニ上手だと知ってしまったヤリマン女~ Clean it up! : Naughty gal discovers her hookup partner is good at cunnilingus',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2026-07-03',
+    duration: '01:01:09',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/070326-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/070326-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-070326-001-rwgeojax5q' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-070326-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-070326-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/dvf78526e53i' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/070326-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-052626-001',
+    title: 'CARIBBEANCOM-052626-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/052626-001.webp',
+    bio: 'アナル図鑑 瑞希ゆき Anal Encyclopedia : Yuki Mizuki',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'pussy encyclopedia', 'uncensored'],
+    date: '2026-05-26',
+    duration: '20:34',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/052626-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/052626-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-052626-001-mP73Wa1A1g' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-052626-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-052626-001' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/052626-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-050226-001',
+    title: 'CARIBBEANCOM-050226-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/050226-001.webp',
+    bio: '帰宅した美人OLに紙袋を被せていきなり中出し SEX Putting a Paper Bag Over a Beautiful Office Lady’s Head the Moment She Gets Home—Then Suddenly Creampie Sex',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2026-05-02',
+    duration: '01:01:45',
+    rate: 4.0,
+    views: 0,
+    favorite: true,
+    recommended: false,
+    src: 'https://smovie.caribbeancom.com/sample/movies/050226-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/050226-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-050226-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-050226-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-050226-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/dpqnkajiw4df' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/050226-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-011326-001',
+    title: 'CARIBBEANCOM-011326-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/011326-001.webp',
+    bio: 'あんたの夢をハメたろか 2026 Sexual Dream Comes True 2026',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2026-01-13',
+    duration: '01:01:33',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/011326-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/011326-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-011326-001-qEwpI1f4gE' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-011326-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-011326-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/ifrbs9p1kbep' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/011326-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-102525-001',
+    title: 'CARIBBEANCOM-102525-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/102525-001.webp',
+    bio: '両穴同時にイっちゃうエロカワメイド Sexy and cute maid cums from both holes at the same time',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2025-10-25',
+    duration: '01:01:41',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/102525-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/102525-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-102525-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-102525-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-102525-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/n8mucrn36txy' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/102525-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-080725-001',
+    title: 'CARIBBEANCOM-080725-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/080725-001.webp',
+    bio: '蝶が如く ~ピンク通りの二輪車ソープランド28~ Like The Butterflies: Two Wheels Soapland In Pink Street 28',
+    model: ['瑞希ゆき Yuki Mizuki', '最上もも Momo Mogami'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'big tits', 'creampie', 'harem', 'uncensored'],
+    date: '2025-08-07',
+    duration: '01:01:53',
+    rate: 4.0,
+    views: 0,
+    favorite: true,
+    recommended: false,
+    src: 'https://smovie.caribbeancom.com/sample/movies/080725-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/080725-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-080725-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-080725-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-080725-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/n8mucrn36txy' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/080725-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-040525-001',
+    title: 'CARIBBEANCOM-040525-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/040525-001.webp',
+    bio: '洗練された大人のいやし亭 ～和風美人は好く囁き善く喘ぐ～ Luxury Adult Healing Spa: Japanese beauties whisper well and moan well',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2025-04-05',
+    duration: '01:01:22',
+    rate: 4.0,
+    views: 0,
+    favorite: true,
+    recommended: false,
+    src: 'https://smovie.caribbeancom.com/sample/movies/040525-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/040525-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-040525-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-040525-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-040525-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/9xatjcxczpv6' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/040525-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-010225-001',
+    title: 'CARIBBEANCOM-010225-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/010225-001.webp',
+    bio: 'マンコ図鑑 ～これがカリビの醍醐味だ！2024蔵出しマンコ～',
+    model: ['瑞希ゆき Yuki Mizuki', 'りおん Rion', '美雲あい梨 Airi Mikumo', '羽月まい Mai Hazuki', '端希レイナ Reina Mizuki', '藤井みなみ Minami Fujii', '水原麗子 Reiko Mizuhara', '姫咲みはる Miharu Himesaki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'big tits', 'pussy encyclopedia', 'uncensored'],
+    date: '2025-01-02',
+    duration: '02:21:06',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/010225-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/010225-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-010225-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-010225-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-010225-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/5dbqxv27aban' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/010225-001/images/l_l.jpg' }
+    ]
+  },
+  {
+    slug: 'caribbeancom-112224-001',
+    title: 'CARIBBEANCOM-112224-001',
+	studio: 'CARIBBEANCOM',
+    img: 'img/japan/caribbeancom/112224-001.webp',
+    bio: '女熱大陸 File.101 The Continent Full Of Hot Girls, File.101',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2024-11-22',
+    duration: '01:01:14',
+    rate: 4.5,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    src: 'https://smovie.caribbeancom.com/sample/movies/112224-001/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/112224-001/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/carib-112224-001' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/caribbeancom-112224-001' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/cr-112224-001' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/29zu5e4uyt8r' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.caribbeancom.com/moviepages/112224-001/images/l_l.jpg' }
     ]
   },
   {
@@ -467,6 +1053,62 @@ const videoDatabase = [
     ],
     comments: [
       { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/082720_001/str.jpg' }
+    ]
+  },
+  {
+    slug: 'heyzo-3910',
+    title: 'HEYZO-3910',
+	studio: 'HEYZO',
+    img: 'img/japan/heyzo/3910.webp',
+    bio: 'ヌルっと快感！高級ソープ嬢の極上サービスVol.6 Genital Sensation -Premium Sexual Service At Soapland- Vol.6',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2026-08-08',
+    duration: '01:01:34',
+    rate: 4.0,
+    views: 0,
+    favorite: true,
+    recommended: false,
+    src: 'https://www.heyzo.com/contents/3000/3910/sample_low.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.heyzo.com/movie/3910' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/heyzo-3910-SLr1BfyKlh' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/heyzo-3910' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/hz-3910' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/uuf88q66by3v' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://en.heyzo.com/contents/3000/3910/images/player_thumbnail_en.jpg' }
+    ]
+  },
+  {
+    slug: 'heyzo-3530',
+    title: 'HEYZO-3530',
+	studio: 'HEYZO',
+    img: 'img/japan/heyzo/3530.webp',
+    bio: '清楚系OLの淫らな誘惑～転勤前の思い出に～ Neat Office Lady’s Seduction -For Memories Before Job Transfer-',
+    model: ['瑞希ゆき Yuki Mizuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored'],
+    date: '2025-02-15',
+    duration: '01:01:18',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://www.heyzo.com/contents/3000/3530/sample_low.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.heyzo.com/movie/3530' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/heyzo-3530' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/heyzo-3530' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/hz-3530' },
+      { text: 'Streamtape', img: '', bg: '#C2A3FD ', url: 'https://streamtape.com/v/vY66vVZXOei4mlX' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://en.heyzo.com/contents/3000/3530/images/player_thumbnail_en.jpg' }
     ]
   }
 ];
