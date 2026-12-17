@@ -178,7 +178,9 @@
 
   const modelHref = m => BASE + 'lovely.html#model-' + encodeURIComponent(m.slug);
   const videoHref = v => BASE + 'player.html?id=' + encodeURIComponent(v.slug);
-  const firstPhoto = m => (m && m.photo ? [m.photo].flat()[0] : '') || '';
+  // path gambar relatif (mis. img/a.png) dihitung dari root situs, supaya jalan juga dari folder article/
+  const absUrl = u => !u || /^([a-z][a-z0-9+.-]*:|\/)/i.test(u) ? u : BASE + u;
+  const firstPhoto = m => absUrl((m && m.photo ? [m.photo].flat()[0] : '') || '');
 
   function modelItem(r, tokens) {
     const m = r.m, thumb = firstPhoto(m);
@@ -195,7 +197,7 @@
     const v = r.v;
     const sub = [v.region, list(v.genre).join(', '), v.date].filter(has).map(esc).join(' • ');
     return `<a class="search-item video" href="${esc(videoHref(v))}">
-      ${v.img ? `<img src="${esc(v.img)}" alt="" loading="lazy">` : '<span class="search-ph"></span>'}
+      ${v.img ? `<img src="${esc(absUrl(v.img))}" alt="" loading="lazy">` : '<span class="search-ph"></span>'}
       <div class="search-item-text">
         <div class="search-item-name">${highlight(v.title || '', tokens)}<span class="search-type video">Video</span></div>
         ${sub ? `<div class="search-item-sub">${sub}</div>` : ''}
