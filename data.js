@@ -72,11 +72,39 @@ const videoDatabase = [
     src: 'https://tencc3001.dmm.co.jp/pv/KyIeH2o-ReWj9Zw83pU01EXhLyKqpa5-d5KSGDrV-rZxb3z6x1rCVJlvxQwDaXv7/1namh00071mhb.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://nama2.net/works/namh-071/' },
-      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/fc2ppv-5022497-9phmw7DHYW' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/namh-071-mosaic' },
       { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/namh-071-uncensored-leaked' },
       { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/namh-071-rm' },
       { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/mh27qrny6yhq' },
       { text: 'Streamtape', img: '', bg: '#C2A3FD ', url: 'https://streamtape.com/v/z3MqRkLKVkIYYeD' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: '-' }
+    ]
+  },
+  {
+    slug: 'namh-068',
+    title: 'NAMH-068',
+	studio: 'NAMH',
+    img: 'img/japan/namh/namh-068.webp',
+    bio: 'ノーカットなまなまクリニック 神膣対応ナース合計15発 葉月まゆ',
+    model: ['市川りく Mayu Hazuki'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['big tits', 'creampie', 'uncensored', 'orgy', 'real sperm pussy filled'],
+    date: '2026-06-22',
+    duration: '01:56:11',
+    rate: 4.5,
+    views: 2,
+    favorite: true,
+    recommended: true,
+    src: 'https://tencc3001.dmm.co.jp/pv/TDMLBz0H5tBrncMuMUO7TEI50abgFYBRcMxxVRqrbp83GCEFr_Deh2ANGKB2c/1namh068mhb.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://nama2.net/works/namh-068/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/namh-068-mosaic' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/namh-068-uncensored-leaked' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/namh-068-rm' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/df6fpubypzja' }
     ],
     comments: [
       { author: 'Dax', date: '2026-12-10', text: '-' }
