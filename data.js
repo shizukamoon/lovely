@@ -1,5 +1,87 @@
 const videoDatabase = [
   {
+    slug: '360_KondoAsami_GE2C',
+    title: 'Asami Kondo Masturbates Her Sloppy Cum Filled Pussy',
+	studio: 'SPERMMANIA',
+    img: 'img/japan/spermmania/360_KondoAsami_GE2C.webp',
+    bio: 'Asami Kondo Masturbates Her Sloppy Cum Filled Pussy',
+    model: ['Asami Kondo'],
+    region: ['Japan'],
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'orgy', 'uncensored', 'real sperm pussy filled'],
+    date: '2022-09-24',
+    duration: '35:04',
+    rate: 4.5,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    src: 'https://www.kinkytom.com/cdn-content/20220924/asami-kondo-masturbates-her-sloppy-cum-filled-pussy//0002/nonmobile.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/74c884ee/movie/360_KondoAsami_GE2C' },	
+      { text: 'Download 720p', img: '', bg: '#000000 ', url: 'https://sl179.tnaflix.com/24/43/24438839/asami-kondo-creampie-720p.mp4?rs=269k&rb=6395k&secure=r1ySDC87Ogb7KisuEydTTw==,1797890242' },	
+      { text: 'Download 1080p', img: '', bg: '#000000 ', url: 'https://sl179.tnaflix.com/24/43/24438839/asami-kondo-creampie-1080p.mp4?rs=522k&rb=12405k&secure=nUVaXBiuj1YuG_lF-pOmwQ==,1797890242' },	
+      { text: 'Download 2160p(4K)', img: '', bg: '#000000 ', url: 'https://sl179.tnaflix.com/24/43/24438839/asami-kondo-creampie-4k.mp4?rs=2037k&rb=48465k&secure=c94OZ6I1fQVcEBg8_ysL_w==,1797890242' },	
+      { text: 'Tnaflix', img: '', bg: '#0f3460 ', url: 'https://www.tnaflix.com/jp/amateur-porn/Asami-Kondo-CREAMPIE/video24438839' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: '-' }
+    ]
+  },
+  {
+    slug: '388_KondoAsami_E3G4',
+    title: 'Asami Kondo’s pussy filled with lots of cum',
+	studio: 'SPERMMANIA',
+    img: 'img/japan/spermmania/388_KondoAsami_E3G4.webp',
+    bio: 'Asami Kondo’s pussy filled with lots of cum',
+    model: ['Asami Kondo'],
+    region: ['Japan'],
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'orgy', 'uncensored', 'real sperm pussy filled'],
+    date: '2023-04-08',
+    duration: '26:49',
+    rate: 4.5,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    src: 'https://www.kinkytom.com/cdn-content/20230408/asami-kondos-pussy-filled-with-lots-of-cum/0002/nonmobile.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/ed0de46d/movie/388_KondoAsami_E3G4' },	
+      { text: 'Download', img: '', bg: '#000000 ', url: 'https://cdn0501.pornwex.tv/remote_control.php?time=1797877953&cv=50fad0cbe12a55e433a8ee119c42d2ad&lr=0&cv2=6259ddc45bfc06aa08c68d1a8b5ead8e&file=%2Fvideos%2F61000%2F61962%2F61962.mp4&cv3=95d5a53cd3ad6b776c28e161cb966b4d&cv4=33fa994932dd6d427003dfd0d9bad500' },	
+      { text: 'Pornwex', img: '', bg: '#9370DB ', url: 'https://www.pornwex.tv/video/61962/pussy-filled-with-lots-of-cum-asami-kondos/' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: '-' }
+    ]
+  },
+  {
+    slug: '379_KondoAsami_G421',
+    title: 'Asami Kondo Masturbates Her Sloppy Cum Filled Pussy',
+	studio: 'SPERMMANIA',
+    img: 'img/japan/spermmania/379_KondoAsami_G421.webp',
+    bio: 'Asami Kondo Masturbates Her Sloppy Cum Filled Pussy',
+    model: ['Asami Kondo'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'orgy', 'uncensored', 'real sperm pussy filled'],
+    date: '2023-02-04',
+    duration: '13:09',
+    rate: 4.5,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    src: 'https://www.kinkytom.com/cdn-content/20230204/asami-kondo-masturbates-her-sloppy-cum-filled-pussy/0002/nonmobile.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/ed0de46d/movie/379_KondoAsami_G421' },
+      { text: 'Download 720p', img: '', bg: '#000000 ', url: 'https://sl182.tnaflix.com/24/44/24449737/asami-kondo-creampie-720p.mp4?rs=269k&rb=2897k&secure=NQaYyV2vgoSRaCA409Hb6g==,1797887500' },
+      { text: 'Download 1080p', img: '', bg: '#000000 ', url: 'https://sl182.tnaflix.com/24/44/24449737/asami-kondo-creampie-1080p.mp4?rs=522k&rb=5620k&secure=n4ILfHU91lfn5F-3CMXuSw==,1797887500' },
+      { text: 'Download 2160p(4K)', img: '', bg: '#000000 ', url: 'https://sl182.tnaflix.com/24/44/24449737/asami-kondo-creampie-4k.mp4?rs=2037k&rb=21955k&secure=5_rG00QdsJjukGzo8aMhiA==,1797887405' },
+      { text: 'Tnaflix', img: '', bg: '#0f3460 ', url: 'https://www.tnaflix.com/amateur-porn/Asami-Kondo-CREAMPIE/video24449737' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://cdn.spermmania.com/preview/379_KondoAsami_G421/scene-lg.jpg' }
+    ]
+  },
+  {
     slug: '346_KomatsuAya_HoshinoRei_GHR1',
     title: 'Rei Hoshino & Aya Komatsu’s pussy filled with lots of cum',
 	studio: 'SPERMMANIA',
@@ -214,12 +296,13 @@ const videoDatabase = [
     date: '2024-03-09',
     duration: '33:38',
     rate: 4.5,
-    views: 1,
+    views: 0,
     favorite: true,
     recommended: true,
     src: 'https://www.kinkytom.com/cdn-content/20240420/haruka-suzuno-and-mary-popienses-pussy-filled-with-lots-of-cum/0002/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/bb31fc01/movie/442_SuzunoHaruka_PopienseMary_G234' },	
+      { text: 'Download', img: '', bg: '#000000 ', url: 'https://cdn0301.pornwex.tv/remote_control.php?time=1797875120&cv=0975dc89ca232693f1f27a6342d95e73&lr=0&cv2=8d051ca519a7766cff40331f20ee255e&file=%2Fvideos%2F208000%2F208198%2F208198.mp4&cv3=95d5a53cd3ad6b776c28e161cb966b4d&cv4=c1f4ad5797c1218966369fb003082c44' },	
       { text: 'Pornwex', img: '', bg: '#0f3460 ', url: 'https://www.pornwex.tv/video/208198/haruka-suzuno-mary-popiense-s-pussy-filled-with-lots-of-cum/' }
     ],
     comments: [
