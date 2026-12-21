@@ -1,5 +1,45 @@
 const rawModels = [
     {
+        name: "篠真有 Mayu Shino",
+		altName: "-",
+        favorite: true,
+		badge: "My Lovely",
+		studioBadge: "Exclusive Creampie",
+		photo: 
+		[
+            "img/japan/avstar/篠真有 Mayu Shino.webp",
+            "img/japan/avstar/篠真有 Mayu Shino-2.webp",
+            "img/japan/avstar/篠真有 Mayu Shino-3.webp"
+        ],
+        region: "Japan",
+        city: "-",
+        birthday: "2000-04-30",
+        height: 160,
+        weight: 55,
+		measurements: "100-55-90",
+		cupSize: "J",
+        bloodType: "-",
+        studio: "S1 - Moodyz",
+        debutYear: 2024,
+        languages: ["Japanese"],
+        tags: ["Beauty Face", "Nice Pussy", "Big Tits"],
+        instagram: "-",
+        twitter: "@shino_mayuyu",
+		bio:
+		[
+			"篠真有 Mayu Shino adalah seorang aktris AV bertubuh ramping dengan payudara besar yang memukau. Ia memiliki paras cantik yang tampak anggun sekaligus misterius, dengan rambut hitam panjang yang indah. Dengan tinggi badan 160 cm, ia memiliki tubuh ramping berkulit putih mulus dengan lekuk tubuh yang menawan, serta payudara berukuran cup J yang sangat besar. Ia adalah sosok wanita cantik bertubuh ramping dengan payudara besar yang luar biasa—bisa dibilang yang paling ramping namun memiliki payudara terbesar dalam sejarah S1.",
+			"Dia adalah seorang wanita kantoran (OL) berusia 24 tahun yang bekerja di industri periklanan di kawasan Marunouchi. Lahir di kota besar dan lulusan universitas wanita ternama, ia selama ini menjalani kehidupan sebagai pekerja kantoran dengan rutinitas pulang-pergi menggunakan kereta.",
+			"Namun, muncul pertanyaan dalam dirinya: apakah ia harus terus menjalani hidup seperti ini selamanya? Di sisi lain, ia mendambakan perubahan. Keinginannya untuk menempatkan diri di dunia yang sebelumnya tak terbayangkan—demi memperluas wawasan—semakin kuat, hingga akhirnya ia memutuskan untuk menjadi seorang aktris film dewasa (AV).",
+			"Pada Oktober 2024, ia melakukan debut AV melalui rilisan S1 yang berjudul Gaya Pendatang Baru No. 1: Debut AV Mayu Shino – Sosok Paling Ramping dalam Sejarah Amatir."
+        ],
+		buttons: [
+            { text: "Javdatabase", bg: "#e94560", color: "#ffffff", link: "https://www.javdatabase.com/idols/mayu-shino/" },
+            { text: "Erodougazo", bg: "#8B0000 ", color: "#ffffff", link: "https://erodougazo.com/actress/av/%E7%AF%A0%E7%9C%9F%E6%9C%89/" },
+            { text: "Javrate", bg: "#FFFF00 ", color: "#ffffff", link: "https://www.javrate.com/actor/detail/1c562b18-aa89-4f44-9699-a622045a83ce.html" },
+            { text: "Sumomo-ch",    bg: "#0f3460", color: "#fff",    link: "https://sumomo-ch.com/blog-entry-14159.html" }
+        ]
+	},
+    {
         name: "堺希美 Nozomi Sakai",
 		altName: "-",
         favorite: true,
@@ -59,7 +99,7 @@ const rawModels = [
         ],
         region: "Japan",
         city: "-",
-        birthday: " 2001-03-30",
+        birthday: "2001-03-30",
         height: 157,
         weight: 55,
 		measurements: "82-55-85",
