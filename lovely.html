@@ -110,6 +110,11 @@
         .page-btn.active { background-color: #e94560; color: white; border-color: #e94560; }
         .page-btn:disabled { background-color: #f9f9f9; color: #ccc; border-color: #eee; cursor: not-allowed; }
         .chip.region { background-color: #000; }
+        a.chip-link { text-decoration: none; cursor: pointer; }
+        a.chip.region:hover { background-color: #222; }
+        a.chip.tag:hover { background-color: #e94560; color: #fff; }
+        .filter-back { color: inherit; text-decoration: none; opacity: .6; }
+        .filter-back:hover { opacity: 1; color: #e94560; }
         .page-jump { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 0.82rem; color: #777; }
         .page-jump input { width: 70px; padding: 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.85rem; text-align: center; outline: none; }
         .page-jump input:focus { border-color: #e94560; }
@@ -513,6 +518,7 @@
         let currentPage = 1;
         let currentTab = 'all'; 
         let currentModel = null;
+        let currentFilter = null;   // { type: 'region' | 'genre', value } -> daftar model terfilter
         let currentPhotoIndex = 0;
 
         // jumlah video per model (dari data.js)
@@ -541,8 +547,31 @@
             Navbar.setActive(currentModel ? '' : currentTab);
         }
 
+        const normKey = s => String(s).trim().toLowerCase();
+        const modelGenres = m => [].concat(m.tags || []);
+        function matchesFilter(m, f) {
+            const k = normKey(f.value);
+            return f.type === 'region'
+                ? normKey(m.region || '') === k
+                : modelGenres(m).some(t => normKey(t) === k);
+        }
+        function filterHref(type, value) { return '#' + type + '=' + encodeURIComponent(value); }
+
+        // tampilkan semua model dengan region / genre tertentu
+        function openFilter(type, value, pushState = true) {
+            currentFilter = { type, value };
+            currentTab = 'filter';
+            currentModel = null;
+            currentPage = 1;
+            updateNavState();
+            if (pushState) history.pushState({}, '', filterHref(type, value));
+            renderList();
+            showSection('listView');
+        }
+
         function navigateTo(tab, pushState = true) {
             currentTab = tab;
+            currentFilter = null;
             currentModel = null;
             currentPage = 1;
             updateNavState();
@@ -557,6 +586,7 @@
         }
 
         function getFilteredList() {
+            if (currentTab === 'filter' && currentFilter) return modelDatabase.filter(m => matchesFilter(m, currentFilter));
             return currentTab === 'fav' 
                 ? modelDatabase.filter(m => m.favorite) 
                 : modelDatabase;
@@ -577,7 +607,16 @@
             const start = (currentPage - 1) * ROWS_PER_PAGE;
             const items = list.slice(start, start + ROWS_PER_PAGE);
 
-            if (currentTab === 'fav') {
+            if (currentTab === 'filter' && currentFilter) {
+                const label = currentFilter.type === 'region' ? 'Region' : 'Genre';
+                const t = document.getElementById('pageTitle');
+                t.textContent = '';
+                const back = document.createElement('a');
+                back.href = '#home'; back.className = 'filter-back'; back.textContent = 'All Models';
+                back.onclick = e => { e.preventDefault(); navigateTo('all'); };
+                t.append(back, ` / ${label}: ${currentFilter.value}`);
+                document.getElementById('pageCount').innerText = `${total} ${total === 1 ? 'model' : 'models'}`;
+            } else if (currentTab === 'fav') {
                 document.getElementById('pageTitle').innerHTML = `<i class="fa-solid fa-heart" style="color:#e94560;"></i> Favorite Models`;
                 document.getElementById('pageCount').innerText = `${total} favorite models`;
             } else {
@@ -588,7 +627,7 @@
             modelGrid.innerHTML = "";
 
             if (total === 0) {
-                modelGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#777; padding:40px;">No favorite models yet.</p>';
+                modelGrid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#777; padding:40px;">${currentTab === 'filter' ? 'No models found.' : 'No favorite models yet.'}</p>`;
                 renderPagination(0);
                 return;
             }
@@ -642,46 +681,23 @@
             if (pageCount <= 1) { container.style.display = 'none'; return; }
             container.style.display = 'flex';
 
-            const prev = document.createElement('button');
-            prev.type = 'button';
-            prev.className = 'page-btn';
-            prev.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
-            prev.disabled = activePage === 1;
-            prev.onclick = () => onSelect(activePage - 1);
-            container.appendChild(prev);
-
-            let pages = [];
-            if (pageCount <= 7) {
-                for (let i = 1; i <= pageCount; i++) pages.push(i);
-            } else if (activePage <= 3) {
-                pages = [1, 2, 3, '...', pageCount - 1, pageCount];
-            } else if (activePage >= pageCount - 2) {
-                pages = [1, 2, '...', pageCount - 2, pageCount - 1, pageCount];
-            } else {
-                pages = [1, '...', activePage - 1, activePage, activePage + 1, '...', pageCount];
-            }
-
-            pages.forEach(p => {
-                if (p === '...') {
-                    const s = document.createElement('span');
-                    s.className = 'page-dots';
-                    s.innerText = '........';
-                    container.appendChild(s);
-                } else {
-                    const b = document.createElement('button');
-                    b.className = 'page-btn' + (p === activePage ? ' active' : '');
-                    b.innerText = p;
-                    b.onclick = () => onSelect(p);
-                    container.appendChild(b);
-                }
-            });
-
-            const next = document.createElement('button');
-            next.className = 'page-btn';
-            next.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
-            next.disabled = activePage === pageCount;
-            next.onclick = () => onSelect(activePage + 1);
-            container.appendChild(next);
+            // « ‹ 1 2 3 4 5 › »  (jendela 5 halaman mengikuti halaman aktif)
+            const mk = (label, target, disabled, active) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'page-btn' + (active ? ' active' : '');
+                b.textContent = label;
+                b.disabled = !!disabled;
+                b.onclick = () => onSelect(target);
+                container.appendChild(b);
+            };
+            const from = Math.max(1, Math.min(activePage - 2, pageCount - 4));
+            const to = Math.min(pageCount, from + 4);
+            mk('«', 1, activePage === 1);
+            mk('‹', activePage - 1, activePage === 1);
+            for (let p = from; p <= to; p++) mk(String(p), p, false, p === activePage);
+            mk('›', activePage + 1, activePage === pageCount);
+            mk('»', pageCount, activePage === pageCount);
 
             // lompat ke halaman: ketik nomor lalu Enter / Go
             const jump = document.createElement('form');
@@ -758,7 +774,7 @@
             const studioBadgeHTML = (m.studioBadge && String(m.studioBadge).trim() !== '')
                 ? `<span class="chip badge-black">${m.studioBadge}</span>` : '';
             document.getElementById('detailSub').innerHTML =
-                (has(m.region) ? `<span class="chip region">${Region.html(m.region)}</span>` : '') +
+                (has(m.region) ? `<a class="chip region chip-link" href="${esc(filterHref('region', m.region))}" title="Show all models from ${esc(m.region)}">${Region.html(m.region)}</a>` : '') +
                 (has(m.studio) ? `<span class="chip dark">${m.studio}</span>` : '') +
                 studioBadgeHTML +
                 (has(m.city) ? `<span>${m.city}</span>` : '');
@@ -794,7 +810,7 @@
             ].join('');
 
             document.getElementById('detailTags').innerHTML =
-                m.tags.map(t => `<span class="chip tag">#${t}</span>`).join('');
+                (m.tags || []).map(t => `<a class="chip tag chip-link" href="${esc(filterHref('genre', t))}" title="Show all models in ${esc(t)}">#${esc(t)}</a>`).join('');
 
             document.getElementById('detailSocial').innerHTML = [
                 dataItem('<i class="fa-brands fa-instagram"></i> Instagram', m.social.instagram),
@@ -944,8 +960,13 @@
         function routeFromHash() {
             const hash = location.hash;
             const modelMatch = hash.match(/^#model-([a-z0-9-]+)$/);
+            const filterMatch = hash.match(/^#(region|genre)=(.+)$/);
+            let fv = '';
+            if (filterMatch) { try { fv = decodeURIComponent(filterMatch[2]).trim(); } catch (e) { fv = ''; } }
 
-            if (modelMatch) {
+            if (filterMatch && fv) {
+                openFilter(filterMatch[1], fv, false);
+            } else if (modelMatch) {
                 openModelDetail(modelMatch[1], false);
             } else if (hash === '#favorite') {
                 navigateTo('fav', false);

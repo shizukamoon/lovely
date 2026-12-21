@@ -225,7 +225,7 @@
 
       // Satu baris: region, genre, model, tag
       const chips = h('div', 'chips');
-      if (v.region) chips.append(Region.fill(h('span', 'chip region'), v.region));
+      list(v.region).forEach(r => chips.append(Region.fill(h('span', 'chip region'), r)));
       list(v.studio).forEach(s => { const a = h('a', 'chip studio'); a.href = 'index.html#studio=' + encodeURIComponent(s); a.title = 'Show all videos from ' + s; a.append(icon('fa-solid fa-clapperboard'), String(s)); chips.append(a); });
       list(v.genre).forEach(g => chips.append(h('span', 'chip dark', g)));
       list(v.model).forEach(m => {

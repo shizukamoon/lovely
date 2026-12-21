@@ -195,7 +195,7 @@
   }
   function videoItem(r, tokens) {
     const v = r.v;
-    const sub = [v.region, list(v.genre).join(', '), v.date].filter(has).map(esc).join(' • ');
+    const sub = [list(v.region).join(', '), list(v.genre).join(', '), v.date].filter(has).map(esc).join(' • ');
     return `<a class="search-item video" href="${esc(videoHref(v))}">
       ${v.img ? `<img src="${esc(absUrl(v.img))}" alt="" loading="lazy">` : '<span class="search-ph"></span>'}
       <div class="search-item-text">

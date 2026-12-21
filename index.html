@@ -270,14 +270,18 @@
         b.addEventListener('click', fn);
         return b;
       };
-      container.append(btn(ic('fa-solid fa-chevron-left'), () => onSelect(page - 1), { disabled: page === 1 }));
-      let pages;
-      if (pageCount <= 7) pages = Array.from({ length: pageCount }, (_, i) => i + 1);
-      else if (page <= 3) pages = [1, 2, 3, '...', pageCount - 1, pageCount];
-      else if (page >= pageCount - 2) pages = [1, 2, '...', pageCount - 2, pageCount - 1, pageCount];
-      else pages = [1, '...', page - 1, page, page + 1, '...', pageCount];
-      pages.forEach(p => container.append(p === '...' ? el('span', 'page-dots', '...') : btn(String(p), () => onSelect(p), { active: p === page })));
-      container.append(btn(ic('fa-solid fa-chevron-right'), () => onSelect(page + 1), { disabled: page === pageCount }));
+      // « ‹ 1 2 3 4 5 › »  (jendela 5 halaman mengikuti halaman aktif)
+      const start = Math.max(1, Math.min(page - 2, pageCount - 4));
+      const end = Math.min(pageCount, start + 4);
+      container.append(
+        btn('«', () => onSelect(1), { disabled: page === 1 }),
+        btn('‹', () => onSelect(page - 1), { disabled: page === 1 })
+      );
+      for (let p = start; p <= end; p++) container.append(btn(String(p), () => onSelect(p), { active: p === page }));
+      container.append(
+        btn('›', () => onSelect(page + 1), { disabled: page === pageCount }),
+        btn('»', () => onSelect(pageCount), { disabled: page === pageCount })
+      );
 
       // lompat ke halaman: ketik nomor lalu Enter / Go
       const jump = el('form', 'page-jump'); jump.noValidate = true;
@@ -325,7 +329,7 @@
         if (!thumb.querySelector('img')) return;
         e.preventDefault();
         e.stopPropagation();
-        ImageViewer.open(v.img, { title: v.title, href: a.href });
+        ImageViewer.open(v.img, v.imgHref ? { title: v.title, href: v.imgHref, label: 'Open link' } : { title: v.title, href: a.href });
       });
       if (v.recommended === true || v.recommended === 'true' || v.recomended === true) {
         const r = el('div', 'vribbon'); r.append(el('span', '', 'Recommended'));
@@ -338,7 +342,7 @@
       body.append(t);
 
       const chips = el('div', 'vchips');
-      if (v.region) chips.append(Region.fill(el('span', 'vchip region'), v.region));
+      asList(v.region).forEach(r => chips.append(Region.fill(el('span', 'vchip region'), r)));
       asList(v.genre).forEach(g => chips.append(el('span', 'vchip dark', g)));
       if (chips.children.length) body.append(chips);
 

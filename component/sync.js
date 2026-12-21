@@ -57,7 +57,7 @@
       const c = {}; arr.forEach(x => { c[x] = (c[x] || 0) + 1; });
       return Object.keys(c).sort((a, b) => c[b] - c[a]);
     };
-    const regions = count(videos.map(v => v.region).filter(Boolean));
+    const regions = count(videos.flatMap(v => list(v.region)).filter(Boolean));
     const genres = [...new Set(videos.flatMap(v => list(v.genre)))];
 
     modelDatabase.push({
@@ -84,15 +84,32 @@
       bio: 'Profile created automatically from video data. Complete the details in lovely.js.',
       social: { instagram: '-', twitter: '-' },
       photo: [UNKNOWN_IMG],
-      // Tabel diisi otomatis dari video yang memuat model ini
-      dataTable: videos.map(v => ({
+      dataTable: []   // diisi otomatis di bawah dari video yang memuat model ini
+    });
+  });
+
+  // ---------------------------------------------------------------------
+  // Data Table otomatis: semua video yang memuat model ini masuk ke tabelnya.
+  // Kalau di lovely.js sudah ada baris dengan judul (deskripsi) yang sama,
+  // baris buatanmu di lovely.js yang dipakai, baris otomatis dilewati.
+  // ---------------------------------------------------------------------
+  const norm = x => String(x || '').trim().toLowerCase();
+  modelDatabase.forEach(m => {
+    if (!Array.isArray(m.dataTable)) m.dataTable = [];
+    const titles = new Set(m.dataTable.map(r => norm(r.deskripsi)).filter(Boolean));
+    const codes = new Set(m.dataTable.map(r => norm(r.code)).filter(Boolean));
+    videoDatabase.forEach(v => {
+      if (!list(v.model).some(ref => findModel(ref) === m)) return;
+      if (titles.has(norm(v.title)) || codes.has(norm(v.slug))) return;   // sudah kamu atur di lovely.js
+      m.dataTable.push({
         code: v.slug,
         date: v.date || '',
         deskripsi: v.title || '',
         ket: list(v.genre).join(', '),
         img: v.img || '',
-        link: 'player.html?id=' + encodeURIComponent(v.slug)
-      }))
+        link: 'player.html?id=' + encodeURIComponent(v.slug),
+        auto: true
+      });
     });
   });
 })();
