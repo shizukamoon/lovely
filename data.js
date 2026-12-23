@@ -724,6 +724,34 @@ const videoDatabase = [
     ]
   },
   {
+    slug: 'pacopacomama-122226_100',
+    title: 'PACOPACOMAMA-122226_100',
+	studio: 'PACOPACOMAMA',
+    img: 'img/japan/pacopacomama/122226_100.webp',
+    bio: '3Pとチンしゃぶが好きなおっとり系熟女 A laid-back mature woman who loves threesomes and blowjobs',
+    model: ['新野留美 Rumi Niino'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'cumshot', 'uncensored'],
+    date: '2026-12-22',
+    duration: '58:19',
+    rate: 4.5,
+    views: 0,
+    favorite: true,
+    recommended: true,
+    src: 'https://sample-pacopacomama.eroxjapanz.com/sample/movies/122226_100/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.pacopacomama.com/movies/122226_100/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/paco-122226-100' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/pacopacomama-122226_100' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/pa-122226-100' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/t86mkz0gdt0o' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.pacopacomama.com/assets/sample/122226_100/l_hd.jpg' }
+    ]
+  },
+  {
     slug: 'pacopacomama-081026_100',
     title: 'PACOPACOMAMA-081026_100',
 	studio: 'PACOPACOMAMA',
