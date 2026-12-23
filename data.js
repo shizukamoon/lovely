@@ -271,12 +271,14 @@ const videoDatabase = [
     date: '2024-06-29',
     duration: '16:21',
     rate: 4.5,
-    views: 1,
+    views: 2,
     favorite: true,
     recommended: true,
     src: 'https://www.kinkytom.com/cdn-content/20240629/aina-mikami-gets-her-pussy-filled-with-cum/0002/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/bb31fc01/movie/452_MikamiAina_HY53' },
+      { text: 'Download 720p', img: '', bg: '#000000 ', url: 'https://sl199.tnaflix.com/11/81/11819152/aina-mikami-gets-her-pussy-filled-with-cum-720p.mp4?rs=269k&rb=3408k&secure=r72ly8bEXPTOweYc_cQllA==,1798027683' },	
+      { text: 'Download 1080p', img: '', bg: '#000000 ', url: 'https://sl199.tnaflix.com/11/81/11819152/aina-mikami-gets-her-pussy-filled-with-cum-1080p.mp4?rs=522k&rb=6610k&secure=wbLw7MmwK9UeljOsbZ2OUA==,1798027683' },	
       { text: 'Tnaflix', img: '', bg: '#0f3460 ', url: 'https://www.tnaflix.com/asian-porn/Aina-Mikami-Gets-Her-Pussy-Filled-With-Cum/video11819152' }
     ],
     comments: [
