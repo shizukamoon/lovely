@@ -22,6 +22,7 @@
         </div>
         <a href="${BASE}lovely.html#home" data-nav="all">All Models</a>
         <a href="${BASE}index.html#favorites" data-nav="fav"><i class="fa-solid fa-heart"></i> Favorites</a>
+        <a href="${BASE}index.html#collections" data-nav="collections"><i class="fa-solid fa-layer-group"></i> Collections</a>
         <a href="${BASE}article/article.html" data-nav="article"><i class="fa-regular fa-newspaper"></i> Article</a>
       </div>
       <button type="button" class="nav-icon nav-search" id="searchToggle" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>

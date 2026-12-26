@@ -507,7 +507,8 @@
 
     <script src="lovely.js"></script>
     <script src="data.js"></script>
-    <script src="component/sync.js"></script>
+    <script src="same.js"></script>
+  <script src="component/sync.js"></script>
     <script src="component/region.js"></script>
     <script src="component/viewer.js"></script>
     <script src="component/navbar.js"></script>
@@ -733,7 +734,7 @@
         }
 
         function openModelDetail(slug, pushState = true) {
-            const m = modelDatabase.find(x => x.slug === slug);
+            const m = modelDatabase.find(x => x.slug === slug) || (typeof findModel === 'function' ? findModel(slug) : null);
             if (!m) { navigateTo('all'); return; }
 
             currentModel = m;

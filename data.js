@@ -13,8 +13,8 @@ const videoDatabase = [
     duration: '01:14:51',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: '',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://adult.contents.fc2.com/article/4987976/' },
@@ -43,8 +43,8 @@ const videoDatabase = [
     duration: '35:04',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20220924/asami-kondo-masturbates-her-sloppy-cum-filled-pussy//0002/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/74c884ee/movie/360_KondoAsami_GE2C' },	
@@ -71,8 +71,8 @@ const videoDatabase = [
     duration: '26:49',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20230408/asami-kondos-pussy-filled-with-lots-of-cum/0002/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/ed0de46d/movie/388_KondoAsami_E3G4' },	
@@ -97,8 +97,8 @@ const videoDatabase = [
     duration: '13:09',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20230204/asami-kondo-masturbates-her-sloppy-cum-filled-pussy/0002/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/ed0de46d/movie/379_KondoAsami_G421' },
@@ -125,8 +125,8 @@ const videoDatabase = [
     duration: '31:54',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20220618/rei-hoshino-and-aya-komatsus-pussy-filled-with-lots-of-cum/0001/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/6a69bd72/movie/346_KomatsuAya_HoshinoRei_GHR1' },
@@ -151,8 +151,8 @@ const videoDatabase = [
     duration: '21:17',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20211211/aya-komatsu-and-nagi-tsukino-masturbates-her-sloppy-cum-filled-pussy/0002/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/6a69bd72/movie/319_KomatsuAya_TsukinoNagi_SH35' },
@@ -176,8 +176,8 @@ const videoDatabase = [
     duration: '34:14',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20220108/nagi-tsukinos-pussy-filled-with-lots-of-cum/0001/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/ead669b7/movie/323_TsukinoNagi_DFE9' },
@@ -201,8 +201,8 @@ const videoDatabase = [
     duration: '11:41',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://cdn.spermmania.com/preview/274_HayaseAn_AidaMiku_4GV8/SpermMania_274_HayaseAn_AidaMiku_4GV8.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/7b94b7e4/movie/274_HayaseAn_AidaMiku_4GV8' },
@@ -227,8 +227,8 @@ const videoDatabase = [
     duration: '27:45',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20220430/miku-aida-and-haruka-suzunos-pussy-filled-with-lots-of-cum/0001/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/6a69bd72/movie/339_SuzunoHaruka_AidaMiku_N42D' },
@@ -252,8 +252,8 @@ const videoDatabase = [
     duration: '22:11',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20220528/miku-aida-and-haruka-suzunos-pussy-overflows-with-tons-of-cum/0001/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/6a69bd72/movie/343_SuzunoHaruka_AidaMiku_T5RH' },
@@ -277,8 +277,8 @@ const videoDatabase = [
     duration: '30:15',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20210320/haruka-suzuno-gets-her-pussy-filled-with-cum/0001/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/bb31fc01/movie/281_SuzunoHaruka_6DAH' },
@@ -302,8 +302,8 @@ const videoDatabase = [
     duration: '16:21',
     rate: 4.5,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20240629/aina-mikami-gets-her-pussy-filled-with-cum/0002/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/bb31fc01/movie/452_MikamiAina_HY53' },
@@ -329,8 +329,8 @@ const videoDatabase = [
     duration: '33:38',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20240420/haruka-suzuno-and-mary-popienses-pussy-filled-with-lots-of-cum/0002/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/bb31fc01/movie/442_SuzunoHaruka_PopienseMary_G234' },	
@@ -355,8 +355,8 @@ const videoDatabase = [
     duration: '31:46',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20240309/mary-popienses-pussy-filled-with-lots-of-cum/0001/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/514c0c23/movie/436_PopienseMary_GT32' },	
@@ -380,8 +380,8 @@ const videoDatabase = [
     duration: '31:18',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.kinkytom.com/cdn-content/20231125/mary-popiense-gets-her-pussy-filled-with-cum/0001/nonmobile.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.spermmania.com/fhg/6a69bd72/movie/421_PopienseMary_4G23' },
@@ -406,8 +406,8 @@ const videoDatabase = [
     duration: '02:28:45',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://tencc3001.dmm.co.jp/pv/KwQ4FhsjRCqcHGgMTyLFlEijLh5u3ScgHW6En1qzHaBO5alNUpcIxuTUK9nC85/mida00894mhb.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://video.dmm.co.jp/av/content/?id=mida00894' },
@@ -435,8 +435,8 @@ const videoDatabase = [
     duration: '02:44:41',
     rate: 4.5,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: '',
     buttons: [
       { text: 'Eporner', img: '', bg: '#8B0000 ', url: 'https://jp.eporner.com/video-bbx1MMVk8JG/jesk-tobrut-colmek-squirt/' },
@@ -448,6 +448,33 @@ const videoDatabase = [
     ],
     comments: [
       { author: 'Dax', date: '2026-12-10', text: '-' }
+    ]
+  },
+  {
+    slug: 'namh-082',
+    title: 'NAMH-082',
+	studio: 'NAMH',
+    img: 'img/japan/namh/namh-082.webp',
+    bio: 'アイドル美膣に濃密13発 完全ノーカット真正中出し解禁 春乃るる',
+    model: ['春乃るる Ruru Haruno'],
+    region: 'Japan',
+    genre: ['Uncensored-leaks'],
+    tag: ['small tits', 'creampie', 'uncensored-leaks', 'orgy', 'real sperm pussy filled', 'unprotected sex'],
+    date: '2026-11-23',
+    duration: '01:44:38',
+    rate: 4.9,
+    views: 1,
+    favorite: true,
+    recommended: true,
+    completed: true,
+    src: 'https://tencc3001.dmm.co.jp/pv/EyJwDDoije9yiFiZC0J6ICh5ggqa8AlGRYZ3j_AYsbBqJLPJkIYEwBNJqQYL5SG5/1namh00082mhb.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://nama2.net/works/namh-082/' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/namh-082-uncensored-leaked' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/namh-082-rm' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'FIXED' }
     ]
   },
   {
@@ -464,8 +491,8 @@ const videoDatabase = [
     duration: '02:44:41',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://tencc3001.dmm.co.jp/pv/LBIQPCMBUUYIpeSqMrRxZNMIj5GqBy_W98XO2mxwrV2ilZokHLNZhDaq7gD6gnt8/1namh00081mhb.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://nama2.net/works/namh-081/' },
@@ -490,8 +517,8 @@ const videoDatabase = [
     duration: '01:41:30',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://tencc3001.dmm.co.jp/pv/KyIeH2o-ReWj9Zw83pU01EXhLyKqpa5-d5KSGDrV-rZxb3z6x1rCVJlvxQwDaXv7/1namh00071mhb.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://nama2.net/works/namh-071/' },
@@ -519,8 +546,8 @@ const videoDatabase = [
     duration: '01:56:11',
     rate: 4.5,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://tencc3001.dmm.co.jp/pv/TDMLBz0H5tBrncMuMUO7TEI50abgFYBRcMxxVRqrbp83GCEFr_Deh2ANGKB2c/1namh068mhb.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://nama2.net/works/namh-068/' },
@@ -547,8 +574,8 @@ const videoDatabase = [
     duration: '02:05:51',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://tencc3001.dmm.co.jp/pv/CR0zJDg1pZzQkQwRYkjK9Kg9aNiKD7189TS0LG5PaZpFICg4LUf1anISOQLlp2tq/1namh00065mhb.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://nama2.net/works/namh-065/' },
@@ -573,8 +600,8 @@ const videoDatabase = [
     duration: '01:51:02',
     rate: 4.5,
     views: 3,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://tencc3001.dmm.co.jp/pv/IyI_KjcAZev_ddAwfx-P_kZzFE0Q42yyY1qfPsRTgFJyXTCDVELEnlkEu4UaB/1namh019mhb.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://nama2.net/works/namh-019/' },
@@ -599,8 +626,8 @@ const videoDatabase = [
     duration: '01:03:44',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: '',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://adult.contents.fc2.com/article/5022497/' },
@@ -629,8 +656,8 @@ const videoDatabase = [
     duration: '01:08:23',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: '',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://adult.contents.fc2.com/article/5018934/' },
@@ -656,8 +683,8 @@ const videoDatabase = [
     duration: '01:05:23',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://sample.mgstage.com/sample/shirouto/siro/5684/siro-5684_20260417T173007.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.mgstage.com/product/product_detail/SIRO-5684/' },
@@ -684,8 +711,8 @@ const videoDatabase = [
     duration: '01:07:09',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://sample.mgstage.com/sample/shirouto/siro/5660/siro-5660_20260406T100006.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.mgstage.com/product/product_detail/SIRO-5660/' },
@@ -710,8 +737,8 @@ const videoDatabase = [
     duration: '02:03:02',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://tencc3001.dmm.co.jp/pv/FSMEOSdJldMLt-BQNY0q5fliiTtIpWQb4eNbc9P4EU5vtE7lLWrx-EUpRIn5K/1iesp765mhb.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://video.dmm.co.jp/av/content/?id=1iesp00765' },
@@ -731,16 +758,18 @@ const videoDatabase = [
     model: ['堺希美 Nozomi Sakai'],
     region: 'Japan',
     genre: ['Uncensored'],
-    tag: ['big tits', 'creampie', 'uncensored'],
+    tag: ['big tits', 'creampie', 'uncensored', 'unprotected sex'],
     date: '2026-11-21',
     duration: '56:37',
-    rate: 4.5,
+    rate: 4.8,
     views: 1,
     favorite: true,
     recommended: true,
+    completed: true,
     src: 'https://smovie.1pondo.tv/sample/movies/112126_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/060623_001/' },
+      { text: 'Dream Hiyopi', img: '', bg: '#000000 ', url: 'https://dream.hiyopi.com/060623_001/' },
       { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/1p-112126-001' },
       { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/1pondo-112126_001' },
       { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/e/1p-112126-001' },
@@ -748,7 +777,8 @@ const videoDatabase = [
       { text: 'Streamtape', img: '', bg: '#C2A3FD ', url: 'https://streamtape.com/v/GkzAM6Mwd2ToXr' }
     ],
     comments: [
-      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/112126_001/str.jpg' }
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/112126_001/str.jpg' },
+      { author: 'Dax', date: '2026-12-10', text: 'FIXED' }
     ]
   },
   {
@@ -765,8 +795,8 @@ const videoDatabase = [
     duration: '01:01:55',
     rate: 4.5,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/102026_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/102026_001/' },
@@ -778,6 +808,36 @@ const videoDatabase = [
     ],
     comments: [
       { author: 'Dax', date: '2026-12-10', text: 'https://www.1pondo.tv/assets/sample/102026_001/str.jpg' }
+    ]
+  },
+  {
+    slug: 'pacopacomama-121026_100',
+    title: 'PACOPACOMAMA-121026_100',
+	studio: 'PACOPACOMAMA',
+    img: 'img/japan/pacopacomama/121026_100.webp',
+    bio: '美熟女オナホール訪問販売員 新城由衣 Mature Woman Masturbator Door-to-Door Saleswoman - Yui Shinjyo',
+    model: ['新城由衣 Yui Shinjyo'],
+    region: 'Japan',
+    genre: ['Uncensored'],
+    tag: ['small tits', 'creampie', 'uncensored', 'real sperm pussy filled', 'unprotected sex'],
+    date: '2026-12-10',
+    duration: '26:12',
+    rate: 4.8,
+    views: 2,
+    favorite: true,
+    recommended: true,
+    completed: true,
+    src: 'https://sample-pacopacomama.eroxjapanz.com/sample/movies/121026_100/480p.mp4',
+    buttons: [
+      { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.pacopacomama.com/movies/121026_100/' },
+      { text: 'Javideo', img: '', bg: '#0f3460', url: 'https://javideo.net/en/paco-121026-100' },
+      { text: '123av', img: '', bg: '#e94560', url: 'https://123av.com/en/v/pacopacomama-121026_100' },
+      { text: 'Sextb', img: '', bg: '#8B8000 ', url: 'https://sextb.net/pa-121026-100' },
+      { text: 'Doodstream', img: '', bg: '#FFA500 ', url: 'https://playmogo.com/d/bpebusvrp3e8' }
+    ],
+    comments: [
+      { author: 'Dax', date: '2026-12-10', text: 'https://www.pacopacomama.com/assets/sample/121026_100/l_hd.jpg' },
+      { author: 'Dax', date: '2026-12-10', text: 'FIXED' }
     ]
   },
   {
@@ -794,8 +854,8 @@ const videoDatabase = [
     duration: '58:19',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://sample-pacopacomama.eroxjapanz.com/sample/movies/122226_100/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.pacopacomama.com/movies/122226_100/' },
@@ -822,8 +882,8 @@ const videoDatabase = [
     duration: '01:01:40',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://sample-pacopacomama.eroxjapanz.com/sample/movies/081026_100/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.pacopacomama.com/movies/081026_100/' },
@@ -850,8 +910,8 @@ const videoDatabase = [
     duration: '01:01:18',
     rate: 4.8,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/022123_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/022123_001/' },
@@ -880,8 +940,8 @@ const videoDatabase = [
     duration: '59:52',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/041126_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/041126_001/' },
@@ -906,8 +966,8 @@ const videoDatabase = [
     duration: '01:01:38',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/101026_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/101026_001/' },
@@ -934,8 +994,8 @@ const videoDatabase = [
     duration: '01:01:35',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/071426_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/071426_001/' },
@@ -962,8 +1022,8 @@ const videoDatabase = [
     duration: '01:01:21',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/012226_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/012226_001/' },
@@ -990,8 +1050,8 @@ const videoDatabase = [
     duration: '01:01:14',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/122325_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/122325_001/' },
@@ -1018,8 +1078,8 @@ const videoDatabase = [
     duration: '01:01:36',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/112225_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/112225_001/' },
@@ -1046,8 +1106,8 @@ const videoDatabase = [
     duration: '01:01:21',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/083025_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/083025_001/' },
@@ -1074,7 +1134,7 @@ const videoDatabase = [
     duration: '30:21',
     rate: 4.5,
     views: 0,
-    favorite: true,
+    favorite: false,
     recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/041025_001/480p.mp4',
     buttons: [
@@ -1102,8 +1162,8 @@ const videoDatabase = [
     duration: '01:01:31',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/020625_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/020625_001/' },
@@ -1129,8 +1189,8 @@ const videoDatabase = [
     duration: '01:02:13',
     rate: 4.8,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/110717-533/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/110717-533/' },
@@ -1157,8 +1217,8 @@ const videoDatabase = [
     duration: '59:35',
     rate: 4.8,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/042817-420/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/042817-420/' },
@@ -1185,8 +1245,8 @@ const videoDatabase = [
     duration: '51:34',
     rate: 4.8,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/022417-380/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/022417-380/' },
@@ -1213,8 +1273,8 @@ const videoDatabase = [
     duration: '01:00:44',
     rate: 4.8,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/011317-350/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/011317-350/' },
@@ -1241,8 +1301,8 @@ const videoDatabase = [
     duration: '11:29',
     rate: 4.8,
     views: 1,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/020817-369/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/020817-369/' },
@@ -1269,8 +1329,8 @@ const videoDatabase = [
     duration: '01:01:49',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/092626-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/092626-001/' },
@@ -1297,8 +1357,8 @@ const videoDatabase = [
     duration: '01:01:34',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/122625-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/122625-001/' },
@@ -1325,8 +1385,8 @@ const videoDatabase = [
     duration: '01:21:09',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/111026-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/111026-001/' },
@@ -1353,8 +1413,8 @@ const videoDatabase = [
     duration: '01:01:09',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/070326-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/070326-001/' },
@@ -1381,8 +1441,8 @@ const videoDatabase = [
     duration: '20:34',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/052626-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/052626-001/' },
@@ -1408,7 +1468,7 @@ const videoDatabase = [
     duration: '01:01:45',
     rate: 4.0,
     views: 0,
-    favorite: true,
+    favorite: false,
     recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/050226-001/480p.mp4',
     buttons: [
@@ -1436,8 +1496,8 @@ const videoDatabase = [
     duration: '01:01:33',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/011326-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/011326-001/' },
@@ -1464,8 +1524,8 @@ const videoDatabase = [
     duration: '01:01:41',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/102525-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/102525-001/' },
@@ -1492,7 +1552,7 @@ const videoDatabase = [
     duration: '01:01:53',
     rate: 4.0,
     views: 0,
-    favorite: true,
+    favorite: false,
     recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/080725-001/480p.mp4',
     buttons: [
@@ -1520,7 +1580,7 @@ const videoDatabase = [
     duration: '01:01:22',
     rate: 4.0,
     views: 0,
-    favorite: true,
+    favorite: false,
     recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/040525-001/480p.mp4',
     buttons: [
@@ -1548,8 +1608,8 @@ const videoDatabase = [
     duration: '02:21:06',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/010225-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/010225-001/' },
@@ -1576,8 +1636,8 @@ const videoDatabase = [
     duration: '01:01:14',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/112224-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/112224-001/' },
@@ -1604,8 +1664,8 @@ const videoDatabase = [
     duration: '01:01:36',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/050626-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/050626-001/' },
@@ -1632,8 +1692,8 @@ const videoDatabase = [
     duration: '20:34',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.caribbeancom.com/sample/movies/121824-001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.caribbeancom.com/moviepages/121824-001/' },
@@ -1661,7 +1721,7 @@ const videoDatabase = [
     rate: 4.0,
     views: 0,
     favorite: false,
-    recommended: true,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/060623_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/060623_001/' },
@@ -1688,8 +1748,8 @@ const videoDatabase = [
     duration: '01:03:01',
     rate: 4.8,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.heyzo.com/contents/3000/1478/sample_low.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.heyzo.com/movie/1478' },
@@ -1715,7 +1775,7 @@ const videoDatabase = [
     duration: '01:01:34',
     rate: 4.0,
     views: 0,
-    favorite: true,
+    favorite: false,
     recommended: false,
     src: 'https://www.heyzo.com/contents/3000/3910/sample_low.mp4',
     buttons: [
@@ -1743,8 +1803,8 @@ const videoDatabase = [
     duration: '01:01:18',
     rate: 4.5,
     views: 0,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://www.heyzo.com/contents/3000/3530/sample_low.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.heyzo.com/movie/3530' },
@@ -1771,8 +1831,8 @@ const videoDatabase = [
     duration: '01:00:23',
     rate: 4.8,
     views: 2,
-    favorite: true,
-    recommended: true,
+    favorite: false,
+    recommended: false,
     src: 'https://smovie.1pondo.tv/sample/movies/013123_001/480p.mp4',
     buttons: [
       { text: 'Original', img: '', bg: '#000000 ', url: 'https://www.1pondo.tv/movies/013123_001/' },

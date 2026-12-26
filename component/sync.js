@@ -28,7 +28,52 @@
       m.slug === ref || m.slug === k || key(m.name) === k || list(m.altName).some(a => key(a) === k)
     ) || null;
   }
-  window.findModel = findModel;
+  // slug lama (model yang digabung lewat same.js) -> slug utama
+  const slugRedirect = {};
+  const findModelBase = findModel;
+  function findModelWithRedirect(ref) {
+    return findModelBase(ref) || (slugRedirect[ref] ? modelDatabase.find(m => m.slug === slugRedirect[ref]) || null : null);
+  }
+  window.findModel = findModelWithRedirect;
+
+  // ---------------------------------------------------------------------
+  // same.js: samakan beberapa nama model jadi satu
+  // ---------------------------------------------------------------------
+  const groups = (typeof modelSame !== 'undefined' && Array.isArray(modelSame) ? modelSame : [])
+    .map(g => list(g).map(x => String(x).trim()).filter(Boolean))
+    .filter(g => g.length > 1);
+  const groupOf = ref => groups.find(g => g.some(n => key(n) === key(ref))) || null;
+  // nama utama untuk sebuah referensi model di data.js
+  const canonName = ref => { const g = groupOf(ref); return g ? g[0] : String(ref).trim(); };
+
+  // bantuan debug: buka Console browser (F12) kalau grup tidak jalan
+  if (typeof modelSame === 'undefined') console.warn('[same.js] modelSame tidak ditemukan. Pastikan <script src="same.js"> ada SEBELUM component/sync.js dan file same.js ada di folder root.');
+  else if (!groups.length) console.info('[same.js] modelSame masih kosong / tiap grup harus berisi minimal 2 nama, mis. [[\'Model A\', \'Model B\']].');
+  groups.forEach(g => {
+    g.forEach(n => {
+      const inLovely = !!findModelBase(n);
+      const inVideos = videoDatabase.some(v => list(v.model).some(r => key(r) === key(n)));
+      if (!inLovely && !inVideos) console.warn('[same.js] nama "' + n + '" tidak cocok dengan model di lovely.js maupun data.js (cek ejaan / huruf besar kecil tidak masalah).');
+    });
+  });
+  groups.forEach(g => {
+    // semua profil yang sudah ada (lovely.js) untuk nama-nama di grup, urut sesuai grup
+    const found = [];
+    g.forEach(n => { const m = findModelBase(n); if (m && !found.includes(m)) found.push(m); });
+    if (!found.length) return;                       // belum ada: dibuat otomatis di bawah
+    const main = found[0];
+    found.slice(1).forEach(o => {
+      main.dataTable = (main.dataTable || []).concat(o.dataTable || []);
+      main.tags = [...new Set([].concat(main.tags || [], o.tags || []))];
+      main.favorite = !!(main.favorite || o.favorite);
+      main.altName = [].concat(main.altName || [], o.name, o.altName || []);
+      slugRedirect[o.slug] = main.slug;
+      modelDatabase.splice(modelDatabase.indexOf(o), 1);
+    });
+    const have = new Set([key(main.name), ...list(main.altName).map(key)]);
+    const extra = g.filter(n => !have.has(key(n)));
+    main.altName = [...new Set([].concat(list(main.altName), extra))].filter(n => key(n) !== key(main.name));
+  });
 
   function makeSlug(name) {
     let base = String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -45,7 +90,7 @@
   // Kumpulkan model yang belum ada
   const missing = new Map();
   videoDatabase.forEach(v => list(v.model).forEach(ref => {
-    const name = String(ref).trim();
+    const name = canonName(ref);
     if (!name || findModel(name)) return;
     const k = key(name);
     if (!missing.has(k)) missing.set(k, { name, videos: [] });
@@ -65,7 +110,7 @@
       name,
       auto: true,                       // dibuat otomatis dari data.js
       favorite: false,
-      altName: [],
+      altName: (groupOf(name) || []).filter(n => key(n) !== key(name)),   // nama lain dari same.js
       badge: '',
       studioBadge: '',
       region: regions[0] || '-',
