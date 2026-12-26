@@ -85,6 +85,43 @@ const rawModels = [
 		]
 	},
     {
+        name: "丘咲エミリ Emiri Okazaki",
+		altName: "-",
+        favorite: true,
+		badge: "My Lovely",
+		studioBadge: "本物の中出しがある",
+		photo: 
+		[
+            "img/japan/avstar/丘咲エミリ Emiri Okazaki.webp",
+            "img/japan/avstar/丘咲エミリ Emiri Okazaki-2.webp",
+            "img/japan/avstar/丘咲エミリ Emiri Okazaki-3.webp",
+            "img/japan/avstar/丘咲エミリ Emiri Okazaki-4.webp"
+        ],
+        region: "Japan",
+        city: "-",
+        birthday: "1991-04-10 ",
+        height: 165,
+        weight: 56,
+		measurements: "87-56-87",
+		cupSize: "D",
+        bloodType: "-",
+        studio: "Caribbeancom - 1pondo - Heyzo",
+        debutYear: 0,
+        languages: ["Japanese"],
+        tags: ["Beauty Face", "Nice Pussy", "Small Tits"],
+        instagram: "-",
+        twitter: "@okaemiri",
+		bio:
+		[
+			"-",
+			""
+        ],
+		buttons: [
+            { text: "Javdatabase", bg: "#e94560", color: "#ffffff", link: "https://www.javdatabase.com/idols/emiri-okazaki/" },
+            { text: "Erodougazo", bg: "#8B0000 ", color: "#ffffff", link: "https://erodougazo.com/actress/av/%E4%B8%98%E5%92%B2%E3%82%A8%E3%83%9F%E3%83%AA/" }
+		]
+	},
+    {
         name: "香水じゅん Jun Kasui",
 		altName: "-",
         favorite: true,
